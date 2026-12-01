@@ -2178,18 +2178,18 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#repair-network" class="md-nav__link">
+  <a href="#network-repair" class="md-nav__link">
     <span class="md-ellipsis">
-      Repair network
+      Network repair
     </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#reset-to-factory" class="md-nav__link">
+  <a href="#factory-reset" class="md-nav__link">
     <span class="md-ellipsis">
-      Reset to factory
+      Factory reset
     </span>
   </a>
   
@@ -7232,18 +7232,18 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#repair-network" class="md-nav__link">
+  <a href="#network-repair" class="md-nav__link">
     <span class="md-ellipsis">
-      Repair network
+      Network repair
     </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#reset-to-factory" class="md-nav__link">
+  <a href="#factory-reset" class="md-nav__link">
     <span class="md-ellipsis">
-      Reset to factory
+      Factory reset
     </span>
   </a>
   
@@ -7277,35 +7277,40 @@
 <p>All GL.iNet routers are equipped with a physical reset mechanism (either a reset button or a pinhole). Pressing the button or poking the pinhole has the same effect: restoring network connectivity or resetting the router to factory defaults. </p>
 <p>For models with a pinhole, use a pin, straightened paperclip or similar tool to perform the action.  </p>
 <p>Ensure the router has fully booted up before performing a reset. <strong>Do NOT</strong> press the reset button immediately after power-up, as this may trigger U-Boot failsafe mode.</p>
-<h2 id="repair-network">Repair network<a class="headerlink" href="#repair-network" title="Permanent link">&para;</a></h2>
-<p>Press and hold the reset button for <strong>4 seconds</strong> then release to perform a soft reset, which can repair your network.</p>
-<p>This operation will reboot the network interface and restore the Internet interface to default settings, while preserving Wi-Fi settings, VPN settings, system settings, etc. </p>
+<h2 id="network-repair">Network repair<a class="headerlink" href="#network-repair" title="Permanent link">&para;</a></h2>
+<p>This operation restarts the Internet (WAN) interface and returns it to default settings, e.g., if your WAN connection is Ethernet, the connection protocol will be reset to DHCP, and any static IP, PPPoE credentials, custom DNS, and MTU values are cleared (if any). Wi-Fi settings, VPN settings, and other system settings are preserved.</p>
+<p>Press and hold the Reset button for <strong>4 seconds</strong>, then release.</p>
 <p><strong>Note</strong>: </p>
 <ol>
 <li>
-<p>If Wi-Fi has been disabled, a soft reset will restore Wi-Fi to its default enabled state.</p>
+<p>The current Internet connection will drop, and the LAN interface and its settings are left unchanged. Any VPN tunnel that uses the WAN connection will disconnect, whether the router is acting as a VPN client or a VPN server, and remote clients may need to reconnect once the WAN is restored. If the WAN interface obtains a new IP address, remote VPN clients configured with a fixed IP will need to be updated; clients using DDNS may take a few minutes to reconnect.</p>
 </li>
 <li>
-<p>A soft reset can also be used to quickly switch from non-router mode to router mode.</p>
+<p>Wi-Fi settings are kept, but if Wi-Fi was disabled it will be re-enabled.  </p>
+</li>
+<li>
+<p>This can also be used to quickly switch the device from AP/Extender/WDS/Bridge mode back to Router mode.</p>
 </li>
 </ol>
-<h2 id="reset-to-factory">Reset to factory<a class="headerlink" href="#reset-to-factory" title="Permanent link">&para;</a></h2>
-<p><strong>For models without a touchscreen</strong>, firmware reset can be performed in two ways: via the reset button or the web admin panel. Watch this video or follow the steps below.</p>
+<h2 id="factory-reset">Factory reset<a class="headerlink" href="#factory-reset" title="Permanent link">&para;</a></h2>
+<p>A factory reset erases all user configuration, credentials (including the admin password), and logs, and returns the device to its out-of-the-box state.</p>
+<p><strong>For models without a touchscreen</strong>, firmware reset can be performed in two ways: via the reset button or the web admin panel. </p>
+<p>Watch this video or follow the steps below.</p>
 <iframe width="560" height="315" src="https://www.youtube.com/embed/jguDqBWP-Fw" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
-<ol>
+<ul>
 <li>
-<p>Using the physical reset mechanism (button or pinhole).</p>
+<p><strong>Method 1: Using the physical reset mechanism (button or pinhole)</strong></p>
 <p>Press and hold the reset button (or insert a pin into the pinhole) for <strong>10 seconds</strong> then release to reset the router to factory settings. All user data will be cleared.</p>
 <p><strong>Note:</strong> If the factory reset does not work, you might need to follow the <a href="../debrick/">Uboot tutorial</a> to unbrick your router.</p>
 </li>
 <li>
-<p>Reset firmware in web admin panel.</p>
-<p>Log in to your router's web admin panel, and navigate to SYSTEM -&gt; Reset Firmware. Click on the button to reset firmware.</p>
+<p><strong>Method 2: Reset firmware in the web admin panel</strong></p>
+<p>Log in to your router's web admin panel, and navigate to <strong>SYSTEM</strong> -&gt; <strong>Reset Firmware</strong>. Click on the button to reset firmware.</p>
 <p><strong>Note:</strong> All your current settings and data will be lost. The process will take about 2 minutes. DO NOT power off the router during this process.</p>
 <p><img alt="glinet reset firmware" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/faq/repair_network_or_reset_firmware/reset_firmware_4.8.png" /></p>
 </li>
-</ol>
+</ul>
 <p><strong>For models with a touchscreen</strong>, firmware reset can be performed in three ways: via the touchscreen, reset button, or the web admin panel. </p>
 <p>The following video demonstrates these methods using the Mudi 7 (GL-E5800). The same steps apply to all touchscreen models.</p>
 <iframe width="560" height="315" src="https://www.youtube.com/embed/3Kx_StIFLqo" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
@@ -7336,7 +7341,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1-2.1-2M12.5 7v5.2l4 2.4-1 1L11 13V7h1.5M11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2v1.8Z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="October 20, 2026 09:53:39 UTC">October 20, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 1, 2026 11:31:16 UTC">December 1, 2026</span>
   </span>
 
     
