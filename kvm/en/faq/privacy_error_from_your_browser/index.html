@@ -4145,17 +4145,32 @@
 <p>Then you will be redirected to the GL.iNet KVM console.</p>
 <p><img alt="local access to kvm admin" class="glboxshadow" src="https://static.gl-inet.com/docs/kvm/faq/privacy_error_from_your_browser/local_access.png" /></p>
 <h2 id="can-i-use-my-own-certificate">Can I use my own certificate?<a class="headerlink" href="#can-i-use-my-own-certificate" title="Permanent link">&para;</a></h2>
-<p>Yes. You may install and use your own SSL/TLS certificate on the KVM. Follow the steps below.</p>
+<p>Yes. You may install and use your own SSL/TLS certificate on the KVM. Note that this feature has been available since firmware v1.8.0. </p>
+<p>Follow the steps below.</p>
 <ol>
 <li>
 <p>Obtain an SSL/TLS certificate that covers the hostname or IP address you use to access the KVM. To avoid browser warnings, the certificate must be valid and issued by a certificate authority trusted by your browser. A self-signed certificate will still trigger a warning unless you explicitly configure your controlling device to trust it.</p>
 </li>
 <li>
+<p>Then upload your certificate file and private key through the KVM console or replace them via SSH or WinSCP.</p>
+<p><strong>Method 1: via the KVM console</strong></p>
+<p>Follow the steps for your KVM firmware version.</p>
+<details>
+<summary>For firmware v1.10</summary>
+<p>Log in to your KVM console and click the gear icon to open the <strong>Settings</strong> page.</p>
+<p><img alt="1.10 custom cert 1" class="glboxshadow" src="https://static.gl-inet.com/docs/kvm/faq/privacy_error_from_your_browser/1.10_custom_cert1.png" /></p>
+<p>Select <strong>Security</strong> and scroll down to the <strong>TLS Certificate</strong> section. Click <strong>Custom</strong>, then upload your certificate file and private key.</p>
+<p><img alt="1.10custom cert 2" class="glboxshadow" src="https://static.gl-inet.com/docs/kvm/faq/privacy_error_from_your_browser/1.10_custom_cert2.png" /></p>
+</details>
+<details>
+<summary>For firmware v1.8 to v1.9</summary>
 <p>Log in to your KVM console. Click the shield icon in the upper right corner to go to <strong>Security</strong> -&gt; <strong>TLS Certificate</strong>.</p>
 <p><img alt="custom cert 1" class="glboxshadow" src="https://static.gl-inet.com/docs/kvm/faq/privacy_error_from_your_browser/custom_cert1.png" /></p>
-<p>In the pop-up window, select <strong>Custom Certificate</strong>, then upload your certificate file and private key. This feature has been available since firmware v1.8.0.</p>
+<p>In the pop-up window, select <strong>Custom Certificate</strong>, then upload your certificate file and private key. </p>
 <p><img alt="custom cert 2" class="glboxshadow" src="https://static.gl-inet.com/docs/kvm/faq/privacy_error_from_your_browser/custom_cert2.png" /></p>
-<p>Alternatively, you can replace the certificate and private key on the KVM via SSH terminal or WinSCP. The certificate and key are stored in the following directory:</p>
+</details>
+<p><strong>Method 2: via SSH or WinSCP</strong></p>
+<p>You can replace the certificate and private key on the KVM via the SSH terminal or WinSCP. The certificate and key are stored in the following directory:</p>
 <p><code>/etc/kvmd/user/ssl</code></p>
 <p>Replace them with your new SSL certificate and private key.</p>
 </li>
@@ -4171,7 +4186,7 @@
   <small>
     
       Last update:
-      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="October 21, 2026 08:38:37 UTC">October 21, 2026</span>
+      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 2, 2026 06:14:39 UTC">December 2, 2026</span>
       
     
   </small>
