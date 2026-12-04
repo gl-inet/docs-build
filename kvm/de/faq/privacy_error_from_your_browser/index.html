@@ -2231,7 +2231,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../debrick/" class="md-nav__link">
+      <a href="../how_to_unbrick_kvm_via_u-boot/" class="md-nav__link">
         
   
   <span class="md-ellipsis">
@@ -3567,7 +3567,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../debrick/" class="md-nav__link">
+      <a href="../how_to_unbrick_kvm_via_u-boot/" class="md-nav__link">
         
   
   <span class="md-ellipsis">
@@ -3587,7 +3587,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../tutorials/how_to_debrick_kvm_via_rkdevtool/" class="md-nav__link">
+      <a href="../../tutorials/how_to_unbrick_kvm_via_rkdevtool/" class="md-nav__link">
         
   
   <span class="md-ellipsis">
@@ -4145,16 +4145,31 @@
 <p>Danach werden Sie zur GL.iNet KVM-Konsole weitergeleitet.</p>
 <p><img alt="local access to kvm admin" class="glboxshadow" src="https://static.gl-inet.com/docs/kvm/faq/privacy_error_from_your_browser/local_access.png" /></p>
 <h2 id="can-i-use-my-own-certificate">Kann ich mein eigenes Zertifikat verwenden?<a class="headerlink" href="#can-i-use-my-own-certificate" title="Permanent link">&para;</a></h2>
-<p>Ja. Sie können auf dem KVM Ihr eigenes SSL/TLS-Zertifikat installieren und verwenden. Führen Sie die folgenden Schritte aus.</p>
+<p>Ja. Sie können auf dem KVM Ihr eigenes SSL/TLS-Zertifikat installieren und verwenden. Diese Funktion ist seit Firmware v1.8.0 verfügbar.</p>
+<p>Führen Sie die folgenden Schritte aus.</p>
 <ol>
 <li>
 <p>Besorgen Sie ein SSL/TLS-Zertifikat, das den Hostnamen oder die IP-Adresse abdeckt, über die Sie auf das KVM zugreifen. Um Browserwarnungen zu vermeiden, muss das Zertifikat gültig sein und von einer Zertifizierungsstelle stammen, der Ihr Browser vertraut. Ein selbstsigniertes Zertifikat löst weiterhin eine Warnung aus, sofern Sie Ihr steuerndes Gerät nicht ausdrücklich so konfigurieren, dass es diesem Zertifikat vertraut.</p>
 </li>
 <li>
+<p>Laden Sie Ihre Zertifikatsdatei und den privaten Schlüssel über die KVM-Konsole hoch oder ersetzen Sie beide per SSH oder WinSCP.</p>
+<p><strong>Methode 1 – über die KVM-Konsole</strong></p>
+<p>Folgen Sie den Schritten für Ihre Firmware-Version.</p>
+<details>
+<summary>Für Firmware v1.10</summary>
+<p>Melden Sie sich an der KVM-Konsole an und klicken Sie auf das Zahnradsymbol, um <strong>Settings</strong> zu öffnen.</p>
+<p><img alt="TLS-Zertifikat in den Einstellungen" class="glboxshadow" src="https://static.gl-inet.com/docs/kvm/faq/privacy_error_from_your_browser/1.10_custom_cert1.png" /></p>
+<p>Wählen Sie <strong>Security</strong> und scrollen Sie zum Abschnitt <strong>TLS Certificate</strong>. Klicken Sie auf <strong>Custom</strong> und laden Sie Ihre Zertifikatsdatei und den privaten Schlüssel hoch.</p>
+<p><img alt="Eigenes Zertifikat hochladen" class="glboxshadow" src="https://static.gl-inet.com/docs/kvm/faq/privacy_error_from_your_browser/1.10_custom_cert2.png" /></p>
+</details>
+<details>
+<summary>Für Firmware v1.8 bis v1.9</summary>
 <p>Melden Sie sich an Ihrer KVM-Konsole an. Klicken Sie oben rechts auf das Schildsymbol, um zu <strong>Security</strong> -&gt; <strong>TLS Certificate</strong> zu wechseln.</p>
 <p><img alt="custom cert 1" class="glboxshadow" src="https://static.gl-inet.com/docs/kvm/faq/privacy_error_from_your_browser/custom_cert1.png" /></p>
-<p>Wählen Sie im Popup-Fenster <strong>Custom Certificate</strong> aus und laden Sie anschließend Ihre Zertifikatsdatei und den privaten Schlüssel hoch. Diese Funktion ist seit Firmware v1.8.0 verfügbar.</p>
+<p>Wählen Sie im Popup-Fenster <strong>Custom Certificate</strong> aus und laden Sie anschließend Ihre Zertifikatsdatei und den privaten Schlüssel hoch.</p>
 <p><img alt="custom cert 2" class="glboxshadow" src="https://static.gl-inet.com/docs/kvm/faq/privacy_error_from_your_browser/custom_cert2.png" /></p>
+</details>
+<p><strong>Methode 2 – per SSH oder WinSCP</strong></p>
 <p>Alternativ können Sie das Zertifikat und den privaten Schlüssel auf dem KVM per SSH-Terminal oder WinSCP ersetzen. Beide werden in folgendem Verzeichnis gespeichert:</p>
 <p><code>/etc/kvmd/user/ssl</code></p>
 <p>Ersetzen Sie sie durch Ihr neues SSL-Zertifikat und Ihren privaten Schlüssel.</p>
@@ -4171,7 +4186,7 @@
   <small>
     
       Letztes Update:
-      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="21. Oktober 2026 08:38:37 UTC">21. Oktober 2026</span>
+      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2. Dezember 2026 23:57:16 UTC">2. Dezember 2026</span>
       
     
   </small>

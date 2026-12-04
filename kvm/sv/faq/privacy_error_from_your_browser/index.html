@@ -2099,7 +2099,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../debrick/" class="md-nav__link">
+      <a href="../how_to_unbrick_kvm_via_u-boot/" class="md-nav__link">
         
   
   <span class="md-ellipsis">
@@ -3435,7 +3435,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../debrick/" class="md-nav__link">
+      <a href="../how_to_unbrick_kvm_via_u-boot/" class="md-nav__link">
         
   
   <span class="md-ellipsis">
@@ -3455,7 +3455,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../tutorials/how_to_debrick_kvm_via_rkdevtool/" class="md-nav__link">
+      <a href="../../tutorials/how_to_unbrick_kvm_via_rkdevtool/" class="md-nav__link">
         
   
   <span class="md-ellipsis">
@@ -4013,16 +4013,31 @@
 <p>Därefter omdirigeras du till GL.iNet KVM-konsolen.</p>
 <p><img alt="Lokal åtkomst till KVM-administrationen" class="glboxshadow" src="https://static.gl-inet.com/docs/kvm/faq/privacy_error_from_your_browser/local_access.png" /></p>
 <h2 id="can-i-use-my-own-certificate">Kan jag använda ett eget certifikat?<a class="headerlink" href="#can-i-use-my-own-certificate" title="Permanent link">&para;</a></h2>
-<p>Ja. Du kan installera och använda ett eget SSL/TLS-certifikat på KVM-enheten. Följ stegen nedan.</p>
+<p>Ja. Du kan installera och använda ett eget SSL/TLS-certifikat på KVM-enheten. Funktionen finns sedan firmware v1.8.0.</p>
+<p>Följ stegen nedan.</p>
 <ol>
 <li>
 <p>Skaffa ett SSL/TLS-certifikat som omfattar det värdnamn eller den IP-adress som du använder för att komma åt KVM-enheten. För att undvika varningar i webbläsaren måste certifikatet vara giltigt och utfärdat av en certifikatutfärdare som webbläsaren litar på. Ett självsignerat certifikat ger fortfarande en varning, om du inte uttryckligen konfigurerar den styrande enheten att lita på det.</p>
 </li>
 <li>
+<p>Ladda upp certifikatfilen och den privata nyckeln via KVM-konsolen eller byt ut dem via SSH eller WinSCP.</p>
+<p><strong>Metod 1 – via KVM-konsolen</strong></p>
+<p>Följ anvisningarna för KVM-enhetens firmwareversion.</p>
+<details>
+<summary>För firmware v1.10</summary>
+<p>Logga in på KVM-konsolen och klicka på kugghjulsikonen för att öppna <strong>Settings</strong>.</p>
+<p><img alt="TLS-certifikat i inställningarna" class="glboxshadow" src="https://static.gl-inet.com/docs/kvm/faq/privacy_error_from_your_browser/1.10_custom_cert1.png" /></p>
+<p>Välj <strong>Security</strong> och bläddra ned till <strong>TLS Certificate</strong>. Klicka på <strong>Custom</strong> och ladda upp certifikatfilen och den privata nyckeln.</p>
+<p><img alt="Ladda upp ett eget certifikat" class="glboxshadow" src="https://static.gl-inet.com/docs/kvm/faq/privacy_error_from_your_browser/1.10_custom_cert2.png" /></p>
+</details>
+<details>
+<summary>För firmware v1.8 till v1.9</summary>
 <p>Logga in på KVM-konsolen. Klicka på sköldikonen i det övre högra hörnet för att gå till <strong>Security</strong> -&gt; <strong>TLS Certificate</strong>.</p>
 <p><img alt="Eget certifikat 1" class="glboxshadow" src="https://static.gl-inet.com/docs/kvm/faq/privacy_error_from_your_browser/custom_cert1.png" /></p>
-<p>Välj <strong>Custom Certificate</strong> i popup-fönstret och ladda sedan upp certifikatfilen och den privata nyckeln. Funktionen finns sedan firmware v1.8.0.</p>
+<p>Välj <strong>Custom Certificate</strong> i popup-fönstret och ladda sedan upp certifikatfilen och den privata nyckeln.</p>
 <p><img alt="Eget certifikat 2" class="glboxshadow" src="https://static.gl-inet.com/docs/kvm/faq/privacy_error_from_your_browser/custom_cert2.png" /></p>
+</details>
+<p><strong>Metod 2 – via SSH eller WinSCP</strong></p>
 <p>Du kan också byta ut certifikatet och den privata nyckeln på KVM-enheten via en SSH-terminal eller WinSCP. Certifikatet och nyckeln lagras i följande katalog:</p>
 <p><code>/etc/kvmd/user/ssl</code></p>
 <p>Ersätt dem med ditt nya SSL-certifikat och din nya privata nyckel.</p>
@@ -4039,7 +4054,7 @@
   <small>
     
       Senast uppdaterad:
-      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="21 oktober 2026 09:48:32 UTC">21 oktober 2026</span>
+      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2 december 2026 23:57:16 UTC">2 december 2026</span>
       
     
   </small>

@@ -2099,7 +2099,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../debrick/" class="md-nav__link">
+      <a href="../how_to_unbrick_kvm_via_u-boot/" class="md-nav__link">
         
   
   <span class="md-ellipsis">
@@ -3435,7 +3435,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../debrick/" class="md-nav__link">
+      <a href="../how_to_unbrick_kvm_via_u-boot/" class="md-nav__link">
         
   
   <span class="md-ellipsis">
@@ -3455,7 +3455,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../tutorials/how_to_debrick_kvm_via_rkdevtool/" class="md-nav__link">
+      <a href="../../tutorials/how_to_unbrick_kvm_via_rkdevtool/" class="md-nav__link">
         
   
   <span class="md-ellipsis">
@@ -4013,16 +4013,31 @@
 <p>Nastąpi przekierowanie do konsoli GL.iNet KVM.</p>
 <p><img alt="Lokalny dostęp do konsoli administracyjnej KVM" class="glboxshadow" src="https://static.gl-inet.com/docs/kvm/faq/privacy_error_from_your_browser/local_access.png" /></p>
 <h2 id="can-i-use-my-own-certificate">Czy mogę użyć własnego certyfikatu?<a class="headerlink" href="#can-i-use-my-own-certificate" title="Permanent link">&para;</a></h2>
-<p>Tak. Na KVM można zainstalować i używać własnego certyfikatu SSL/TLS. Wykonaj poniższe czynności.</p>
+<p>Tak. Na KVM można zainstalować i używać własnego certyfikatu SSL/TLS. Ta funkcja jest dostępna od wersji oprogramowania sprzętowego v1.8.0.</p>
+<p>Wykonaj poniższe czynności.</p>
 <ol>
 <li>
 <p>Uzyskaj certyfikat SSL/TLS obejmujący nazwę hosta lub adres IP, pod którym uzyskujesz dostęp do KVM. Aby uniknąć ostrzeżeń przeglądarki, certyfikat musi być ważny i wystawiony przez zaufany urząd certyfikacji. Certyfikat z podpisem własnym nadal będzie powodował ostrzeżenie, chyba że jawnie skonfigurujesz urządzenie sterujące, aby mu ufało.</p>
 </li>
 <li>
+<p>Prześlij plik certyfikatu i klucz prywatny przez konsolę KVM lub zastąp je przez SSH albo WinSCP.</p>
+<p><strong>Metoda 1 – przez konsolę KVM</strong></p>
+<p>Wykonaj kroki odpowiednie dla wersji firmware urządzenia KVM.</p>
+<details>
+<summary>Dla firmware v1.10</summary>
+<p>Zaloguj się do konsoli KVM i kliknij ikonę koła zębatego, aby otworzyć stronę <strong>Settings</strong>.</p>
+<p><img alt="Certyfikat TLS w ustawieniach" class="glboxshadow" src="https://static.gl-inet.com/docs/kvm/faq/privacy_error_from_your_browser/1.10_custom_cert1.png" /></p>
+<p>Wybierz <strong>Security</strong> i przewiń do sekcji <strong>TLS Certificate</strong>. Kliknij <strong>Custom</strong>, a następnie prześlij plik certyfikatu i klucz prywatny.</p>
+<p><img alt="Przesyłanie własnego certyfikatu" class="glboxshadow" src="https://static.gl-inet.com/docs/kvm/faq/privacy_error_from_your_browser/1.10_custom_cert2.png" /></p>
+</details>
+<details>
+<summary>Dla firmware v1.8 do v1.9</summary>
 <p>Zaloguj się do konsoli KVM. Kliknij ikonę tarczy w prawym górnym rogu, aby przejść do <strong>Security</strong> -&gt; <strong>TLS Certificate</strong>.</p>
 <p><img alt="Własny certyfikat — krok 1" class="glboxshadow" src="https://static.gl-inet.com/docs/kvm/faq/privacy_error_from_your_browser/custom_cert1.png" /></p>
-<p>W wyświetlonym oknie wybierz <strong>Custom Certificate</strong>, a następnie prześlij plik certyfikatu i klucz prywatny. Ta funkcja jest dostępna od wersji oprogramowania sprzętowego v1.8.0.</p>
+<p>W wyświetlonym oknie wybierz <strong>Custom Certificate</strong>, a następnie prześlij plik certyfikatu i klucz prywatny.</p>
 <p><img alt="Własny certyfikat — krok 2" class="glboxshadow" src="https://static.gl-inet.com/docs/kvm/faq/privacy_error_from_your_browser/custom_cert2.png" /></p>
+</details>
+<p><strong>Metoda 2 – przez SSH lub WinSCP</strong></p>
 <p>Możesz też zastąpić certyfikat i klucz prywatny na KVM przez terminal SSH lub WinSCP. Certyfikat i klucz znajdują się w katalogu:</p>
 <p><code>/etc/kvmd/user/ssl</code></p>
 <p>Zastąp je nowym certyfikatem SSL i kluczem prywatnym.</p>
@@ -4039,7 +4054,7 @@
   <small>
     
       Ostatnia aktualizacja:
-      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="16 października 2026 10:08:55 UTC">16 października 2026</span>
+      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2 grudnia 2026 23:57:16 UTC">2 grudnia 2026</span>
       
     
   </small>

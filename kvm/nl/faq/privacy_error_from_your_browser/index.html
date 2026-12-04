@@ -2099,7 +2099,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../debrick/" class="md-nav__link">
+      <a href="../how_to_unbrick_kvm_via_u-boot/" class="md-nav__link">
         
   
   <span class="md-ellipsis">
@@ -3435,7 +3435,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../debrick/" class="md-nav__link">
+      <a href="../how_to_unbrick_kvm_via_u-boot/" class="md-nav__link">
         
   
   <span class="md-ellipsis">
@@ -3455,7 +3455,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../tutorials/how_to_debrick_kvm_via_rkdevtool/" class="md-nav__link">
+      <a href="../../tutorials/how_to_unbrick_kvm_via_rkdevtool/" class="md-nav__link">
         
   
   <span class="md-ellipsis">
@@ -4013,16 +4013,31 @@
 <p>U wordt dan doorgestuurd naar de console van de GL.iNet KVM.</p>
 <p><img alt="Lokale toegang tot de KVM-beheerpagina" class="glboxshadow" src="https://static.gl-inet.com/docs/kvm/faq/privacy_error_from_your_browser/local_access.png" /></p>
 <h2 id="can-i-use-my-own-certificate">Kan ik mijn eigen certificaat gebruiken?<a class="headerlink" href="#can-i-use-my-own-certificate" title="Permanent link">&para;</a></h2>
-<p>Ja. U kunt uw eigen SSL/TLS-certificaat op de KVM installeren en gebruiken. Volg de onderstaande stappen.</p>
+<p>Ja. U kunt uw eigen SSL/TLS-certificaat op de KVM installeren en gebruiken. Deze functie is beschikbaar vanaf firmware v1.8.0.</p>
+<p>Volg de onderstaande stappen.</p>
 <ol>
 <li>
 <p>Verkrijg een SSL/TLS-certificaat dat geldt voor de hostnaam of het IP-adres waarmee u de KVM opent. Om browserwaarschuwingen te voorkomen, moet het certificaat geldig zijn en zijn uitgegeven door een certificeringsinstantie die uw browser vertrouwt. Een zelfondertekend certificaat leidt nog steeds tot een waarschuwing, tenzij u uw besturende apparaat expliciet zo configureert dat het dit certificaat vertrouwt.</p>
 </li>
 <li>
+<p>Upload het certificaatbestand en de privésleutel via de KVM-console of vervang ze via SSH of WinSCP.</p>
+<p><strong>Methode 1 – via de KVM-console</strong></p>
+<p>Volg de stappen voor de firmwareversie van uw KVM.</p>
+<details>
+<summary>Voor firmware v1.10</summary>
+<p>Meld u aan bij de KVM-console en klik op het tandwielpictogram om <strong>Settings</strong> te openen.</p>
+<p><img alt="TLS-certificaat in de instellingen" class="glboxshadow" src="https://static.gl-inet.com/docs/kvm/faq/privacy_error_from_your_browser/1.10_custom_cert1.png" /></p>
+<p>Selecteer <strong>Security</strong> en scrol omlaag naar <strong>TLS Certificate</strong>. Klik op <strong>Custom</strong> en upload uw certificaatbestand en privésleutel.</p>
+<p><img alt="Een eigen certificaat uploaden" class="glboxshadow" src="https://static.gl-inet.com/docs/kvm/faq/privacy_error_from_your_browser/1.10_custom_cert2.png" /></p>
+</details>
+<details>
+<summary>Voor firmware v1.8 tot en met v1.9</summary>
 <p>Meld u aan bij de console van uw KVM. Klik rechtsboven op het schildpictogram om naar <strong>Security</strong> -&gt; <strong>TLS Certificate</strong> te gaan.</p>
 <p><img alt="Eigen certificaat 1" class="glboxshadow" src="https://static.gl-inet.com/docs/kvm/faq/privacy_error_from_your_browser/custom_cert1.png" /></p>
-<p>Selecteer in het pop-upvenster <strong>Custom Certificate</strong> en upload uw certificaatbestand en privésleutel. Deze functie is beschikbaar vanaf firmware v1.8.0.</p>
+<p>Selecteer in het pop-upvenster <strong>Custom Certificate</strong> en upload uw certificaatbestand en privésleutel.</p>
 <p><img alt="Eigen certificaat 2" class="glboxshadow" src="https://static.gl-inet.com/docs/kvm/faq/privacy_error_from_your_browser/custom_cert2.png" /></p>
+</details>
+<p><strong>Methode 2 – via SSH of WinSCP</strong></p>
 <p>U kunt het certificaat en de privésleutel op de KVM ook vervangen via een SSH-terminal of WinSCP. Het certificaat en de sleutel staan in de volgende map:</p>
 <p><code>/etc/kvmd/user/ssl</code></p>
 <p>Vervang ze door uw nieuwe SSL-certificaat en privésleutel.</p>
@@ -4039,7 +4054,7 @@
   <small>
     
       Laatst geüpdatet:
-      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="21 oktober 2026 09:48:32 UTC">21 oktober 2026</span>
+      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2 december 2026 23:57:16 UTC">2 december 2026</span>
       
     
   </small>

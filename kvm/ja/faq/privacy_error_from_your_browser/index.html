@@ -2099,7 +2099,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../debrick/" class="md-nav__link">
+      <a href="../how_to_unbrick_kvm_via_u-boot/" class="md-nav__link">
         
   
   <span class="md-ellipsis">
@@ -3435,7 +3435,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../debrick/" class="md-nav__link">
+      <a href="../how_to_unbrick_kvm_via_u-boot/" class="md-nav__link">
         
   
   <span class="md-ellipsis">
@@ -3455,7 +3455,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../tutorials/how_to_debrick_kvm_via_rkdevtool/" class="md-nav__link">
+      <a href="../../tutorials/how_to_unbrick_kvm_via_rkdevtool/" class="md-nav__link">
         
   
   <span class="md-ellipsis">
@@ -4013,16 +4013,31 @@
 <p>その後、GL.iNet KVM コンソールにリダイレクトされます。</p>
 <p><img alt="local access to kvm admin" class="glboxshadow" src="https://static.gl-inet.com/docs/kvm/faq/privacy_error_from_your_browser/local_access.png" /></p>
 <h2 id="can-i-use-my-own-certificate">独自の証明書を使用できますか？<a class="headerlink" href="#can-i-use-my-own-certificate" title="Permanent link">&para;</a></h2>
-<p>はい。独自の SSL/TLS 証明書を KVM にインストールして使用できます。以下の手順に従ってください。</p>
+<p>はい。独自の SSL/TLS 証明書を KVM にインストールして使用できます。この機能はファームウェア v1.8.0 以降で利用可能です。</p>
+<p>以下の手順に従ってください。</p>
 <ol>
 <li>
 <p>KVM へのアクセスに使用するホスト名または IP アドレスを対象とする SSL/TLS 証明書を取得します。ブラウザの警告を回避するには、証明書が有効で、ブラウザが信頼する認証局によって発行されている必要があります。自己署名証明書は、制御側デバイスでその証明書を信頼するよう明示的に設定しない限り、引き続き警告の原因となります。</p>
 </li>
 <li>
+<p>KVM コンソールで証明書ファイルと秘密キーをアップロードするか、SSH または WinSCP で置き換えます。</p>
+<p><strong>方法 1：KVM コンソールを使用する</strong></p>
+<p>KVM のファームウェアのバージョンに応じた手順に従ってください。</p>
+<details>
+<summary>ファームウェア v1.10</summary>
+<p>KVM コンソールにログインし、歯車アイコンをクリックして <strong>Settings</strong> ページを開きます。</p>
+<p><img alt="設定画面の TLS 証明書" class="glboxshadow" src="https://static.gl-inet.com/docs/kvm/faq/privacy_error_from_your_browser/1.10_custom_cert1.png" /></p>
+<p><strong>Security</strong> を選択し、<strong>TLS Certificate</strong> セクションまでスクロールします。<strong>Custom</strong> をクリックして、証明書ファイルと秘密キーをアップロードします。</p>
+<p><img alt="独自の証明書のアップロード" class="glboxshadow" src="https://static.gl-inet.com/docs/kvm/faq/privacy_error_from_your_browser/1.10_custom_cert2.png" /></p>
+</details>
+<details>
+<summary>ファームウェア v1.8 ～ v1.9</summary>
 <p>KVM コンソールにログインします。右上隅の盾アイコンをクリックして、<strong>Security</strong> -&gt; <strong>TLS Certificate</strong> に移動します。</p>
 <p><img alt="custom cert 1" class="glboxshadow" src="https://static.gl-inet.com/docs/kvm/faq/privacy_error_from_your_browser/custom_cert1.png" /></p>
-<p>ポップアップ ウィンドウで <strong>Custom Certificate</strong> を選択し、証明書ファイルと秘密キーをアップロードします。この機能はファームウェア v1.8.0 以降で利用可能です。</p>
+<p>ポップアップ ウィンドウで <strong>Custom Certificate</strong> を選択し、証明書ファイルと秘密キーをアップロードします。</p>
 <p><img alt="custom cert 2" class="glboxshadow" src="https://static.gl-inet.com/docs/kvm/faq/privacy_error_from_your_browser/custom_cert2.png" /></p>
+</details>
+<p><strong>方法 2：SSH または WinSCP を使用する</strong></p>
 <p>または、SSH ターミナルや WinSCP 経由で KVM 上の証明書と秘密キーを置き換えることもできます。証明書と秘密キーは次のディレクトリに保存されています。</p>
 <p><code>/etc/kvmd/user/ssl</code></p>
 <p>これらを新しい SSL 証明書と秘密キーに置き換えます。</p>
@@ -4039,7 +4054,7 @@
   <small>
     
       最終更新日:
-      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年10月21日 08:45:04 UTC">2026年10月21日</span>
+      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年12月2日 23:57:16 UTC">2026年12月2日</span>
       
     
   </small>

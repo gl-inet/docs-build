@@ -2099,7 +2099,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../debrick/" class="md-nav__link">
+      <a href="../how_to_unbrick_kvm_via_u-boot/" class="md-nav__link">
         
   
   <span class="md-ellipsis">
@@ -3435,7 +3435,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../debrick/" class="md-nav__link">
+      <a href="../how_to_unbrick_kvm_via_u-boot/" class="md-nav__link">
         
   
   <span class="md-ellipsis">
@@ -3455,7 +3455,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../tutorials/how_to_debrick_kvm_via_rkdevtool/" class="md-nav__link">
+      <a href="../../tutorials/how_to_unbrick_kvm_via_rkdevtool/" class="md-nav__link">
         
   
   <span class="md-ellipsis">
@@ -4013,16 +4013,31 @@
 <p>Verrai quindi reindirizzato alla console del KVM GL.iNet.</p>
 <p><img alt="local access to kvm admin" class="glboxshadow" src="https://static.gl-inet.com/docs/kvm/faq/privacy_error_from_your_browser/local_access.png" /></p>
 <h2 id="can-i-use-my-own-certificate">Posso usare un certificato personale?<a class="headerlink" href="#can-i-use-my-own-certificate" title="Permanent link">&para;</a></h2>
-<p>Sì. Puoi installare e usare un certificato SSL/TLS personale sul KVM. Segui i passaggi indicati di seguito.</p>
+<p>Sì. Puoi installare e usare un certificato SSL/TLS personale sul KVM. Questa funzione è disponibile dal firmware v1.8.0.</p>
+<p>Segui i passaggi indicati di seguito.</p>
 <ol>
 <li>
 <p>Procurati un certificato SSL/TLS che includa il nome host o l'indirizzo IP usato per accedere al KVM. Per evitare gli avvisi del browser, il certificato deve essere valido ed emesso da un'autorità di certificazione attendibile per il browser. Un certificato autofirmato continuerà a generare un avviso, a meno che il dispositivo di controllo non sia configurato esplicitamente per considerarlo attendibile.</p>
 </li>
 <li>
+<p>Carica il file del certificato e la chiave privata dalla console del KVM oppure sostituiscili tramite SSH o WinSCP.</p>
+<p><strong>Metodo 1 – dalla console del KVM</strong></p>
+<p>Segui i passaggi per la versione del firmware del tuo KVM.</p>
+<details>
+<summary>Per il firmware v1.10</summary>
+<p>Accedi alla console del KVM e fai clic sull'icona a forma di ingranaggio per aprire <strong>Settings</strong>.</p>
+<p><img alt="Certificato TLS nelle impostazioni" class="glboxshadow" src="https://static.gl-inet.com/docs/kvm/faq/privacy_error_from_your_browser/1.10_custom_cert1.png" /></p>
+<p>Seleziona <strong>Security</strong> e scorri fino alla sezione <strong>TLS Certificate</strong>. Fai clic su <strong>Custom</strong>, quindi carica il file del certificato e la chiave privata.</p>
+<p><img alt="Caricamento di un certificato personale" class="glboxshadow" src="https://static.gl-inet.com/docs/kvm/faq/privacy_error_from_your_browser/1.10_custom_cert2.png" /></p>
+</details>
+<details>
+<summary>Per le versioni del firmware da v1.8 a v1.9</summary>
 <p>Accedi alla console del KVM. Fai clic sull'icona a forma di scudo nell'angolo in alto a destra per andare su <strong>Security</strong> -&gt; <strong>TLS Certificate</strong>.</p>
 <p><img alt="custom cert 1" class="glboxshadow" src="https://static.gl-inet.com/docs/kvm/faq/privacy_error_from_your_browser/custom_cert1.png" /></p>
-<p>Nella finestra visualizzata, seleziona <strong>Custom Certificate</strong>, quindi carica il file del certificato e la chiave privata. Questa funzione è disponibile dal firmware v1.8.0.</p>
+<p>Nella finestra visualizzata, seleziona <strong>Custom Certificate</strong>, quindi carica il file del certificato e la chiave privata.</p>
 <p><img alt="custom cert 2" class="glboxshadow" src="https://static.gl-inet.com/docs/kvm/faq/privacy_error_from_your_browser/custom_cert2.png" /></p>
+</details>
+<p><strong>Metodo 2 – tramite SSH o WinSCP</strong></p>
 <p>In alternativa, puoi sostituire il certificato e la chiave privata sul KVM tramite un terminale SSH o WinSCP. Il certificato e la chiave si trovano nella seguente directory:</p>
 <p><code>/etc/kvmd/user/ssl</code></p>
 <p>Sostituiscili con il nuovo certificato SSL e la nuova chiave privata.</p>
@@ -4039,7 +4054,7 @@
   <small>
     
       Ultimo aggiornamento:
-      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="16 ottobre 2026 09:47:24 UTC">16 ottobre 2026</span>
+      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="4 dicembre 2026 07:23:18 UTC">4 dicembre 2026</span>
       
     
   </small>

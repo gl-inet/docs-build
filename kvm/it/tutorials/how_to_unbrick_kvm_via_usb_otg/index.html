@@ -15,7 +15,7 @@
         <link rel="canonical" href="https://docs.gl-inet.com/kvm/it/tutorials/how_to_unbrick_kvm_via_usb_otg/">
       
       
-        <link rel="prev" href="../how_to_debrick_kvm_via_rkdevtool/">
+        <link rel="prev" href="../how_to_unbrick_kvm_via_rkdevtool/">
       
       
         <link rel="next" href="../how_to_export_device_and_app_logs/">
@@ -2034,7 +2034,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../faq/debrick/" class="md-nav__link">
+      <a href="../../faq/how_to_unbrick_kvm_via_u-boot/" class="md-nav__link">
         
   
   <span class="md-ellipsis">
@@ -3374,7 +3374,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../faq/debrick/" class="md-nav__link">
+      <a href="../../faq/how_to_unbrick_kvm_via_u-boot/" class="md-nav__link">
         
   
   <span class="md-ellipsis">
@@ -3394,7 +3394,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../how_to_debrick_kvm_via_rkdevtool/" class="md-nav__link">
+      <a href="../how_to_unbrick_kvm_via_rkdevtool/" class="md-nav__link">
         
   
   <span class="md-ellipsis">
@@ -3460,15 +3460,15 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#supported-devices" class="md-nav__link">
-    Dispositivi supportati
+  <a href="#supported-models" class="md-nav__link">
+    Modelli supportati
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#prerequisites" class="md-nav__link">
-    Prerequisiti
+  <a href="#preparation" class="md-nav__link">
+    Preparazione
   </a>
   
 </li>
@@ -3970,15 +3970,15 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#supported-devices" class="md-nav__link">
-    Dispositivi supportati
+  <a href="#supported-models" class="md-nav__link">
+    Modelli supportati
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#prerequisites" class="md-nav__link">
-    Prerequisiti
+  <a href="#preparation" class="md-nav__link">
+    Preparazione
   </a>
   
 </li>
@@ -4036,43 +4036,55 @@
   <!-- Markdown content -->
   <h1 id="how-to-unbrick-kvm-via-usb-otg">Come ripristinare il KVM tramite USB OTG<a class="headerlink" href="#how-to-unbrick-kvm-via-usb-otg" title="Permanent link">&para;</a></h1>
 <p>Questo tutorial spiega come ripristinare un dispositivo KVM GL.iNet tramite USB OTG. Questo metodo è adatto ai casi in cui il KVM è bloccato e non può essere ripristinato con un normale aggiornamento del firmware o con la modalità di ripristino U-Boot.</p>
-<h2 id="supported-devices">Dispositivi supportati<a class="headerlink" href="#supported-devices" title="Permanent link">&para;</a></h2>
+<p><strong>Nota:</strong> Questo metodo si applica solo al GL-RMQ1 (Comet Q). Per ripristinare gli altri modelli KVM, usa U-Boot. Consulta <a href="../../faq/how_to_unbrick_kvm_via_u-boot/">Ripristinare il KVM con U-Boot</a>.</p>
+<h2 id="supported-models">Modelli supportati<a class="headerlink" href="#supported-models" title="Permanent link">&para;</a></h2>
+<div class="admonition note">
+<p class="admonition-title">Modelli supportati</p>
 <ul>
-<li>RMQ1</li>
+<li>GL-RMQ1 (Comet Q)</li>
 </ul>
-<h2 id="prerequisites">Prerequisiti<a class="headerlink" href="#prerequisites" title="Permanent link">&para;</a></h2>
-<p>Prepara i seguenti strumenti per ripristinare il dispositivo.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Modelli non supportati</p>
 <ul>
-<li>Un computer con Windows, macOS o Ubuntu</li>
+<li>GL-RM1 (Comet)</li>
+<li>GL-RM1PE (Comet PoE)</li>
+<li>GL-RM10 (Comet Pro)</li>
+<li>GL-RM10RC (Comet 5G)</li>
+<li>GL-RM4PE (Comet X)</li>
+</ul>
+</div>
+<h2 id="preparation">Preparazione<a class="headerlink" href="#preparation" title="Permanent link">&para;</a></h2>
+<p>Prepara quanto segue per il ripristino.</p>
+<ul>
+<li>Un computer con Windows, macOS o Ubuntu e una porta USB-C che supporti il trasferimento di dati</li>
+<li>Uno spillo da inserire nel foro del pulsante Reset</li>
 </ul>
 <p><strong>Nota</strong></p>
 <ul>
 <li>
-<p>Non collegare RMQ1 a un alimentatore tramite la sua porta USB-C.</p>
+<p>Non collegare il GL-RMQ1 a un alimentatore tramite il cavo USB-C integrato.</p>
 </li>
 <li>
-<p>Prima di scrivere il firmware, esegui il backup della partizione <code>factory</code> per conservare i dati specifici del dispositivo (come indirizzo MAC e certificato). Se l'interfaccia web è ancora accessibile, vai su <strong>Toolbox</strong> → <strong>Terminal</strong> → <strong>Access</strong> ed esegui il seguente comando:</p>
+<p>Prima di scrivere il firmware, esegui il backup della partizione <code>factory</code> per conservare i dati specifici del dispositivo (come indirizzo MAC e certificato). Se l'interfaccia web è ancora accessibile, vai su <strong>Toolbox</strong> -&gt; <strong>Terminal</strong>, fai clic su <strong>Access</strong> ed esegui il comando seguente:</p>
 <div class="highlight"><pre><span></span><code>dd if=/dev/mtd6 of=/userdata/media/factory.bin
 </code></pre></div>
 <p>Il file di backup comparirà in <strong>Virtual Media</strong> e potrà essere scaricato sul computer locale.</p>
 </li>
 <li>
-<p>Non scollegare il cavo USB-C tra RMQ1 e il computer durante il ripristino; in caso contrario, il dispositivo potrebbe danneggiarsi.</p>
-</li>
-<li>
-<p>Se desideri che il dispositivo si riavvii automaticamente dopo la scrittura del firmware, vai su <strong>Settings</strong> → <strong>Options</strong> → <strong>Reboot to Normal Mode After Download</strong> e attiva l'opzione prima di iniziare. Se l'opzione non è attiva, dovrai riavviare manualmente il dispositivo al termine della scrittura, scollegando e ricollegando il cavo di alimentazione.</p>
+<p>Non scollegare il cavo USB-C tra GL-RMQ1 e il computer durante il ripristino; in caso contrario, il dispositivo potrebbe danneggiarsi.</p>
 </li>
 </ul>
 <h2 id="unbrick-steps">Procedura di ripristino<a class="headerlink" href="#unbrick-steps" title="Permanent link">&para;</a></h2>
 <h3 id="windows">Windows<a class="headerlink" href="#windows" title="Permanent link">&para;</a></h3>
 <ol>
 <li>
-<p>Scarica sul computer il firmware U-Boot per RMQ1 da <a href="https://dl.gl-inet.com/kvm/rmq1/stable">questa pagina</a> (seleziona <strong>DOWNLOAD FOR USB OTG</strong>).</p>
+<p>Scarica sul computer il firmware U-Boot per GL-RMQ1 da <a href="https://dl.gl-inet.com/kvm/rmq1/stable">questa pagina</a> (seleziona <strong>DOWNLOAD FOR USB OTG</strong>).</p>
 <p><img alt="rmq1" class="glboxshadow" src="https://static.gl-inet.com/docs/kvm/tutorials/how_to_unbrick_kvm_via_usb_otg/rmq1-usbotg.png" /></p>
 </li>
 <li>
 <p>Installa i driver USB:</p>
-<ul>
+<ol>
 <li>
 <p>Scarica sul computer il pacchetto dei driver da <a href="https://fw.gl-inet.com/tools/ax/Driver_V1.20.46.1.7z">questo link</a> ed estrailo in una cartella a scelta.</p>
 </li>
@@ -4082,11 +4094,11 @@
 <p><img alt="driver-2" class="glboxshadow" src="https://static.gl-inet.com/docs/kvm/tutorials/how_to_unbrick_kvm_via_usb_otg/driver-2.png" /></p>
 <p><img alt="driver-3" class="glboxshadow" src="https://static.gl-inet.com/docs/kvm/tutorials/how_to_unbrick_kvm_via_usb_otg/driver-3.png" /></p>
 </li>
-</ul>
+</ol>
 </li>
 <li>
 <p>Installa lo strumento AXDL.</p>
-<ul>
+<ol>
 <li>
 <p>Scarica AXDL sul computer da <a href="https://fw.gl-inet.com/tools/ax/AXDL_V1.24.22.1.7z">questo link</a> ed estrailo in una cartella facilmente accessibile.</p>
 </li>
@@ -4094,7 +4106,11 @@
 <p>Fai doppio clic sul file <code>AXDL.exe</code> per avviare lo strumento di scrittura del firmware.</p>
 <p><img alt="axdl-1" class="glboxshadow" src="https://static.gl-inet.com/docs/kvm/tutorials/how_to_unbrick_kvm_via_usb_otg/axdl-1.png" /></p>
 </li>
-</ul>
+</ol>
+</li>
+<li>
+<p>Facoltativo: per riavviare automaticamente il dispositivo dopo la scrittura del firmware, apri il pannello di AXDL e vai su <strong>Settings</strong> -&gt; <strong>Options</strong>. Attiva <strong>Reboot to normal after download</strong> e fai clic su <strong>OK</strong>. Se l'opzione è disattivata, attendi che AXDL mostri <code>Passed</code>, quindi scollega e ricollega il cavo USB-C tra il GL-RMQ1 e il computer per riavviare il dispositivo.</p>
+<p><img alt="AXDL" class="glboxshadow" src="https://static.gl-inet.com/docs/kvm/tutorials/how_to_unbrick_kvm_via_usb_otg/enable_reboot.png" /></p>
 </li>
 <li>
 <p>Apri il pannello di AXDL, fai clic su <code>load.axp</code> e seleziona il firmware scaricato al passaggio 1 per caricarlo.</p>
@@ -4103,9 +4119,7 @@
 <p><img alt="axdl-3" class="glboxshadow" src="https://static.gl-inet.com/docs/kvm/tutorials/how_to_unbrick_kvm_via_usb_otg/axdl-3.png" /></p>
 </li>
 <li>
-<p>Spegni il dispositivo KVM. Tieni premuto il pulsante RESET sul fondo di RMQ1 e collega il dispositivo al computer con il cavo USB-C incluso.</p>
-</li>
-<li>
+<p>Spegni il GL-RMQ1. Inserisci uno spillo nel foro RESET sul fondo e <strong>tieni premuto il pulsante mentre colleghi il GL-RMQ1 al computer con il cavo USB-C in dotazione</strong>.</p>
 <p>Quando compare <code>Downloading...</code> nella colonna di stato, rilascia il pulsante RESET.</p>
 <p><img alt="axdl-4" class="glboxshadow" src="https://static.gl-inet.com/docs/kvm/tutorials/how_to_unbrick_kvm_via_usb_otg/axdl-4.png" /></p>
 </li>
@@ -4121,7 +4135,7 @@
 <p>Installa la toolchain Rust tramite <a href="https://rustup.rs/">rustup</a></p>
 </li>
 <li>
-<p>Scarica sul computer il firmware U-Boot per RMQ1 da <a href="https://dl.gl-inet.com/kvm/rmq1/stable">questa pagina</a> (seleziona <strong>DOWNLOAD FOR USB OTG</strong>).</p>
+<p>Scarica sul computer il firmware U-Boot per GL-RMQ1 da <a href="https://dl.gl-inet.com/kvm/rmq1/stable">questa pagina</a> (seleziona <strong>DOWNLOAD FOR USB OTG</strong>).</p>
 <p><img alt="rmq1" class="glboxshadow" src="https://static.gl-inet.com/docs/kvm/tutorials/how_to_unbrick_kvm_via_usb_otg/rmq1-usbotg.png" /></p>
 </li>
 <li>
@@ -4169,14 +4183,11 @@ sudo udevadm control --reload
 <p>Lo strumento mostrerà <code>Waiting for device to be ready</code> ed entrerà in attesa.</p>
 </li>
 <li>
-<p>Spegni il dispositivo KVM. Tieni premuto il pulsante RESET sul fondo di RMQ1 e collega il dispositivo al computer con il cavo USB-C incluso.</p>
+<p>Spegni il GL-RMQ1. Inserisci uno spillo nel foro RESET sul fondo e <strong>tieni premuto il pulsante mentre colleghi il GL-RMQ1 al computer con il cavo USB-C in dotazione</strong>.</p>
 </li>
 <li>
 <p>Attendi il completamento della scrittura del firmware.</p>
-<p><strong>Nota:</strong> al termine della scrittura, il dispositivo potrebbe non riavviarsi automaticamente. <strong>Spegni e riaccendi</strong> manualmente RMQ1 per attivare il nuovo firmware.</p>
-<p><strong>Output previsto</strong></p>
-<p>Dopo una scrittura riuscita, il terminale mostrerà l'output riportato di seguito.</p>
-<p>Nota: gli avvisi del compilatore possono essere ignorati.</p>
+<p>Al termine della scrittura, il terminale dovrebbe mostrare un risultato simile a quello riportato di seguito. Puoi ignorare gli avvisi del compilatore.</p>
 <div class="highlight"><pre><span></span><code>$ cargo run --bin axdl-cli --package axdl-cli -- --file glkvm-RMQ1-nand-1.8.1-0518-1779101289.axp --wait-for-device
 warning: `axdl` (lib) generated 6 warnings
    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.07s
@@ -4201,6 +4212,7 @@ Downloading image ROOTFS
 Downloading image SPL
 Done
 </code></pre></div>
+<p>Se il dispositivo non si riavvia automaticamente dopo la scrittura, spegni e riaccendi il GL-RMQ1 per avviarlo con il nuovo firmware.</p>
 </li>
 </ol>
 <hr />
@@ -4214,7 +4226,7 @@ Done
   <small>
     
       Ultimo aggiornamento:
-      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="21 ottobre 2026 08:38:37 UTC">21 ottobre 2026</span>
+      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="4 dicembre 2026 07:29:24 UTC">4 dicembre 2026</span>
       
     
   </small>
