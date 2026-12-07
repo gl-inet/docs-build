@@ -2427,6 +2427,8 @@
       
         
       
+        
+      
     
     
     
@@ -2553,6 +2555,27 @@
   
   <span class="md-ellipsis">
     TCP または UDP
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../faq/openvpn_dco/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    OpenVPN DCO
   </span>
   
 
@@ -7465,14 +7488,13 @@
 <h2 id="preparations">準備<a class="headerlink" href="#preparations" title="Permanent link">&para;</a></h2>
 <h3 id="check-if-you-have-a-public-ip">パブリックIPがあるか確認する<a class="headerlink" href="#check-if-you-have-a-public-ip" title="Permanent link">&para;</a></h3>
 <p>まず、GL-MT6000 の WAN 側にパブリックIPアドレスがあることを確認してください。そうでない場合、旅行中にトラベルルーターからVPN接続を確立できません。</p>
-<p>パブリックIPアドレスを確認するには、Webブラウザーを開き、アドレスバーに <a href="https://whatismyipaddress.com/" target="_blank">what is my ip</a> と入力します。</p>
-<p><img alt="whatismyip" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/build_your_own_wireguard_server/whatismyip.jpg" /></p>
+<p>パブリックIPアドレスを確認するには、Webブラウザーを開き、アドレスバーに <a href="https://ipcheck.ing/" target="_blank">ipcheck.ing</a> と入力します。</p>
+<p><img alt="ipcheck" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/build_your_own_wireguard_server/ipcheck.png" /></p>
 <p>パブリックIPアドレスが表示されます。その値が ISP が GL-MT6000 に割り当てた WAN IP と一致していれば、パブリックIPアドレスを利用しています。</p>
 <p>パブリックIPアドレスがない場合は、以下を参考にしてください。</p>
 <ol>
-<li>メインルーターがある場合は、その管理パネルにログインし、ISP からパブリックIPを取得しているか確認します。</li>
+<li>サーバーの上位にメインルーターなど別のルーターがある場合は、そのルーターにログインし、ISP からパブリック IP アドレスを取得しているか確認します。</li>
 <li>ISP にパブリックIPアドレスの提供を依頼します。追加料金が必要な場合があります。</li>
-<li>上記 2 つの方法が使えない場合（ネットワークが CGNAT 配下にある場合など）は、SD-WAN ソリューション <a href="../../interface_guide/astrowarp/" target="_blank">AstroWarp</a> の利用をご検討ください。</li>
 </ol>
 <h3 id="check-if-port-forwarding-is-required">ポートフォワーディングが必要か確認する<a class="headerlink" href="#check-if-port-forwarding-is-required" title="Permanent link">&para;</a></h3>
 <details>
@@ -7492,19 +7514,19 @@
 <p>GL.iNetルーターが NAT 配下にある場合は、メインルーター側で GL.iNetルーター向けに <strong>Port Forwarding</strong> を設定します。</p>
 <p><img alt="togologywgtp" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/build_your_own_wireguard_server/topologywgtp.jpg" /></p>
 <p>例: 自宅のメインルーターが TP-Link ルーターの場合。</p>
-<p>自宅ルーターの Wi-Fi または LAN に接続して Web 管理パネルにログインします。ISP から取得している WAN IP アドレスを確認してください。下の画像では、パブリックIP が <strong>42.200.00.00</strong> であることが分かります。</p>
+<p>自宅ルーターの Wi-Fi または LAN に接続して Web 管理パネルにログインします。ISP から取得している WAN IP アドレスを確認してください。下の画像では、パブリック IP アドレスを <strong>42.200.00.00</strong> と表示しています（一部を伏せています）。</p>
 <p><img alt="tp_home" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/build_your_own_wireguard_server/tp_home.png" /></p>
 <p><strong>Port Forwarding を設定する前に、メインルーター側で GL.iNetルーターの IP アドレスを予約し、固定IPを割り当てることを推奨します。</strong> そうしないと、メインルーターまたは GL.iNetルーターの再起動後に別の IP アドレスが割り当てられ、ポートフォワーディングルールが機能しなくなる場合があります。</p>
 <p>その後、メインルーター側で GL.iNetルーター向けの Port Forwarding を設定します。</p>
 <ol>
 <li>
-<p>「Advanced」に移動して「virtual Server」をクリックし、「Add」をクリックします。</p>
+<p>「Advanced」に移動して「Virtual Server」をクリックし、「Add」をクリックします。</p>
 </li>
 <li>
 <p>Internal IP (Device IP): GL.iNet Router に割り当てられている IP アドレスです。TP-Link のクライアント一覧で確認できます。</p>
 </li>
 <li>
-<p>External/Internal port:  両方とも "51820" を入力してください。</p>
+<p>External/Internal port:  両方の欄に <code>51820</code> を入力します。</p>
 </li>
 <li>
 <p>Protocol:  "All"、"UDP"、または "TCP/UDP" を選択できます。</p>
@@ -7567,7 +7589,7 @@
 <p>プロファイルを追加して <strong>Apply</strong> をクリックすると、設定を QR コード、プレーンテキスト、ダウンロード可能な <code>.conf</code> ファイルの 3 形式で取得できます。</p>
 <ul>
 <li>
-<p><strong>QR コード</strong>：標準の WireGuard プロファイルをインポートするには、WireGuard アプリで QR コードを読み取ります。難読化を有効にした場合は、AmneziaWG アプリか、AmneziaWG の難読化に対応する別のクライアントを使用してください。</p>
+<p><strong>QR コード</strong>：標準プロファイルをインポートするには、WireGuard アプリで QR コードを読み取ります。難読化を有効にした場合は、AmneziaWG または対応する別のアプリを使用してください。</p>
 <p><img alt="client configuration qrcode" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/build_your_own_wireguard_server/download_config_qrcode.png" /></p>
 </li>
 <li>
@@ -7652,7 +7674,7 @@
     <span class="md-icon" title="最終更新日">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1-2.1-2M12.5 7v5.2l4 2.4-1 1L11 13V7h1.5M11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2v1.8Z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年11月25日 04:59:15 UTC">2026年11月25日</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年12月4日 00:02:40 UTC">2026年12月4日</span>
   </span>
 
     

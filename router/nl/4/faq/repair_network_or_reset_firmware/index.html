@@ -2158,18 +2158,18 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#repair-network" class="md-nav__link">
+  <a href="#network-repair" class="md-nav__link">
     <span class="md-ellipsis">
-      Repair network
+      Netwerkherstel
     </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#reset-to-factory" class="md-nav__link">
+  <a href="#factory-reset" class="md-nav__link">
     <span class="md-ellipsis">
-      Reset to factory
+      Fabrieksinstellingen herstellen
     </span>
   </a>
   
@@ -2469,6 +2469,8 @@
       
         
       
+        
+      
     
     
     
@@ -2595,6 +2597,27 @@
   
   <span class="md-ellipsis">
     TCP of UDP
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../openvpn_dco/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    OpenVPN DCO
   </span>
   
 
@@ -7154,18 +7177,18 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#repair-network" class="md-nav__link">
+  <a href="#network-repair" class="md-nav__link">
     <span class="md-ellipsis">
-      Repair network
+      Netwerkherstel
     </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#reset-to-factory" class="md-nav__link">
+  <a href="#factory-reset" class="md-nav__link">
     <span class="md-ellipsis">
-      Reset to factory
+      Fabrieksinstellingen herstellen
     </span>
   </a>
   
@@ -7199,35 +7222,34 @@
 <p>Alle GL.iNet-routers hebben een fysieke resetfunctie, via een resetknop of een gaatje. Beide herstellen de netwerkverbinding of zetten de router terug naar de fabrieksinstellingen.</p>
 <p>Gebruik bij modellen met een gaatje een speld, rechtgebogen paperclip of vergelijkbaar hulpmiddel.</p>
 <p>Controleer vóór een reset of de router volledig is opgestart. Druk <strong>NIET</strong> direct na het inschakelen op de resetknop, omdat dit de U-Boot-failsafemodus kan activeren.</p>
-<h2 id="repair-network">Repair network<a class="headerlink" href="#repair-network" title="Permanent link">&para;</a></h2>
-<p>Houd de resetknop <strong>4 seconden</strong> ingedrukt en laat hem los voor een zachte reset waarmee je het netwerk kunt herstellen.</p>
-<p>Hiermee wordt de netwerkinterface opnieuw gestart en de internetinterface hersteld naar de standaardinstellingen. Wifi-, VPN- en systeeminstellingen blijven behouden.</p>
-<p><strong>Note</strong>:</p>
+<h2 id="network-repair">Netwerkherstel<a class="headerlink" href="#network-repair" title="Permanent link">&para;</a></h2>
+<p>Met deze handeling start je de internetinterface (WAN) opnieuw en herstel je de standaardinstellingen. Bij een Ethernet-WAN-verbinding wordt bijvoorbeeld DHCP weer het verbindingsprotocol. Een ingesteld statisch IP-adres, PPPoE-inloggegevens, aangepaste DNS-instellingen en MTU-waarden worden gewist. Instellingen voor wifi, VPN en andere systeemfuncties blijven behouden.</p>
+<p>Houd de Reset-knop <strong>4 seconden</strong> ingedrukt en laat hem dan los.</p>
+<p><strong>Opmerking</strong>:</p>
 <ol>
-<li>
-<p>Als wifi is uitgeschakeld, schakelt een zachte reset wifi weer standaard in.</p>
-</li>
-<li>
-<p>Met een zachte reset kun je ook snel van een andere modus naar routermodus schakelen.</p>
-</li>
+<li>De huidige internetverbinding wordt verbroken. De LAN-interface en de bijbehorende instellingen blijven behouden. Alle VPN-tunnels die de WAN-verbinding gebruiken, worden verbroken, ongeacht of de router als VPN-client of VPN-server werkt. Externe clients moeten mogelijk opnieuw verbinding maken zodra de WAN-verbinding is hersteld. Krijgt de WAN-interface een nieuw IP-adres, werk dan de instellingen bij op externe VPN-clients die een vast IP-adres gebruiken. Clients die DDNS gebruiken, kunnen enkele minuten nodig hebben om opnieuw verbinding te maken.</li>
+<li>De wifi-instellingen blijven behouden. Was wifi uitgeschakeld, dan wordt het weer ingeschakeld.</li>
+<li>Je kunt zo ook snel terugkeren naar de routermodus vanuit de AP-, extender-, WDS- of bridgemodus.</li>
 </ol>
-<h2 id="reset-to-factory">Reset to factory<a class="headerlink" href="#reset-to-factory" title="Permanent link">&para;</a></h2>
-<p><strong>Bij modellen zonder touchscreen</strong> kun je de firmware via de resetknop of het webbeheerpaneel herstellen. Bekijk de video of volg de onderstaande stappen.</p>
+<h2 id="factory-reset">Fabrieksinstellingen herstellen<a class="headerlink" href="#factory-reset" title="Permanent link">&para;</a></h2>
+<p>Bij het herstellen van de fabrieksinstellingen worden alle gebruikersinstellingen, aanmeldgegevens (inclusief het beheerderswachtwoord) en logboeken gewist. Het apparaat keert terug naar de oorspronkelijke staat.</p>
+<p><strong>Op modellen zonder touchscreen</strong> kun je de firmware resetten met de Reset-knop of via het webbeheerpaneel.</p>
+<p>Bekijk de video of volg de stappen hieronder.</p>
 <iframe width="560" height="315" src="https://www.youtube.com/embed/jguDqBWP-Fw" title="YouTube-videospeler" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
-<ol>
+<ul>
 <li>
-<p>Using the physical reset mechanism (button or pinhole).</p>
+<p><strong>Methode 1: gebruik de resetknop of de resetopening</strong></p>
 <p>Houd de resetknop, of een speld in het gaatje, <strong>10 seconden</strong> ingedrukt en laat los om de fabrieksinstellingen te herstellen. Alle gebruikersgegevens worden gewist.</p>
 <p><strong>Opmerking:</strong> als de fabrieksreset niet werkt, volg je mogelijk de <a href="../debrick/">U-Boot-handleiding</a> om de router te herstellen.</p>
 </li>
 <li>
-<p>Reset firmware in web admin panel.</p>
-<p>Meld je aan bij het webbeheerpaneel en ga naar SYSTEM -&gt; Reset Firmware. Klik op de knop om de firmware te herstellen.</p>
+<p><strong>Methode 2: reset de firmware via het webbeheerpaneel</strong></p>
+<p>Meld je aan bij het webbeheerpaneel en ga naar <strong>SYSTEM</strong> -&gt; <strong>Reset Firmware</strong>. Klik op de knop om de firmware te herstellen.</p>
 <p><strong>Opmerking:</strong> alle huidige instellingen en gegevens gaan verloren. Het proces duurt ongeveer 2 minuten. Schakel de router hierbij NIET uit.</p>
 <p><img alt="glinet reset firmware" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/faq/repair_network_or_reset_firmware/reset_firmware_4.8.png" /></p>
 </li>
-</ol>
+</ul>
 <p><strong>Bij modellen met een touchscreen</strong> kun je de firmware via het touchscreen, de resetknop of het webbeheerpaneel herstellen.</p>
 <p>The following video demonstrates these methods using the Mudi 7 (GL-E5800). The same steps apply to all touchscreen models.</p>
 <iframe width="560" height="315" src="https://www.youtube.com/embed/3Kx_StIFLqo" title="YouTube-videospeler" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
@@ -7258,7 +7280,7 @@
     <span class="md-icon" title="Laatst geüpdatet">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1-2.1-2M12.5 7v5.2l4 2.4-1 1L11 13V7h1.5M11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2v1.8Z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="21 oktober 2026 12:05:42 UTC">21 oktober 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="4 december 2026 00:02:40 UTC">4 december 2026</span>
   </span>
 
     

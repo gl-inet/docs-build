@@ -2427,6 +2427,8 @@
       
         
       
+        
+      
     
     
     
@@ -2553,6 +2555,27 @@
   
   <span class="md-ellipsis">
     TCP ou UDP
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../faq/openvpn_dco/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    OpenVPN DCO
   </span>
   
 
@@ -7465,14 +7488,13 @@
 <h2 id="preparations">Préparatifs<a class="headerlink" href="#preparations" title="Permanent link">&para;</a></h2>
 <h3 id="check-if-you-have-a-public-ip">Vérifier si vous disposez d'une adresse IP publique<a class="headerlink" href="#check-if-you-have-a-public-ip" title="Permanent link">&para;</a></h3>
 <p>Tout d'abord, assurez-vous que le GL-MT6000 dispose d'une adresse IP publique sur son interface WAN, afin qu'il soit accessible depuis Internet. Sinon, votre routeur de voyage ne pourra pas établir de connexion VPN avec lui pendant vos déplacements.</p>
-<p>Pour vérifier si vous avez une adresse IP publique, ouvrez un navigateur Web et saisissez <a href="https://whatismyipaddress.com/" target="_blank">what is my ip</a> dans la barre d'adresse.</p>
-<p><img alt="whatismyip" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/build_your_own_wireguard_server/whatismyip.jpg" /></p>
+<p>Pour vérifier si vous avez une adresse IP publique, ouvrez un navigateur Web et saisissez <a href="https://ipcheck.ing/" target="_blank">ipcheck.ing</a> dans la barre d'adresse.</p>
+<p><img alt="ipcheck" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/build_your_own_wireguard_server/ipcheck.png" /></p>
 <p>Votre adresse IP publique s'affichera. Si elle correspond à l'adresse IP WAN fournie par votre FAI au GL-MT6000, vous disposez bien d'une adresse IP publique.</p>
 <p>Si vous ne disposez pas d'une adresse IP publique, voici quelques méthodes possibles.</p>
 <ol>
-<li>Si vous avez un routeur principal, connectez-vous-y et vérifiez s'il reçoit l'adresse IP publique de votre FAI.</li>
+<li>Si un autre routeur est installé en amont du serveur, par exemple votre routeur principal, connectez-vous à ce routeur et vérifiez si votre FAI lui attribue une adresse IP publique.</li>
 <li>Demandez une adresse IP publique à votre FAI. Cela peut entraîner des frais supplémentaires.</li>
-<li>Si les deux méthodes ci-dessus ne fonctionnent pas (par exemple si votre réseau est derrière un CGNAT), vous pouvez essayer notre solution SD-WAN <a href="../../interface_guide/astrowarp/" target="_blank">AstroWarp</a>.</li>
 </ol>
 <h3 id="check-if-port-forwarding-is-required">Vérifier si une redirection de port est nécessaire<a class="headerlink" href="#check-if-port-forwarding-is-required" title="Permanent link">&para;</a></h3>
 <details>
@@ -7492,19 +7514,19 @@
 <p>Configurez la redirection de port (<strong>Port Forwarding</strong>) sur votre routeur principal pour le routeur GL.iNet si ce dernier est derrière un NAT.</p>
 <p><img alt="togologywgtp" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/build_your_own_wireguard_server/topologywgtp.jpg" /></p>
 <p>Exemple : un routeur TP-Link comme routeur principal de votre domicile.</p>
-<p>Connectez-vous au Wi-Fi ou au LAN de votre routeur domestique. Connectez-vous ensuite au panneau d'administration Web. Vérifiez l'adresse IP WAN qu'il reçoit de votre FAI. Dans l'image ci-dessous, vous pouvez voir que votre adresse IP publique est <strong>42.200.00.00</strong>.</p>
+<p>Connectez-vous au Wi-Fi ou au LAN de votre routeur domestique. Connectez-vous ensuite au panneau d'administration Web. Vérifiez l'adresse IP WAN qu'il reçoit de votre FAI. Dans l’image ci-dessous, l’adresse IP publique est <strong>42.200.00.00</strong> (masquée).</p>
 <p><img alt="tp_home" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/build_your_own_wireguard_server/tp_home.png" /></p>
 <p><strong>Avant de configurer la redirection de port, nous recommandons de réserver une adresse IP pour le routeur GL.iNet sur votre routeur principal, afin qu'une adresse IP fixe lui soit attribuée.</strong> Sinon, si le routeur principal ou le routeur GL.iNet redémarre, le routeur principal peut attribuer une autre adresse IP au routeur GL.iNet, ce qui fera échouer la règle de redirection de port.</p>
 <p>Configurez ensuite la redirection de port (<strong>Port Forwarding</strong>) sur votre routeur principal pour le routeur GL.iNet.</p>
 <ol>
 <li>
-<p>Allez dans “Advanced”, cliquez sur “virtual Server”, puis sur “Add”.</p>
+<p>Allez dans <strong>Advanced</strong>, cliquez sur <strong>Virtual Server</strong>, puis sur <strong>Add</strong>.</p>
 </li>
 <li>
 <p>Internal IP (Device IP) : il s'agit de l'adresse IP attribuée au routeur GL.iNet ; vous pouvez la trouver dans la liste des clients TP-Link.</p>
 </li>
 <li>
-<p>External/Internal port : renseignez "51820" pour les deux champs.</p>
+<p>External/Internal port : saisissez <code>51820</code> dans les deux champs.</p>
 </li>
 <li>
 <p>Protocol : vous pouvez choisir "All or UDP or TCP/UDP"</p>
@@ -7567,7 +7589,7 @@
 <p>Une fois que vous avez ajouté un profil et cliqué sur <strong>Apply</strong>, le routeur met la configuration à disposition sous forme de code QR, de texte brut ou de fichier <code>.conf</code> téléchargeable.</p>
 <ul>
 <li>
-<p><strong>Code QR</strong> : scannez le code dans l’application WireGuard pour importer un profil WireGuard standard. Si vous avez activé l’obfuscation, utilisez l’application AmneziaWG ou un autre client compatible avec l’obfuscation AmneziaWG.</p>
+<p><strong>Code QR</strong> : scannez le code avec l’application WireGuard pour importer un profil standard. Si vous avez activé l’obfuscation, utilisez AmneziaWG ou une autre application compatible.</p>
 <p><img alt="client configuration qrcode" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/build_your_own_wireguard_server/download_config_qrcode.png" /></p>
 </li>
 <li>
@@ -7612,7 +7634,7 @@
 <p><img alt="wgconnected" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/build_your_own_wireguard_server/wgclient_connected.png" /></p>
 <p>Accédez à <strong>VPN Dashboard</strong> ; vous verrez que votre client se connecte au serveur avec l'adresse IP publique de votre domicile. La page peut varier légèrement selon la version du firmware.</p>
 <p><img alt="clientup" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/build_your_own_wireguard_server/wgclientup.jpg" /></p>
-<p>Reconnectez-vous au panneau d'administration web du GL-MT6000 (le serveur WireGuard), allez dans <strong>VPN</strong> -&gt; <strong>WireGuard Server</strong> (ou dans <strong>VPN</strong> -&gt; <strong>VPN Dashboard</strong> si vous utilisez le firmware v.4.7 ou une version antérieure) ; vous verrez également l'état de la connexion, indiquant que le client est bien connecté.</p>
+<p>Reconnectez-vous au panneau d'administration web du GL-MT6000 (le serveur WireGuard), puis accédez à <strong>VPN</strong> -&gt; <strong>WireGuard Server</strong> (ou à <strong>VPN</strong> -&gt; <strong>VPN Dashboard</strong> avec le firmware v4.7 ou une version antérieure). L’état de la connexion indique que le client est connecté.</p>
 <p><img alt="servercon" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/build_your_own_wireguard_server/wgservercon-4.8.png" />
 <small>(Page WireGuard Server dans le firmware v4.8)</small></p>
 <p><img alt="servercon" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/build_your_own_wireguard_server/wgservercon-4.7.jpg" />
@@ -7651,7 +7673,7 @@
     <span class="md-icon" title="Dernière mise à jour">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1-2.1-2M12.5 7v5.2l4 2.4-1 1L11 13V7h1.5M11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2v1.8Z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="25 novembre 2026 04:59:15 UTC">25 novembre 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="4 décembre 2026 00:02:40 UTC">4 décembre 2026</span>
   </span>
 
     

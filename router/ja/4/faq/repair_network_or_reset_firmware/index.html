@@ -2178,7 +2178,7 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#repair-network" class="md-nav__link">
+  <a href="#network-repair" class="md-nav__link">
     <span class="md-ellipsis">
       ネットワークの修復
     </span>
@@ -2187,9 +2187,9 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#reset-to-factory" class="md-nav__link">
+  <a href="#factory-reset" class="md-nav__link">
     <span class="md-ellipsis">
-      工場出荷状態に戻す
+      工場出荷時設定へのリセット
     </span>
   </a>
   
@@ -2489,6 +2489,8 @@
       
         
       
+        
+      
     
     
     
@@ -2615,6 +2617,27 @@
   
   <span class="md-ellipsis">
     TCP または UDP
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../openvpn_dco/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    OpenVPN DCO
   </span>
   
 
@@ -7232,7 +7255,7 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#repair-network" class="md-nav__link">
+  <a href="#network-repair" class="md-nav__link">
     <span class="md-ellipsis">
       ネットワークの修復
     </span>
@@ -7241,9 +7264,9 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#reset-to-factory" class="md-nav__link">
+  <a href="#factory-reset" class="md-nav__link">
     <span class="md-ellipsis">
-      工場出荷状態に戻す
+      工場出荷時設定へのリセット
     </span>
   </a>
   
@@ -7277,35 +7300,34 @@
 <p>すべてのGL.iNetルーターには、物理的なリセット機構（リセットボタンまたはピン穴）が備わっています。ボタンを押す場合もピン穴を押す場合も効果は同じで、ネットワーク接続の修復、またはルーターの工場出荷時設定へのリセットを行えます。</p>
 <p>ピン穴があるモデルでは、ピン、伸ばしたクリップ、または同様の道具を使用して操作してください。</p>
 <p>リセットを実行する前に、ルーターが完全に起動していることを確認してください。電源投入直後にリセットボタンを<strong>押さないでください</strong>。U-Bootフェイルセーフモードが起動する可能性があります。</p>
-<h2 id="repair-network">ネットワークの修復<a class="headerlink" href="#repair-network" title="Permanent link">&para;</a></h2>
-<p>リセットボタンを<strong>4秒間</strong>押し続けてから放すと、ネットワークを修復するソフトリセットを実行できます。</p>
-<p>この操作は、ネットワークインターフェースを再起動し、インターネットインターフェースをデフォルト設定にリセットしますが、Wi-Fi設定、VPN設定、システム設定などは保持されます。</p>
-<p><strong>注意</strong>：</p>
+<h2 id="network-repair">ネットワークの修復<a class="headerlink" href="#network-repair" title="Permanent link">&para;</a></h2>
+<p>この操作では、インターネット（WAN）インターフェースを再起動し、設定を初期値に戻します。たとえば、WAN 接続がイーサネットの場合は、接続プロトコルが DHCP に戻り、設定されていた固定 IP アドレス、PPPoE の認証情報、カスタム DNS、MTU 値が消去されます。Wi-Fi、VPN、その他のシステム設定は保持されます。</p>
+<p>Reset ボタンを <strong>4 秒間</strong>押し続けてから離します。</p>
+<p><strong>注</strong>:</p>
 <ol>
-<li>
-<p>Wi-Fiが無効になっている場合、ソフトリセットでWi-Fiがデフォルトの有効状態に復元されます。</p>
-</li>
-<li>
-<p>ソフトリセットは、ルーターモード以外のモードからルーターモードへすばやく切り替える場合にも使用できます。</p>
-</li>
+<li>現在のインターネット接続が切断されます。LAN インターフェースとその設定は変更されません。ルーターが VPN クライアントと VPN サーバーのどちらとして動作している場合でも、WAN 接続を使用する VPN トンネルは切断されます。WAN の復旧後、リモートクライアントは再接続が必要になる場合があります。WAN インターフェースが新しい IP アドレスを取得した場合、固定 IP アドレスで接続するよう設定されたリモート VPN クライアントの設定を更新してください。DDNS を使用するクライアントは再接続に数分かかる場合があります。</li>
+<li>Wi-Fi の設定は保持されます。Wi-Fi が無効だった場合は再度有効になります。</li>
+<li>この操作で、AP、Extender、WDS、Bridge の各モードから Router モードにすばやく戻すこともできます。</li>
 </ol>
-<h2 id="reset-to-factory">工場出荷状態に戻す<a class="headerlink" href="#reset-to-factory" title="Permanent link">&para;</a></h2>
-<p><strong>タッチスクリーンのないモデル</strong>では、リセットボタンまたは Web 管理パネルの 2 つの方法でファームウェアをリセットできます。このビデオを見るか、以下の手順に従ってください。</p>
+<h2 id="factory-reset">工場出荷時設定へのリセット<a class="headerlink" href="#factory-reset" title="Permanent link">&para;</a></h2>
+<p>工場出荷時設定へのリセットを行うと、ユーザー設定、認証情報（管理者パスワードを含む）、ログがすべて消去され、デバイスが工場出荷時の状態に戻ります。</p>
+<p><strong>タッチスクリーンのないモデル</strong>では、Reset ボタンまたは Web 管理パネルからファームウェアをリセットできます。</p>
+<p>動画を見るか、以下の手順に従ってください。</p>
 <iframe width="560" height="315" src="https://www.youtube.com/embed/jguDqBWP-Fw" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
-<ol>
+<ul>
 <li>
-<p>物理的なリセット機構（ボタンまたはピン穴）を使用する</p>
+<p><strong>方法 1：リセットボタンまたはピンホールを使用する</strong></p>
 <p>リセットボタン（またはピン穴にピンを差し込む）を<strong>10秒間</strong>押し続けてから放すと、ルーターが工場出荷時の設定にリセットされます。すべてのユーザーデータがクリアされます。</p>
 <p><strong>注意：</strong>工場出荷時設定へのリセットで解決しない場合は、<a href="../debrick/">U-Bootチュートリアル</a>に従ってルーターをデブリックする必要がある場合があります。</p>
 </li>
 <li>
-<p>Web 管理パネルでファームウェアをリセットする</p>
-<p>ルーターの Web 管理パネルにログインし、SYSTEM -&gt; Reset Firmware に移動します。ボタンをクリックしてファームウェアをリセットします。</p>
+<p><strong>方法 2：Web 管理パネルからファームウェアをリセットする</strong></p>
+<p>ルーターの Web 管理パネルにログインし、<strong>SYSTEM</strong> -&gt; <strong>Reset Firmware</strong> に移動します。ボタンをクリックしてファームウェアをリセットします。</p>
 <p><strong>注意：</strong>現在のすべての設定とデータが失われます。処理には約2分かかります。処理中はルーターの電源を絶対に切らないでください。</p>
 <p><img alt="glinet reset firmware" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/faq/repair_network_or_reset_firmware/reset_firmware_4.8.png" /></p>
 </li>
-</ol>
+</ul>
 <p><strong>タッチスクリーン搭載モデル</strong>では、タッチスクリーン、リセットボタン、Web 管理パネルの 3 つの方法でファームウェアをリセットできます。</p>
 <p>次の動画では、Mudi 7（GL-E5800）を使ってこれらの方法を紹介しています。同じ手順は、すべてのタッチスクリーン搭載モデルに適用されます。</p>
 <iframe width="560" height="315" src="https://www.youtube.com/embed/3Kx_StIFLqo" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen>
@@ -7337,7 +7359,7 @@
     <span class="md-icon" title="最終更新日">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1-2.1-2M12.5 7v5.2l4 2.4-1 1L11 13V7h1.5M11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2v1.8Z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年10月22日 08:15:38 UTC">2026年10月22日</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年12月4日 00:02:40 UTC">2026年12月4日</span>
   </span>
 
     

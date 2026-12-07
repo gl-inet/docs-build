@@ -2158,7 +2158,7 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#repair-network" class="md-nav__link">
+  <a href="#network-repair" class="md-nav__link">
     <span class="md-ellipsis">
       Відновлення мережі
     </span>
@@ -2167,7 +2167,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#reset-to-factory" class="md-nav__link">
+  <a href="#factory-reset" class="md-nav__link">
     <span class="md-ellipsis">
       Скидання до заводських налаштувань
     </span>
@@ -2469,6 +2469,8 @@
       
         
       
+        
+      
     
     
     
@@ -2595,6 +2597,27 @@
   
   <span class="md-ellipsis">
     TCP чи UDP
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../openvpn_dco/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    OpenVPN DCO
   </span>
   
 
@@ -7154,7 +7177,7 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#repair-network" class="md-nav__link">
+  <a href="#network-repair" class="md-nav__link">
     <span class="md-ellipsis">
       Відновлення мережі
     </span>
@@ -7163,7 +7186,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#reset-to-factory" class="md-nav__link">
+  <a href="#factory-reset" class="md-nav__link">
     <span class="md-ellipsis">
       Скидання до заводських налаштувань
     </span>
@@ -7199,35 +7222,34 @@
 <p>Усі маршрутизатори GL.iNet мають фізичний механізм скидання: кнопку або отвір із кнопкою всередині. Натискання кнопки безпосередньо або через отвір має однаковий ефект: відновлення мережевого доступу або скидання до заводських налаштувань.</p>
 <p>Для моделей з отвором використовуйте шпильку, розігнуту скріпку або подібний інструмент.</p>
 <p>Перед скиданням дочекайтеся повного запуску маршрутизатора. <strong>НЕ натискайте</strong> кнопку скидання одразу після увімкнення живлення, оскільки це може запустити аварійний режим U-Boot.</p>
-<h2 id="repair-network">Відновлення мережі<a class="headerlink" href="#repair-network" title="Permanent link">&para;</a></h2>
-<p>Утримуйте кнопку скидання <strong>4 секунди</strong> та відпустіть її для програмного скидання, яке може відновити роботу мережі.</p>
-<p>Ця дія перезапускає мережевий інтерфейс і повертає параметри інтернет-інтерфейсу до стандартних, зберігаючи налаштування Wi-Fi, VPN, системи тощо.</p>
+<h2 id="network-repair">Відновлення мережі<a class="headerlink" href="#network-repair" title="Permanent link">&para;</a></h2>
+<p>Ця операція перезапускає інтернет-інтерфейс (WAN) і відновлює його налаштування за замовчуванням. Наприклад, для з’єднання WAN через Ethernet буде відновлено протокол DHCP. Налаштовані статична IP-адреса, облікові дані PPPoE, користувацькі налаштування DNS і значення MTU будуть видалені. Налаштування Wi-Fi, VPN та інші системні налаштування зберігаються.</p>
+<p>Натисніть і утримуйте кнопку Reset <strong>4 секунди</strong>, а потім відпустіть її.</p>
 <p><strong>Примітка</strong>:</p>
 <ol>
-<li>
-<p>Якщо Wi-Fi вимкнено, програмне скидання поверне його до стану «увімкнено» за замовчуванням.</p>
-</li>
-<li>
-<p>Програмне скидання також дає змогу швидко перейти з режиму Non-Router у режим Router.</p>
-</li>
+<li>Поточне з’єднання з інтернетом перерветься. Інтерфейс LAN і його налаштування залишаться без змін. Усі тунелі VPN, які використовують з’єднання WAN, буде роз’єднано незалежно від того, чи маршрутизатор працює як клієнт VPN, чи як сервер VPN. Після відновлення WAN віддаленим клієнтам може знадобитися підключитися знову. Якщо інтерфейс WAN отримає нову IP-адресу, оновіть налаштування віддалених клієнтів VPN, які використовують фіксовану IP-адресу. Клієнтам, які використовують DDNS, може знадобитися кілька хвилин для повторного підключення.</li>
+<li>Налаштування Wi-Fi зберігаються. Якщо Wi-Fi було вимкнено, його буде увімкнено знову.</li>
+<li>Цю операцію можна також використати, щоб швидко повернутися до режиму маршрутизатора з режиму AP, Extender, WDS або Bridge.</li>
 </ol>
-<h2 id="reset-to-factory">Скидання до заводських налаштувань<a class="headerlink" href="#reset-to-factory" title="Permanent link">&para;</a></h2>
-<p><strong>Для моделей без сенсорного екрана</strong> доступні два способи скидання: кнопкою скидання або через вебпанель адміністрування. Перегляньте це відео або виконайте наведені нижче дії.</p>
+<h2 id="factory-reset">Скидання до заводських налаштувань<a class="headerlink" href="#factory-reset" title="Permanent link">&para;</a></h2>
+<p>Скидання до заводських налаштувань видаляє всі налаштування користувача, облікові дані (зокрема пароль адміністратора) і журнали. Пристрій повертається до початкового стану.</p>
+<p><strong>На моделях без сенсорного екрана</strong> прошивку можна скинути за допомогою кнопки Reset або через вебпанель адміністрування.</p>
+<p>Перегляньте відео або виконайте наведені нижче дії.</p>
 <iframe width="560" height="315" src="https://www.youtube.com/embed/jguDqBWP-Fw" title="Відеопрогравач YouTube" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
-<ol>
+<ul>
 <li>
-<p>Використайте фізичний механізм скидання: кнопку або отвір.</p>
+<p><strong>Спосіб 1: скористайтеся кнопкою або отвором скидання</strong></p>
 <p>Утримуйте кнопку скидання або натисніть її шпилькою через отвір протягом <strong>10 секунд</strong>, а потім відпустіть для скидання до заводських налаштувань. Усі дані користувача буде видалено.</p>
 <p><strong>Примітка:</strong> якщо скидання не допомагає, може знадобитися <a href="../debrick/">відновлення через Uboot</a>.</p>
 </li>
 <li>
-<p>Скиньте прошивку через вебпанель адміністрування.</p>
-<p>Увійдіть у вебпанель адміністрування та відкрийте SYSTEM -&gt; Reset Firmware. Натисніть кнопку скидання прошивки.</p>
+<p><strong>Спосіб 2: скиньте прошивку через вебпанель адміністрування</strong></p>
+<p>Увійдіть у вебпанель адміністрування та відкрийте <strong>SYSTEM</strong> -&gt; <strong>Reset Firmware</strong>. Натисніть кнопку скидання прошивки.</p>
 <p><strong>Примітка:</strong> усі поточні налаштування й дані буде втрачено. Процес триває приблизно 2 хвилини. НЕ вимикайте живлення маршрутизатора під час скидання.</p>
 <p><img alt="Скидання прошивки GL.iNet" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/faq/repair_network_or_reset_firmware/reset_firmware_4.8.png" /></p>
 </li>
-</ol>
+</ul>
 <p><strong>Для моделей із сенсорним екраном</strong> доступні три способи скидання: через сенсорний екран, кнопкою скидання або через вебпанель адміністрування.</p>
 <p>У відео нижче ці способи показано на Mudi 7 (GL-E5800). Такі самі дії застосовуються до всіх моделей із сенсорним екраном.</p>
 <iframe width="560" height="315" src="https://www.youtube.com/embed/3Kx_StIFLqo" title="Відеопрогравач YouTube" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
@@ -7258,7 +7280,7 @@
     <span class="md-icon" title="Востаннє оновлено">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1-2.1-2M12.5 7v5.2l4 2.4-1 1L11 13V7h1.5M11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2v1.8Z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="16 жовтня 2026 р. 09:04:21 UTC">16 жовтня 2026 р.</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="4 грудня 2026 р. 00:02:40 UTC">4 грудня 2026 р.</span>
   </span>
 
     

@@ -2427,6 +2427,8 @@
       
         
       
+        
+      
     
     
     
@@ -2553,6 +2555,27 @@
   
   <span class="md-ellipsis">
     TCP czy UDP
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../faq/openvpn_dco/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    OpenVPN DCO
   </span>
   
 
@@ -7465,14 +7488,13 @@
 <h2 id="preparations">Przygotowania<a class="headerlink" href="#preparations" title="Permanent link">&para;</a></h2>
 <h3 id="check-if-you-have-a-public-ip">Sprawdź, czy masz publiczny adres IP<a class="headerlink" href="#check-if-you-have-a-public-ip" title="Permanent link">&para;</a></h3>
 <p>Najpierw upewnij się, że GL-MT6000 ma publiczny adres IP po stronie WAN, aby był dostępny globalnie. W przeciwnym razie router podróżny nie będzie mógł nawiązać połączenia VPN podczas podróży.</p>
-<p>Aby sprawdzić, czy masz publiczny adres IP, otwórz przeglądarkę internetową i wpisz <a href="https://whatismyipaddress.com/" target="_blank">what is my ip</a> w pasku adresu.</p>
-<p><img alt="whatismyip" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/build_your_own_wireguard_server/whatismyip.jpg" /></p>
+<p>Aby sprawdzić, czy masz publiczny adres IP, otwórz przeglądarkę internetową i wpisz <a href="https://ipcheck.ing/" target="_blank">ipcheck.ing</a> w pasku adresu.</p>
+<p><img alt="ipcheck" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/build_your_own_wireguard_server/ipcheck.png" /></p>
 <p>Pokaże Twój publiczny adres IP. Jeśli zgadza się z adresem IP WAN dostarczonym przez Twojego dostawcę internetu dla GL-MT6000, masz publiczny adres IP.</p>
-<p>Jeśli nie masz publicznego adresu IP, oto kilka metod dla Ciebie.</p>
+<p>Jeśli nie masz publicznego adresu IP, możesz skorzystać z poniższych rozwiązań.</p>
 <ol>
-<li>Jeśli masz router główny, zaloguj się do niego i sprawdź, czy otrzymuje publiczny adres IP od dostawcy internetu.</li>
-<li>Poproś swojego dostawcę internetu o publiczny adres IP. Może to wymagać dodatkowej opłaty.</li>
-<li>Jeśli powyższe dwie metody nie działają (np. sieć znajduje się za CGNAT), możesz wypróbować nasze rozwiązanie SD-WAN <a href="../../interface_guide/astrowarp/" target="_blank">AstroWarp</a>.</li>
+<li>Jeśli przed serwerem w sieci znajduje się inny router, na przykład router główny, zaloguj się do jego panelu i sprawdź, czy dostawca internetu przydziela mu publiczny adres IP.</li>
+<li>Poproś dostawcę internetu o przydzielenie publicznego adresu IP. Może się to wiązać z dodatkową opłatą.</li>
 </ol>
 <h3 id="check-if-port-forwarding-is-required">Sprawdź, czy wymagane jest przekierowanie portów<a class="headerlink" href="#check-if-port-forwarding-is-required" title="Permanent link">&para;</a></h3>
 <details>
@@ -7492,19 +7514,19 @@
 <p>Skonfiguruj <strong>przekierowanie portów</strong> na routerze głównym dla routera GL.iNet, jeśli ten ostatni jest za NAT.</p>
 <p><img alt="togologywgtp" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/build_your_own_wireguard_server/topologywgtp.jpg" /></p>
 <p>Przykład: Router TP-Link jako Twój domowy router główny.</p>
-<p>Podłącz się do Wi-Fi lub LAN routera domowego. Następnie zaloguj się do panelu administracyjnego. Sprawdź adres IP WAN, który otrzymuje od Twojego ISP. Na poniższym obrazku widać, że Twój publiczny IP to <strong>42.200.00.00</strong>.</p>
+<p>Podłącz się do Wi-Fi lub LAN routera domowego. Następnie zaloguj się do panelu administracyjnego. Sprawdź adres IP WAN, który otrzymuje od Twojego ISP. Na poniższej ilustracji publiczny adres IP to <strong>42.200.00.00</strong> (częściowo ukryty).</p>
 <p><img alt="tp_home" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/build_your_own_wireguard_server/tp_home.png" /></p>
 <p><strong>Przed skonfigurowaniem przekierowania portów zalecamy zarezerwowanie adresu IP dla routera GL.iNet na routerze głównym, aby stały adres IP mógł być przypisany routerowi GL.iNet.</strong> W przeciwnym razie, gdy router główny lub router GL.iNet uruchomi się ponownie, router główny może przypisać inny adres IP routerowi GL.iNet, powodując niepowodzenie reguły przekierowania portów.</p>
 <p>Następnie skonfiguruj przekierowanie portów na routerze głównym dla routera GL.iNet.</p>
 <ol>
 <li>
-<p>Przejdź do "Advanced" i kliknij "virtual Server", następnie "Add".</p>
+<p>Przejdź do "Advanced" i kliknij "Virtual Server", następnie "Add".</p>
 </li>
 <li>
 <p>Internal IP (Device IP): To jest adres IP przypisany routerowi GL.iNet, możesz go znaleźć na liście klientów TP-Link</p>
 </li>
 <li>
-<p>External/Internal port:  Proszę wypełnić obie jako "51820"</p>
+<p>External/Internal port: Wpisz "51820" w obu polach.</p>
 </li>
 <li>
 <p>Protocol:  Możesz wybrać "All or UDP or TCP/UDP"</p>
@@ -7567,7 +7589,7 @@
 <p>Po dodaniu profilu i kliknięciu <strong>Apply</strong> router udostępnia konfigurację jako kod QR, zwykły tekst lub plik <code>.conf</code> do pobrania.</p>
 <ul>
 <li>
-<p><strong>Kod QR</strong>: Zeskanuj kod w aplikacji WireGuard, aby zaimportować standardowy profil WireGuard. Jeśli włączono maskowanie, użyj aplikacji AmneziaWG lub innego klienta obsługującego maskowanie AmneziaWG.</p>
+<p><strong>Kod QR</strong>: Zeskanuj kod QR w aplikacji WireGuard, aby zaimportować standardowy profil. Jeśli włączono maskowanie, użyj AmneziaWG lub aplikacji, która je obsługuje.</p>
 <p><img alt="client configuration qrcode" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/build_your_own_wireguard_server/download_config_qrcode.png" /></p>
 </li>
 <li>
@@ -7613,7 +7635,7 @@
 <p><img alt="wgconnected" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/build_your_own_wireguard_server/wgclient_connected.png" /></p>
 <p>Przejdź do <strong>VPN Dashboard</strong> i zobaczysz, że Twój klient łączy się z serwerem z Twoim domowym publicznym IP. Strona może się nieznacznie różnić w zależności od wersji oprogramowania.</p>
 <p><img alt="clientup" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/build_your_own_wireguard_server/wgclientup.jpg" /></p>
-<p>Zaloguj się z powrotem do panelu administracyjnego GL-MT6000 (serwera WireGuard), przejdź do <strong>VPN</strong> -&gt; <strong>WireGuard Server</strong> (lub przejdź do <strong>VPN</strong> -&gt; <strong>VPN Dashboard</strong>, jeśli używasz oprogramowania v.4.7 i wcześniejszych), a także zobaczysz status połączenia, wskazujący, że klient jest połączony.</p>
+<p>Zaloguj się ponownie do panelu administracyjnego GL-MT6000 (serwera WireGuard) i przejdź do <strong>VPN</strong> -&gt; <strong>WireGuard Server</strong>. Jeśli korzystasz z firmware v4.7 lub wcześniejszego, przejdź do <strong>VPN</strong> -&gt; <strong>VPN Dashboard</strong>. Stan połączenia wskaże, czy klient jest połączony.</p>
 <p><img alt="servercon" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/build_your_own_wireguard_server/wgservercon-4.8.png" />
 <small>(Strona WireGuard Server w FW v4.8)</small></p>
 <p><img alt="servercon" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/build_your_own_wireguard_server/wgservercon-4.7.jpg" />
@@ -7652,7 +7674,7 @@
     <span class="md-icon" title="Ostatnia aktualizacja">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1-2.1-2M12.5 7v5.2l4 2.4-1 1L11 13V7h1.5M11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2v1.8Z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="25 listopada 2026 04:59:15 UTC">25 listopada 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="4 grudnia 2026 00:02:40 UTC">4 grudnia 2026</span>
   </span>
 
     

@@ -2178,18 +2178,18 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#repair-network" class="md-nav__link">
+  <a href="#network-repair" class="md-nav__link">
     <span class="md-ellipsis">
-      Riparare la rete
+      Riparazione della rete
     </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#reset-to-factory" class="md-nav__link">
+  <a href="#factory-reset" class="md-nav__link">
     <span class="md-ellipsis">
-      Ripristino di fabbrica
+      Ripristino delle impostazioni di fabbrica
     </span>
   </a>
   
@@ -2489,6 +2489,8 @@
       
         
       
+        
+      
     
     
     
@@ -2615,6 +2617,27 @@
   
   <span class="md-ellipsis">
     TCP o UDP
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../openvpn_dco/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    OpenVPN DCO
   </span>
   
 
@@ -7232,18 +7255,18 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#repair-network" class="md-nav__link">
+  <a href="#network-repair" class="md-nav__link">
     <span class="md-ellipsis">
-      Riparare la rete
+      Riparazione della rete
     </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#reset-to-factory" class="md-nav__link">
+  <a href="#factory-reset" class="md-nav__link">
     <span class="md-ellipsis">
-      Ripristino di fabbrica
+      Ripristino delle impostazioni di fabbrica
     </span>
   </a>
   
@@ -7277,35 +7300,34 @@
 <p>Tutti i router GL.iNet sono dotati di un meccanismo di reset fisico (pulsante reset o foro pinhole). Premere il pulsante o inserire un perno nel foro produce lo stesso effetto: ripristinare la connettività di rete oppure riportare il router alle impostazioni di fabbrica.</p>
 <p>Per i modelli dotati di foro pinhole, usa uno spillo, una graffetta raddrizzata o uno strumento simile per eseguire l'operazione.</p>
 <p>Assicurati che il router abbia completato l'avvio prima di eseguire un reset. <strong>NON</strong> premere il pulsante reset subito dopo l'accensione, perché potresti attivare la modalità failsafe U-Boot.</p>
-<h2 id="repair-network">Riparare la rete<a class="headerlink" href="#repair-network" title="Permanent link">&para;</a></h2>
-<p>Tieni premuto il pulsante reset per <strong>4 secondi</strong>, quindi rilascialo per eseguire un soft reset, che può riparare la rete.</p>
-<p>Questa operazione riavvia l'interfaccia di rete e ripristina l'interfaccia Internet alle impostazioni predefinite, mantenendo però impostazioni Wi-Fi, impostazioni VPN, impostazioni di sistema e così via.</p>
+<h2 id="network-repair">Riparazione della rete<a class="headerlink" href="#network-repair" title="Permanent link">&para;</a></h2>
+<p>Questa operazione riavvia l’interfaccia Internet (WAN) e ne ripristina le impostazioni predefinite. Per esempio, se la connessione WAN usa Ethernet, il protocollo torna a DHCP. Eventuali indirizzi IP statici, credenziali PPPoE, DNS personalizzati e valori MTU vengono cancellati. Le impostazioni Wi-Fi, VPN e le altre impostazioni di sistema vengono conservate.</p>
+<p>Tieni premuto il pulsante Reset per <strong>4 secondi</strong>, quindi rilascialo.</p>
 <p><strong>Nota</strong>:</p>
 <ol>
-<li>
-<p>Se il Wi-Fi è stato disabilitato, un soft reset lo ripristinerà allo stato abilitato predefinito.</p>
-</li>
-<li>
-<p>Un soft reset può essere usato anche per passare rapidamente dalla modalità non-router alla modalità router.</p>
-</li>
+<li>La connessione Internet in corso si interrompe. L’interfaccia LAN e le relative impostazioni restano invariate. Tutti i tunnel VPN che usano la WAN si disconnettono, sia che il router funzioni come client sia che funzioni come server VPN. I client remoti potrebbero dover riconnettersi una volta ripristinata la WAN. Se l’interfaccia WAN riceve un nuovo indirizzo IP, aggiorna i client VPN remoti configurati con un IP fisso. I client che usano DDNS potrebbero impiegare alcuni minuti per riconnettersi.</li>
+<li>Le impostazioni Wi-Fi vengono conservate. Se il Wi-Fi era disattivato, viene riattivato.</li>
+<li>Puoi usare questa operazione anche per tornare rapidamente alla modalità Router dalle modalità AP, Extender, WDS o Bridge.</li>
 </ol>
-<h2 id="reset-to-factory">Ripristino di fabbrica<a class="headerlink" href="#reset-to-factory" title="Permanent link">&para;</a></h2>
-<p><strong>Per i modelli senza touchscreen</strong>, il firmware può essere ripristinato in due modi: tramite il pulsante reset oppure dal pannello di amministrazione web. Guarda questo video oppure segui i passaggi seguenti.</p>
+<h2 id="factory-reset">Ripristino delle impostazioni di fabbrica<a class="headerlink" href="#factory-reset" title="Permanent link">&para;</a></h2>
+<p>Il ripristino delle impostazioni di fabbrica cancella tutte le configurazioni utente, le credenziali (inclusa la password di amministrazione) e i log. Il dispositivo torna allo stato iniziale.</p>
+<p><strong>Sui modelli senza touchscreen</strong>, puoi ripristinare il firmware con il pulsante Reset o dal pannello di amministrazione web.</p>
+<p>Guarda il video o segui i passaggi riportati di seguito.</p>
 <iframe width="560" height="315" src="https://www.youtube.com/embed/jguDqBWP-Fw" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
-<ol>
+<ul>
 <li>
-<p>Usando il meccanismo di reset fisico (pulsante o foro pinhole).</p>
+<p><strong>Metodo 1: usa il pulsante o il foro di ripristino</strong></p>
 <p>Tieni premuto il pulsante reset (oppure inserisci un perno nel foro pinhole) per <strong>10 secondi</strong>, quindi rilascialo per riportare il router alle impostazioni di fabbrica. Tutti i dati utente verranno cancellati.</p>
 <p><strong>Nota:</strong> se il ripristino di fabbrica non funziona, potrebbe essere necessario seguire il <a href="../debrick/">tutorial Uboot</a> per sbloccare il router.</p>
 </li>
 <li>
-<p>Ripristino del firmware dal pannello di amministrazione web.</p>
-<p>Accedi al pannello di amministrazione web del router e vai su SYSTEM -&gt; Reset Firmware. Fai clic sul pulsante per ripristinare il firmware.</p>
+<p><strong>Metodo 2: ripristina il firmware dal pannello di amministrazione web</strong></p>
+<p>Accedi al pannello di amministrazione web del router e vai su <strong>SYSTEM</strong> -&gt; <strong>Reset Firmware</strong>. Fai clic sul pulsante per ripristinare il firmware.</p>
 <p><strong>Nota:</strong> tutte le impostazioni e i dati attuali andranno persi. Il processo richiederà circa 2 minuti. <strong>NON</strong> spegnere il router durante il processo.</p>
 <p><img alt="glinet reset firmware" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/faq/repair_network_or_reset_firmware/reset_firmware_4.8.png" /></p>
 </li>
-</ol>
+</ul>
 <p><strong>Per i modelli con touchscreen</strong>, il firmware può essere ripristinato in tre modi: tramite touchscreen, pulsante reset o pannello di amministrazione web.</p>
 <p>Il seguente video mostra questi metodi utilizzando il Mudi 7 (GL-E5800). Gli stessi passaggi si applicano a tutti i modelli con touchscreen.</p>
 <iframe width="560" height="315" src="https://www.youtube.com/embed/3Kx_StIFLqo" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen>
@@ -7337,7 +7359,7 @@
     <span class="md-icon" title="Ultimo aggiornamento">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1-2.1-2M12.5 7v5.2l4 2.4-1 1L11 13V7h1.5M11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2v1.8Z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="20 ottobre 2026 09:53:39 UTC">20 ottobre 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="4 dicembre 2026 00:02:40 UTC">4 dicembre 2026</span>
   </span>
 
     

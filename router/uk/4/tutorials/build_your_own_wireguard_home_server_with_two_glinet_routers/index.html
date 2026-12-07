@@ -2407,6 +2407,8 @@
       
         
       
+        
+      
     
     
     
@@ -2533,6 +2535,27 @@
   
   <span class="md-ellipsis">
     TCP чи UDP
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../faq/openvpn_dco/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    OpenVPN DCO
   </span>
   
 
@@ -7387,14 +7410,13 @@
 <h2 id="preparations">Підготовка<a class="headerlink" href="#preparations" title="Permanent link">&para;</a></h2>
 <h3 id="check-if-you-have-a-public-ip">Перевірка наявності публічної IP-адреси<a class="headerlink" href="#check-if-you-have-a-public-ip" title="Permanent link">&para;</a></h3>
 <p>Спочатку переконайтеся, що GL-MT6000 має публічну IP-адресу WAN для доступу з інтернету. Інакше дорожній маршрутизатор не зможе встановити з ним з’єднання VPN під час подорожі.</p>
-<p>Для перевірки відкрийте браузер і перейдіть на <a href="https://whatismyipaddress.com/" target="_blank">what is my ip</a>.</p>
-<p><img alt="Перевірка публічної IP-адреси" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/build_your_own_wireguard_server/whatismyip.jpg" /></p>
+<p>Щоб перевірити наявність публічної IP-адреси, відкрийте браузер і введіть в адресний рядок <a href="https://ipcheck.ing/" target="_blank">ipcheck.ing</a>.</p>
+<p><img alt="Перевірка публічної IP-адреси" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/build_your_own_wireguard_server/ipcheck.png" /></p>
 <p>Відобразиться публічна IP-адреса. Якщо вона збігається з WAN IP, яку провайдер призначив GL-MT6000, маршрутизатор має публічну IP-адресу.</p>
 <p>Якщо публічної IP-адреси немає, скористайтеся одним із таких способів.</p>
 <ol>
-<li>Якщо у вас є головний маршрутизатор, увійдіть у нього та перевірте, чи отримує він публічну IP-адресу від провайдера.</li>
-<li>Запитайте публічну IP-адресу у провайдера. Це може потребувати додаткової оплати.</li>
-<li>Якщо попередні способи не допомагають, наприклад мережа перебуває за CGNAT, спробуйте наше рішення SD-WAN <a href="../../interface_guide/astrowarp/" target="_blank">AstroWarp</a>.</li>
+<li>Якщо перед сервером у мережі є інший маршрутизатор, наприклад головний, увійдіть до його вебпанелі адміністрування й перевірте, чи провайдер призначив йому публічну IP-адресу.</li>
+<li>Попросіть провайдера призначити вам публічну IP-адресу. Це може потребувати додаткової оплати.</li>
 </ol>
 <h3 id="check-if-port-forwarding-is-required">Перевірка потреби в перенаправленні портів<a class="headerlink" href="#check-if-port-forwarding-is-required" title="Permanent link">&para;</a></h3>
 <details>
@@ -7414,13 +7436,13 @@
 <p>Налаштуйте <strong>Port Forwarding</strong> на головному маршрутизаторі для GL.iNet, якщо останній перебуває за NAT.</p>
 <p><img alt="WireGuard із додатковим маршрутизатором" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/build_your_own_wireguard_server/topologywgtp.jpg" /></p>
 <p>У цьому прикладі головний домашній маршрутизатор — TP-Link.</p>
-<p>Підключіться до Wi-Fi або LAN домашнього маршрутизатора та увійдіть у його вебпанель адміністрування. Перевірте WAN IP, отриману від провайдера. На зображенні нижче публічна IP-адреса — <strong>42.200.00.00</strong>.</p>
+<p>Підключіться до Wi-Fi або LAN домашнього маршрутизатора та увійдіть у його вебпанель адміністрування. Перевірте WAN IP, отриману від провайдера. На зображенні нижче публічну IP-адресу показано як <strong>42.200.00.00</strong> (частину адреси приховано).</p>
 <p><img alt="WAN IP головного маршрутизатора TP-Link" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/build_your_own_wireguard_server/tp_home.png" /></p>
 <p><strong>Перед перенаправленням портів рекомендовано зарезервувати IP-адресу маршрутизатора GL.iNet на головному маршрутизаторі, щоб адреса залишалася постійною.</strong> Інакше після перезавантаження головного маршрутизатора або GL.iNet може бути призначено іншу адресу, і правило перенаправлення перестане працювати.</p>
 <p>Потім налаштуйте перенаправлення портів на головному маршрутизаторі для GL.iNet.</p>
 <ol>
 <li>
-<p>Відкрийте «Advanced», натисніть «virtual Server», а потім «Add».</p>
+<p>Відкрийте «Advanced», натисніть «Virtual Server», а потім «Add».</p>
 </li>
 <li>
 <p>Internal IP (Device IP): IP-адреса, призначена маршрутизатору GL.iNet. Знайдіть її у списку клієнтів TP-Link.</p>
@@ -7489,7 +7511,7 @@
 <p>Після додавання профілю та натискання <strong>Apply</strong> маршрутизатор надає конфігурацію як QR-код, звичайний текст або файл <code>.conf</code> для завантаження.</p>
 <ul>
 <li>
-<p><strong>QR-код:</strong> Відскануйте код у застосунку WireGuard, щоб імпортувати стандартний профіль WireGuard. Якщо ви ввімкнули маскування, скористайтеся застосунком AmneziaWG або іншим клієнтом із підтримкою маскування AmneziaWG.</p>
+<p><strong>QR-код:</strong> Відскануйте код у застосунку WireGuard, щоб імпортувати стандартний профіль. Якщо ввімкнено маскування, скористайтеся AmneziaWG або іншим застосунком, який його підтримує.</p>
 <p><img alt="Конфігурація клієнта у форматі QR-коду" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/build_your_own_wireguard_server/download_config_qrcode.png" /></p>
 </li>
 <li>
@@ -7535,7 +7557,7 @@
 <p><img alt="З’єднання WireGuard встановлено" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/build_your_own_wireguard_server/wgclient_connected.png" /></p>
 <p>Відкрийте <strong>VPN Dashboard</strong>. Відобразиться підключення клієнта до сервера з домашньою публічною IP-адресою. Вигляд сторінки може відрізнятися залежно від прошивки.</p>
 <p><img alt="Стан клієнта VPN" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/build_your_own_wireguard_server/wgclientup.jpg" /></p>
-<p>Поверніться у вебпанель адміністрування GL-MT6000 (сервера WireGuard) та відкрийте <strong>VPN</strong> -&gt; <strong>WireGuard Server</strong>. У прошивці v.4.7 і попередніх версіях відкрийте <strong>VPN</strong> -&gt; <strong>VPN Dashboard</strong>. Відобразиться стан з’єднання, який підтверджує підключення клієнта.</p>
+<p>Поверніться у вебпанель адміністрування GL-MT6000 (сервера WireGuard) та відкрийте <strong>VPN</strong> -&gt; <strong>WireGuard Server</strong>. У прошивці v4.7 і попередніх версіях відкрийте <strong>VPN</strong> -&gt; <strong>VPN Dashboard</strong>. Відобразиться стан з’єднання, який підтверджує підключення клієнта.</p>
 <p><img alt="Стан сервера VPN" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/build_your_own_wireguard_server/wgservercon-4.8.png" />
 <small>(Сторінка WireGuard Server у FW v4.8)</small></p>
 <p><img alt="Стан сервера VPN" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/build_your_own_wireguard_server/wgservercon-4.7.jpg" />
@@ -7574,7 +7596,7 @@
     <span class="md-icon" title="Востаннє оновлено">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1-2.1-2M12.5 7v5.2l4 2.4-1 1L11 13V7h1.5M11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2v1.8Z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="25 листопада 2026 р. 04:59:15 UTC">25 листопада 2026 р.</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="4 грудня 2026 р. 00:02:40 UTC">4 грудня 2026 р.</span>
   </span>
 
     

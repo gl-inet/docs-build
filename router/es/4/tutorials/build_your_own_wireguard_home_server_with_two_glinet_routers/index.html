@@ -2427,6 +2427,8 @@
       
         
       
+        
+      
     
     
     
@@ -2553,6 +2555,27 @@
   
   <span class="md-ellipsis">
     TCP o UDP
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../faq/openvpn_dco/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    OpenVPN DCO
   </span>
   
 
@@ -7465,14 +7488,13 @@
 <h2 id="preparations">Preparativos<a class="headerlink" href="#preparations" title="Permanent link">&para;</a></h2>
 <h3 id="check-if-you-have-a-public-ip">Compruebe si tiene una IP pública<a class="headerlink" href="#check-if-you-have-a-public-ip" title="Permanent link">&para;</a></h3>
 <p>Primero, asegúrese de que el GL-MT6000 tenga una dirección IP pública en el lado WAN, para que pueda accederse a él globalmente. De lo contrario, su router de viaje no podrá establecer una conexión VPN con él mientras esté de viaje.</p>
-<p>Para comprobar si dispone de una dirección IP pública, abra un navegador web y escriba <a href="https://whatismyipaddress.com/" target="_blank">what is my ip</a> en la barra de direcciones.</p>
-<p><img alt="whatismyip" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/build_your_own_wireguard_server/whatismyip.jpg" /></p>
+<p>Para comprobar si dispone de una dirección IP pública, abra un navegador web y escriba <a href="https://ipcheck.ing/" target="_blank">ipcheck.ing</a> en la barra de direcciones.</p>
+<p><img alt="ipcheck" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/build_your_own_wireguard_server/ipcheck.png" /></p>
 <p>Se mostrará su dirección IP pública. Si coincide con la IP WAN que su ISP proporciona al GL-MT6000, entonces dispone de una IP pública.</p>
-<p>Si no dispone de una IP pública, aquí tiene algunos métodos de referencia.</p>
+<p>Si no dispone de una dirección IP pública, puede probar las siguientes opciones.</p>
 <ol>
-<li>Si tiene un router principal, inicie sesión en él y compruebe si recibe la IP pública de su ISP.</li>
-<li>Solicite a su ISP una dirección IP pública. Puede requerir un coste adicional.</li>
-<li>Si los dos métodos anteriores no funcionan, por ejemplo, si su red está detrás de CGNAT, puede probar nuestra solución SD-WAN <a href="../../interface_guide/astrowarp/" target="_blank">AstroWarp</a>.</li>
+<li>Si hay otro router aguas arriba del servidor, por ejemplo, su router principal, inicie sesión en él y compruebe si su ISP le asigna una dirección IP pública.</li>
+<li>Pida a su ISP que le asigne una dirección IP pública. Es posible que deba pagar un cargo adicional.</li>
 </ol>
 <h3 id="check-if-port-forwarding-is-required">Compruebe si necesita Port Forwarding<a class="headerlink" href="#check-if-port-forwarding-is-required" title="Permanent link">&para;</a></h3>
 <details>
@@ -7492,19 +7514,19 @@
 <p>Configure <strong>Port Forwarding</strong> en su router principal para el router GL.iNet si este último está detrás de NAT.</p>
 <p><img alt="togologywgtp" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/build_your_own_wireguard_server/topologywgtp.jpg" /></p>
 <p>Ejemplo: un router TP-Link como router principal de su hogar.</p>
-<p>Conéctese al Wi-Fi o a la LAN de su router doméstico. Luego inicie sesión en el panel de administración web. Compruebe la dirección IP WAN que recibe de su ISP. En la siguiente imagen puede ver que su IP pública es <strong>42.200.00.00</strong>.</p>
+<p>Conéctese al Wi-Fi o a la LAN de su router doméstico e inicie sesión en el panel de administración web. Compruebe la dirección IP WAN que recibe de su ISP. En la imagen siguiente, la IP pública es <strong>42.200.00.00</strong> (parcialmente oculta).</p>
 <p><img alt="tp_home" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/build_your_own_wireguard_server/tp_home.png" /></p>
 <p><strong>Antes de configurar el reenvío de puertos, recomendamos reservar una dirección IP para el router GL.iNet en su router principal, de modo que se le pueda asignar una IP fija.</strong> De lo contrario, si el router principal o el router GL.iNet se reinician, el router principal podría asignar una IP distinta al router GL.iNet, haciendo que la regla de reenvío de puertos deje de funcionar.</p>
 <p>A continuación, configure Port Forwarding en su router principal para el router GL.iNet.</p>
 <ol>
 <li>
-<p>Vaya a “Advanced”, haga clic en “virtual Server” y luego en “Add”.</p>
+<p>Vaya a “Advanced”, haga clic en “Virtual Server” y luego en “Add”.</p>
 </li>
 <li>
 <p>Internal IP (Device IP): es la dirección IP asignada al router GL.iNet, que puede encontrar en la lista de clientes de TP-Link.</p>
 </li>
 <li>
-<p>External/Internal port: rellene ambos con "51820".</p>
+<p>External/Internal port: introduzca "51820" en ambos campos.</p>
 </li>
 <li>
 <p>Protocol: puede elegir "All o UDP o TCP/UDP".</p>
@@ -7613,7 +7635,7 @@
 <p><img alt="wgconnected" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/build_your_own_wireguard_server/wgclient_connected.png" /></p>
 <p>Vaya a <strong>VPN Dashboard</strong> y verá que su cliente se está conectando al servidor con la IP pública de su hogar. La página puede variar ligeramente según la versión del firmware.</p>
 <p><img alt="clientup" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/build_your_own_wireguard_server/wgclientup.jpg" /></p>
-<p>Vuelva a iniciar sesión en el panel de administración web del GL-MT6000, el servidor WireGuard, vaya a <strong>VPN</strong> -&gt; <strong>WireGuard Server</strong>, o a <strong>VPN</strong> -&gt; <strong>VPN Dashboard</strong> si usa firmware v4.7 o anterior, y también verá el estado de la conexión, lo que indica que el cliente está conectado.</p>
+<p>Vuelva a iniciar sesión en el panel de administración web del GL-MT6000 (el servidor WireGuard). Vaya a <strong>VPN</strong> -&gt; <strong>WireGuard Server</strong>, o a <strong>VPN</strong> -&gt; <strong>VPN Dashboard</strong> si utiliza el firmware v4.7 o anterior. El estado de la conexión indicará si el cliente está conectado.</p>
 <p><img alt="servercon" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/build_your_own_wireguard_server/wgservercon-4.8.png" />
 <small>(Página WireGuard Server en FW v4.8)</small></p>
 <p><img alt="servercon" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/build_your_own_wireguard_server/wgservercon-4.7.jpg" />
@@ -7652,7 +7674,7 @@
     <span class="md-icon" title="Última actualización">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1-2.1-2M12.5 7v5.2l4 2.4-1 1L11 13V7h1.5M11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2v1.8Z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="25 de noviembre de 2026 04:59:15 UTC">25 de noviembre de 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="4 de diciembre de 2026 00:02:40 UTC">4 de diciembre de 2026</span>
   </span>
 
     

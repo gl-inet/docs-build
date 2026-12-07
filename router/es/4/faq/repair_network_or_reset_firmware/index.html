@@ -2178,18 +2178,18 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#repair-network" class="md-nav__link">
+  <a href="#network-repair" class="md-nav__link">
     <span class="md-ellipsis">
-      Reparar la red
+      Reparación de la red
     </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#reset-to-factory" class="md-nav__link">
+  <a href="#factory-reset" class="md-nav__link">
     <span class="md-ellipsis">
-      Restablecer a fábrica
+      Restablecimiento de fábrica
     </span>
   </a>
   
@@ -2489,6 +2489,8 @@
       
         
       
+        
+      
     
     
     
@@ -2615,6 +2617,27 @@
   
   <span class="md-ellipsis">
     TCP o UDP
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../openvpn_dco/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    OpenVPN DCO
   </span>
   
 
@@ -7232,18 +7255,18 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#repair-network" class="md-nav__link">
+  <a href="#network-repair" class="md-nav__link">
     <span class="md-ellipsis">
-      Reparar la red
+      Reparación de la red
     </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#reset-to-factory" class="md-nav__link">
+  <a href="#factory-reset" class="md-nav__link">
     <span class="md-ellipsis">
-      Restablecer a fábrica
+      Restablecimiento de fábrica
     </span>
   </a>
   
@@ -7277,33 +7300,40 @@
 <p>Todos los routers GL.iNet están equipados con un mecanismo físico de restablecimiento, ya sea un botón de reset o un orificio para pin. Pulsar el botón o insertar el pin produce el mismo efecto: restaurar la conectividad de red o restablecer el router a los valores de fábrica.</p>
 <p>En los modelos con orificio para pin, use un pin, un clip enderezado o una herramienta similar para realizar la acción.</p>
 <p>Asegúrese de que el router haya arrancado completamente antes de realizar el restablecimiento. <strong>NO</strong> pulse el botón de reset inmediatamente después de encenderlo, ya que esto puede activar el modo failsafe de U-Boot.</p>
-<h2 id="repair-network">Reparar la red<a class="headerlink" href="#repair-network" title="Permanent link">&para;</a></h2>
-<p>Mantenga pulsado el botón de reset durante <strong>4 segundos</strong> y luego suéltelo para realizar un restablecimiento suave, que puede reparar la red.</p>
-<p>Esta operación reiniciará la interfaz de red y restaurará la interfaz de Internet a la configuración predeterminada, conservando la configuración de Wi-Fi, la configuración de VPN, la configuración del sistema, etc.</p>
+<h2 id="network-repair">Reparación de la red<a class="headerlink" href="#network-repair" title="Permanent link">&para;</a></h2>
+<p>Esta operación reinicia la interfaz de Internet (WAN) y restablece su configuración predeterminada. Por ejemplo, si la conexión WAN es Ethernet, el protocolo de conexión volverá a ser DHCP y se borrarán la IP estática, las credenciales de PPPoE, los DNS personalizados y los valores de MTU, si se habían configurado. Se conserva la configuración de Wi-Fi, VPN y del resto del sistema.</p>
+<p>Mantenga pulsado el botón Reset durante <strong>4 segundos</strong> y suéltelo.</p>
 <p><strong>Nota</strong>:</p>
 <ol>
 <li>
-<p>Si el Wi-Fi ha sido deshabilitado, un restablecimiento suave volverá a activarlo con su estado predeterminado.</p>
+<p>Se interrumpirá la conexión a Internet y se conservarán la interfaz LAN y su configuración. Se desconectarán todos los túneles VPN que utilicen la conexión WAN, tanto si el router actúa como cliente VPN como si actúa como servidor VPN. Es posible que los clientes remotos deban volver a conectarse cuando se restablezca la conexión WAN. Si la interfaz WAN obtiene una nueva dirección IP, deberá actualizar la configuración de los clientes VPN remotos que usen una IP fija. Los clientes que usen DDNS pueden tardar unos minutos en volver a conectarse.</p>
 </li>
 <li>
-<p>Un restablecimiento suave también puede utilizarse para cambiar rápidamente del modo no router al modo router.</p>
+<p>Se conserva la configuración de Wi-Fi. Si el Wi-Fi estaba desactivado, volverá a activarse.</p>
+</li>
+<li>
+<p>Esta operación también permite volver rápidamente del modo AP/Extender/WDS/Bridge al modo Router.</p>
 </li>
 </ol>
-<h2 id="reset-to-factory">Restablecer a fábrica<a class="headerlink" href="#reset-to-factory" title="Permanent link">&para;</a></h2>
-<p><strong>Para los modelos sin pantalla táctil</strong>, el firmware se puede restablecer de dos formas: mediante el botón de reset o desde el panel de administración web. Vea este vídeo o siga los pasos que se indican a continuación.</p>
+<h2 id="factory-reset">Restablecimiento de fábrica<a class="headerlink" href="#factory-reset" title="Permanent link">&para;</a></h2>
+<p>El restablecimiento de fábrica borra toda la configuración del usuario, las credenciales (incluida la contraseña de administración) y los registros. El dispositivo vuelve a su estado de fábrica.</p>
+<p><strong>En los modelos sin pantalla táctil</strong>, puede restablecer el firmware con el botón Reset o desde el panel de administración web.</p>
+<p>Vea este vídeo o siga los pasos siguientes.</p>
 <iframe width="560" height="315" src="https://www.youtube.com/embed/jguDqBWP-Fw" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
-<ol>
-<li>Usar el mecanismo físico de restablecimiento, botón o pinhole.</li>
-</ol>
-<p>Mantenga pulsado el botón de reset, o inserte un pin en el pinhole, durante <strong>10 segundos</strong> y luego suéltelo para restablecer el router a los valores de fábrica. Se borrarán todos los datos del usuario.</p>
+<ul>
+<li>
+<p><strong>Método 1: Usar el mecanismo físico de restablecimiento (botón u orificio)</strong></p>
+<p>Mantenga pulsado el botón de reset durante <strong>10 segundos</strong> y luego suéltelo. Si el router tiene un orificio para pin, mantenga presionado el mecanismo con un pin durante <strong>10 segundos</strong> y luego retire el pin. El router se restablecerá a los valores de fábrica y se borrarán todos los datos del usuario.</p>
 <p><strong>Nota:</strong> Si el restablecimiento de fábrica no funciona, puede que tenga que seguir el <a href="../debrick/">tutorial de Uboot</a> para recuperar su router.</p>
-<ol>
-<li>Restablecer el firmware desde el panel de administración web.</li>
-</ol>
-<p>Inicie sesión en el panel de administración web del router y vaya a SYSTEM -&gt; Reset Firmware. Haga clic en el botón para restablecer el firmware.</p>
+</li>
+<li>
+<p><strong>Método 2: Restablecer el firmware desde el panel de administración web</strong></p>
+<p>Inicie sesión en el panel de administración web del router y vaya a <strong>SYSTEM</strong> -&gt; <strong>Reset Firmware</strong>. Haga clic en el botón para restablecer el firmware.</p>
 <p><strong>Nota:</strong> Se perderán todos sus ajustes y datos actuales. El proceso tardará unos 2 minutos. NO apague el router durante este proceso.</p>
 <p><img alt="glinet reset firmware" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/faq/repair_network_or_reset_firmware/reset_firmware_4.8.png" /></p>
+</li>
+</ul>
 <p><strong>Para los modelos con pantalla táctil</strong>, el firmware se puede restablecer de tres formas: mediante la pantalla táctil, el botón de reset o el panel de administración web.</p>
 <p>En el siguiente vídeo se muestran estos métodos usando el Mudi 7 (GL-E5800). Los mismos pasos se aplican a todos los modelos con pantalla táctil.</p>
 <iframe width="560" height="315" src="https://www.youtube.com/embed/3Kx_StIFLqo" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen>
@@ -7335,7 +7365,7 @@
     <span class="md-icon" title="Última actualización">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1-2.1-2M12.5 7v5.2l4 2.4-1 1L11 13V7h1.5M11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2v1.8Z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="20 de octubre de 2026 09:53:39 UTC">20 de octubre de 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="7 de diciembre de 2026 01:17:41 UTC">7 de diciembre de 2026</span>
   </span>
 
     

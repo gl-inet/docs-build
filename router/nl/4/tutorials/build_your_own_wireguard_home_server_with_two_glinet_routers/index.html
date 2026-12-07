@@ -2407,6 +2407,8 @@
       
         
       
+        
+      
     
     
     
@@ -2533,6 +2535,27 @@
   
   <span class="md-ellipsis">
     TCP of UDP
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../faq/openvpn_dco/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    OpenVPN DCO
   </span>
   
 
@@ -7387,14 +7410,13 @@
 <h2 id="preparations">Voorbereidingen<a class="headerlink" href="#preparations" title="Permanent link">&para;</a></h2>
 <h3 id="check-if-you-have-a-public-ip">Controleren of je een openbaar IP-adres hebt<a class="headerlink" href="#check-if-you-have-a-public-ip" title="Permanent link">&para;</a></h3>
 <p>Controleer eerst of de GL-MT6000 aan de WAN-zijde een openbaar IP-adres heeft, zodat deze wereldwijd toegankelijk is. Anders kan je reisrouter onderweg geen VPN-verbinding met de router tot stand brengen.</p>
-<p>Open een webbrowser en voer <a href="https://whatismyipaddress.com/" target="_blank">what is my ip</a> in de adresbalk in om te controleren of je een openbaar IP-adres hebt.</p>
-<p><img alt="whatismyip" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/build_your_own_wireguard_server/whatismyip.jpg" /></p>
+<p>Open een webbrowser en voer <a href="https://ipcheck.ing/" target="_blank">ipcheck.ing</a> in de adresbalk in om te controleren of je een openbaar IP-adres hebt.</p>
+<p><img alt="ipcheck" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/build_your_own_wireguard_server/ipcheck.png" /></p>
 <p>Je openbare IP-adres wordt weergegeven. Als dit overeenkomt met het WAN-IP-adres dat je ISP aan de GL-MT6000 heeft toegewezen, heb je een openbaar IP-adres.</p>
-<p>Als je geen openbaar IP-adres hebt, kun je de volgende methoden proberen.</p>
+<p>Heb je geen openbaar IP-adres, dan kun je het volgende proberen.</p>
 <ol>
-<li>Als je een hoofdrouter hebt, meld je daar dan bij aan en controleer of deze het openbare IP-adres van je ISP ontvangt.</li>
-<li>Vraag je ISP om een openbaar IP-adres. Hiervoor kunnen extra kosten gelden.</li>
-<li>Als de bovenstaande twee methoden niet werken, bijvoorbeeld omdat je netwerk zich achter CGNAT bevindt, kun je onze SD-WAN-oplossing <a href="../../interface_guide/astrowarp/" target="_blank">AstroWarp</a> proberen.</li>
+<li>Als er een andere router vóór de server in je netwerk zit, bijvoorbeeld je hoofdrouter, meld je dan aan bij die router en controleer of deze van je ISP een openbaar IP-adres krijgt.</li>
+<li>Vraag je ISP om een openbaar IP-adres toe te wijzen. Hiervoor kunnen extra kosten gelden.</li>
 </ol>
 <h3 id="check-if-port-forwarding-is-required">Controleren of port forwarding vereist is<a class="headerlink" href="#check-if-port-forwarding-is-required" title="Permanent link">&para;</a></h3>
 <details>
@@ -7414,13 +7436,13 @@
 <p>Stel <strong>Port Forwarding</strong> op je hoofdrouter in voor de GL.iNet-router als deze zich achter NAT bevindt.</p>
 <p><img alt="togologywgtp" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/build_your_own_wireguard_server/topologywgtp.jpg" /></p>
 <p>Voorbeeld: een TP-Link-router als hoofdrouter thuis.</p>
-<p>Maak verbinding met het Wi-Fi-netwerk of LAN van je thuisrouter. Meld je vervolgens aan bij het webbeheerpaneel. Controleer welk WAN-IP-adres de router van je ISP ontvangt. In de onderstaande afbeelding is je openbare IP-adres <strong>42.200.00.00</strong>.</p>
+<p>Maak verbinding met het Wi-Fi-netwerk of LAN van je thuisrouter. Meld je vervolgens aan bij het webbeheerpaneel. Controleer welk WAN-IP-adres de router van je ISP ontvangt. In de onderstaande afbeelding is het openbare IP-adres <strong>42.200.00.00</strong> (gedeeltelijk afgeschermd).</p>
 <p><img alt="tp_home" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/build_your_own_wireguard_server/tp_home.png" /></p>
 <p><strong>Voordat je port forwarding instelt, raden we aan op je hoofdrouter een IP-adres voor de GL.iNet-router te reserveren. Zo wordt een vast IP-adres aan de GL.iNet-router toegewezen.</strong> Anders kan de hoofdrouter na het opnieuw opstarten van de hoofdrouter of GL.iNet-router een ander IP-adres aan de GL.iNet-router toewijzen, waardoor de port-forwardingregel niet meer werkt.</p>
 <p>Stel vervolgens Port Forwarding op je hoofdrouter in voor de GL.iNet-router.</p>
 <ol>
 <li>
-<p>Ga naar “Advanced”, klik op “virtual Server” en vervolgens op “Add”.</p>
+<p>Ga naar “Advanced”, klik op “Virtual Server” en vervolgens op “Add”.</p>
 </li>
 <li>
 <p>Internal IP (Device IP): dit is het IP-adres dat aan de GL.iNet-router is toegewezen. Je vindt dit in de clientlijst van TP-Link.</p>
@@ -7489,7 +7511,7 @@
 <p>Nadat je een profiel hebt toegevoegd en op <strong>Apply</strong> hebt geklikt, biedt de router de configuratie aan als QR-code, platte tekst of een downloadbaar <code>.conf</code>-bestand.</p>
 <ul>
 <li>
-<p><strong>QR-code</strong>. Scan de code in de WireGuard-app om een standaard WireGuard-profiel te importeren. Als je obfuscatie hebt ingeschakeld, gebruik dan de AmneziaWG-app of een andere client die AmneziaWG-obfuscatie ondersteunt.</p>
+<p><strong>QR-code</strong>: Scan de QR-code met de WireGuard-app om een standaardprofiel te importeren. Als je obfuscatie hebt ingeschakeld, gebruik je AmneziaWG of een app die dit ondersteunt.</p>
 <p><img alt="client configuration qrcode" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/build_your_own_wireguard_server/download_config_qrcode.png" /></p>
 </li>
 <li>
@@ -7535,7 +7557,7 @@
 <p><img alt="wgconnected" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/build_your_own_wireguard_server/wgclient_connected.png" /></p>
 <p>Ga naar <strong>VPN Dashboard</strong>. Je ziet dat je client verbinding maakt met de server via je openbare IP-adres thuis. De pagina kan per firmwareversie enigszins verschillen.</p>
 <p><img alt="clientup" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/build_your_own_wireguard_server/wgclientup.jpg" /></p>
-<p>Meld je opnieuw aan bij het webbeheerpaneel van de GL-MT6000, de WireGuard-server, en ga naar <strong>VPN</strong> -&gt; <strong>WireGuard Server</strong>. Als je firmware v.4.7 of ouder gebruikt, ga je naar <strong>VPN</strong> -&gt; <strong>VPN Dashboard</strong>. Hier zie je ook aan de verbindingsstatus dat de client is verbonden.</p>
+<p>Meld je opnieuw aan bij het webbeheerpaneel van de GL-MT6000 (de WireGuard-server) en ga naar <strong>VPN</strong> -&gt; <strong>WireGuard Server</strong>. Ga in firmware v4.7 of ouder naar <strong>VPN</strong> -&gt; <strong>VPN Dashboard</strong>. De verbindingsstatus geeft aan of de client is verbonden.</p>
 <p><img alt="servercon" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/build_your_own_wireguard_server/wgservercon-4.8.png" />
 <small>(De pagina WireGuard Server in FW v4.8)</small></p>
 <p><img alt="servercon" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/build_your_own_wireguard_server/wgservercon-4.7.jpg" />
@@ -7574,7 +7596,7 @@
     <span class="md-icon" title="Laatst geüpdatet">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1-2.1-2M12.5 7v5.2l4 2.4-1 1L11 13V7h1.5M11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2v1.8Z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="25 november 2026 04:59:15 UTC">25 november 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="4 december 2026 00:02:40 UTC">4 december 2026</span>
   </span>
 
     

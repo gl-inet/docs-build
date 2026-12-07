@@ -2178,7 +2178,7 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#repair-network" class="md-nav__link">
+  <a href="#network-repair" class="md-nav__link">
     <span class="md-ellipsis">
       Netzwerk reparieren
     </span>
@@ -2187,7 +2187,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#reset-to-factory" class="md-nav__link">
+  <a href="#factory-reset" class="md-nav__link">
     <span class="md-ellipsis">
       Auf Werkseinstellungen zurücksetzen
     </span>
@@ -2489,6 +2489,8 @@
       
         
       
+        
+      
     
     
     
@@ -2615,6 +2617,27 @@
   
   <span class="md-ellipsis">
     TCP oder UDP
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../openvpn_dco/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    OpenVPN DCO
   </span>
   
 
@@ -7232,7 +7255,7 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#repair-network" class="md-nav__link">
+  <a href="#network-repair" class="md-nav__link">
     <span class="md-ellipsis">
       Netzwerk reparieren
     </span>
@@ -7241,7 +7264,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#reset-to-factory" class="md-nav__link">
+  <a href="#factory-reset" class="md-nav__link">
     <span class="md-ellipsis">
       Auf Werkseinstellungen zurücksetzen
     </span>
@@ -7277,35 +7300,34 @@
 <p>Alle GL.iNet-Router sind mit einem physischen Zurücksetzmechanismus ausgestattet (entweder einer Reset-Taste oder einer kleinen Öffnung für einen Pin). Das Drücken der Taste oder das Betätigen der Öffnung mit einem Pin hat dieselbe Wirkung: die Netzwerkkonnektivität wiederherzustellen oder den Router auf die Werkseinstellungen zurückzusetzen.</p>
 <p>Verwenden Sie bei Modellen mit einer kleinen Öffnung einen Stift, eine aufgebogene Büroklammer oder ein ähnliches Werkzeug, um den Vorgang auszuführen.</p>
 <p>Stellen Sie sicher, dass der Router vollständig hochgefahren ist, bevor Sie ein Zurücksetzen durchführen. Drücken Sie die Reset-Taste <strong>NICHT</strong> direkt nach dem Einschalten, da dies den U-Boot-Failsafe-Modus auslösen kann.</p>
-<h2 id="repair-network">Netzwerk reparieren<a class="headerlink" href="#repair-network" title="Permanent link">&para;</a></h2>
-<p>Halten Sie die Reset-Taste <strong>4 Sekunden</strong> lang gedrückt und lassen Sie sie dann los, um einen Soft-Reset durchzuführen, der Ihr Netzwerk reparieren kann.</p>
-<p>Dabei wird die Netzwerkschnittstelle neu gestartet und die Internetschnittstelle auf die Standardeinstellungen zurückgesetzt, während Wi-Fi-Einstellungen, VPN-Einstellungen, Systemeinstellungen usw. erhalten bleiben.</p>
+<h2 id="network-repair">Netzwerk reparieren<a class="headerlink" href="#network-repair" title="Permanent link">&para;</a></h2>
+<p>Dabei wird die Internetschnittstelle (WAN) neu gestartet und auf die Standardeinstellungen zurückgesetzt. Bei einer Ethernet-WAN-Verbindung wird beispielsweise DHCP wieder als Verbindungsprotokoll eingestellt. Eine statische IP-Adresse, PPPoE-Zugangsdaten, benutzerdefinierte DNS-Einstellungen und MTU-Werte werden dabei gelöscht, sofern sie konfiguriert waren. WLAN-, VPN- und andere Systemeinstellungen bleiben erhalten.</p>
+<p>Halten Sie die Reset-Taste <strong>4 Sekunden</strong> lang gedrückt und lassen Sie sie dann los.</p>
 <p><strong>Hinweis</strong>:</p>
 <ol>
-<li>
-<p>Wenn Wi-Fi deaktiviert wurde, stellt ein Soft-Reset Wi-Fi wieder auf den standardmäßig aktivierten Zustand zurück.</p>
-</li>
-<li>
-<p>Ein Soft-Reset kann auch verwendet werden, um schnell vom Nicht-Router-Modus in den Router-Modus zu wechseln.</p>
-</li>
+<li>Die aktuelle Internetverbindung wird getrennt. Die LAN-Schnittstelle und ihre Einstellungen bleiben erhalten. Alle VPN-Tunnel, die die WAN-Verbindung nutzen, werden getrennt, unabhängig davon, ob der Router als VPN-Client oder VPN-Server arbeitet. Nach Wiederherstellung der WAN-Verbindung müssen sich entfernte Clients gegebenenfalls erneut verbinden. Erhält die WAN-Schnittstelle eine neue IP-Adresse, müssen entfernte VPN-Clients mit fest konfigurierter IP-Adresse angepasst werden. Bei Clients mit DDNS kann die Wiederverbindung einige Minuten dauern.</li>
+<li>Die WLAN-Einstellungen bleiben erhalten. War WLAN deaktiviert, wird es wieder aktiviert.</li>
+<li>So können Sie das Gerät auch schnell vom AP-, Extender-, WDS- oder Bridge-Modus zurück in den Router-Modus schalten.</li>
 </ol>
-<h2 id="reset-to-factory">Auf Werkseinstellungen zurücksetzen<a class="headerlink" href="#reset-to-factory" title="Permanent link">&para;</a></h2>
-<p><strong>Bei Modellen ohne Touchscreen</strong> kann die Firmware auf zwei Arten zurückgesetzt werden: über die Reset-Taste oder das Web-Admin-Panel. Sehen Sie sich dieses Video an oder folgen Sie den unten stehenden Schritten.</p>
+<h2 id="factory-reset">Auf Werkseinstellungen zurücksetzen<a class="headerlink" href="#factory-reset" title="Permanent link">&para;</a></h2>
+<p>Beim Zurücksetzen auf die Werkseinstellungen werden alle Benutzerkonfigurationen, Zugangsdaten (einschließlich des Admin-Passworts) und Protokolle gelöscht. Das Gerät kehrt in den Auslieferungszustand zurück.</p>
+<p><strong>Bei Modellen ohne Touchscreen</strong> können Sie die Firmware auf zwei Arten zurücksetzen, über die Reset-Taste oder das Web-Admin-Panel.</p>
+<p>Sehen Sie sich dieses Video an oder folgen Sie den unten stehenden Schritten.</p>
 <iframe width="560" height="315" src="https://www.youtube.com/embed/jguDqBWP-Fw" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
-<ol>
+<ul>
 <li>
-<p>Über den physischen Zurücksetzmechanismus (Taste oder Pin-Öffnung).</p>
+<p><strong>Methode 1: Über den physischen Zurücksetzmechanismus (Taste oder Öffnung für einen Stift)</strong></p>
 <p>Halten Sie die Reset-Taste <strong>10 Sekunden</strong> lang gedrückt (oder führen Sie einen Pin in die Öffnung ein) und lassen Sie sie dann los, um den Router auf die Werkseinstellungen zurückzusetzen. Alle Benutzerdaten werden gelöscht.</p>
 <p><strong>Hinweis:</strong> Wenn das Zurücksetzen auf Werkseinstellungen nicht funktioniert, müssen Sie möglicherweise der <a href="../debrick/">U-Boot-Anleitung</a> folgen, um Ihren Router wiederherzustellen.</p>
 </li>
 <li>
-<p>Firmware im Web-Admin-Panel zurücksetzen.</p>
-<p>Melden Sie sich im Web-Admin-Panel Ihres Routers an und navigieren Sie zu SYSTEM -&gt; Reset Firmware. Klicken Sie auf die Schaltfläche, um die Firmware zurückzusetzen.</p>
+<p><strong>Methode 2: Firmware im Web-Admin-Panel zurücksetzen</strong></p>
+<p>Melden Sie sich im Web-Admin-Panel Ihres Routers an und navigieren Sie zu <strong>SYSTEM</strong> -&gt; <strong>Reset Firmware</strong>. Klicken Sie auf die Schaltfläche, um die Firmware zurückzusetzen.</p>
 <p><strong>Hinweis:</strong> Alle Ihre aktuellen Einstellungen und Daten gehen verloren. Der Vorgang dauert etwa 2 Minuten. Schalten Sie den Router während dieses Vorgangs NICHT aus.</p>
 <p><img alt="glinet reset firmware" class="glboxshadow" src="https://static.gl-inet.com/docs/router/de/4/faq/repair_network_or_reset_firmware/reset_firmware_4.8.png" /></p>
 </li>
-</ol>
+</ul>
 <p><strong>Bei Modellen mit Touchscreen</strong> kann die Firmware auf drei Arten zurückgesetzt werden: über den Touchscreen, die Reset-Taste oder das Web-Admin-Panel.</p>
 <p>Das folgende Video zeigt diese Methoden am Beispiel des Mudi 7 (GL-E5800). Dieselben Schritte gelten für alle Modelle mit Touchscreen.</p>
 <iframe width="560" height="315" src="https://www.youtube.com/embed/3Kx_StIFLqo" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen>
@@ -7337,7 +7359,7 @@
     <span class="md-icon" title="Letztes Update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1-2.1-2M12.5 7v5.2l4 2.4-1 1L11 13V7h1.5M11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2v1.8Z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="20. Oktober 2026 09:53:39 UTC">20. Oktober 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="4. Dezember 2026 00:02:40 UTC">4. Dezember 2026</span>
   </span>
 
     

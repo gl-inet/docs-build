@@ -2469,6 +2469,8 @@
       
         
       
+        
+      
     
     
     
@@ -2595,6 +2597,27 @@
   
   <span class="md-ellipsis">
     TCP eller UDP
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../openvpn_dco/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    OpenVPN DCO
   </span>
   
 
@@ -7200,7 +7223,12 @@
 <p><strong>Obs!</strong> U-Boot-åtgärden tar bort routerns inställningar och installerade plugin-program.</p>
 <hr />
 <h2 id="preparation">Förberedelser<a class="headerlink" href="#preparation" title="Permanent link">&para;</a></h2>
-<p>Förbered en stationär eller bärbar dator med en Ethernet-port. Om datorn saknar Ethernet-port behöver du även en USB-till-Ethernet-adapter.</p>
+<p>Du behöver följande.</p>
+<ul>
+<li>En stationär eller bärbar dator med en Ethernet-port. Om datorn saknar Ethernet-port behöver du även en USB-till-Ethernet-adapter.</li>
+<li>En Ethernet-kabel.</li>
+<li>Ett stift eller gem (valfritt). Det kan behövas för att trycka på Reset-knappen om den sitter i ett försänkt hål.</li>
+</ul>
 <p><strong>Obs!</strong> GL-E5800 (Mudi 7) stöder för närvarande inte installation av firmware via U-Boot.</p>
 <h2 id="unbrick-steps">Återställningssteg<a class="headerlink" href="#unbrick-steps" title="Permanent link">&para;</a></h2>
 <p>Titta på videoguiden eller följ proceduren nedan för att öppna U-Boot-webbgränssnittet och installera om firmware.</p>
@@ -7209,22 +7237,21 @@
 <p><small>Stegen för ominstallation av firmware med U-Boot är i stort sett desamma. Videon använder Mudi/Mudi V2 som exempel. Följ proceduren nedan för andra modeller.</small></p>
 <ol>
 <li>
-<p>Ladda ned U-Boot-firmware <a href="https://dl.gl-inet.com/" target="_blank">här</a> till datorn.</p>
+<p>Ladda ned U-Boot-firmware från <a href="https://dl.gl-inet.com/" target="_blank">nedladdningscentret för routerfirmware</a> till datorn.</p>
 <p>Vissa modeller har två firmwarevarianter. Ladda ned den firmware som är kompatibel med U-Boot.</p>
 </li>
 <li>
-<p>Stäng av routern. Anslut en dator till routerns <strong>Ethernet LAN port</strong> och låt alla andra portar vara oanslutna.</p>
+<p>Koppla bort strömmen till routern. Anslut en dator till routerns <strong>Ethernet-LAN-port</strong> och låt alla andra portar vara oanslutna.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>På vissa modeller kan en viss LAN-port ändras till WAN. Använd inte den LAN-porten för att installera firmware. På GL-MT6000 (Flint 2) ska du till exempel inte använda LAN 1. Använd LAN 2, LAN 3 eller LAN 4 i stället.</p>
 </div>
 </li>
 <li>
-<p>Håll Reset-knappen ordentligt intryckt och <strong>slå samtidigt på routern</strong>. Om routern saknar strömknapp startar den automatiskt när du ansluter strömmen.</p>
-<p>Vänta tills lysdioden har blinkat regelbundet flera gånger. Släpp Reset-knappen <strong>när</strong> blinkmönstret ändras.</p>
+<p>Håll Reset-knappen ordentligt intryckt <strong>medan du slår på routern</strong>. <strong>Släpp Reset-knappen vid signalen som anges för din modell nedan.</strong> Om routern har en pekskärm släpper du knappen först när skärmen uppmanar dig att göra det.</p>
 <div class="admonition note">
-<p class="admonition-title">Lysdiodernas blinkmönster efter enhetsmodell</p>
-<p><strong>Obs!</strong> Identiska routermodeller från olika produktionsserier kan ha olika lysdiodsfärger eller blinksekvenser. Det påverkar inte återställningen med U-Boot. Fokusera på förändringen av lysdiodens blinkstatus.</p>
+<p class="admonition-title">Signaler för när du ska släppa knappen, per modell</p>
+<p>Identiska routermodeller från olika produktionsserier kan ha olika lysdiodsfärger eller blinksekvenser. Det påverkar inte återställningen med U-Boot. Titta efter förändringen i lysdiodens blinkmönster.</p>
 <ul>
 <li>
 <p>För <strong>GL-MT6000 (Fortify)</strong>: Den blå lysdioden blinkar 6 gånger och lyser sedan med fast vitt sken.</p>
@@ -7383,7 +7410,7 @@
 </details>
 <details>
 <summary>macOS</summary>
-<p><strong>Obs:</strong> Följande steg visar gränssnittet i macOS Big Sur 11. Om du använder en annan version väljer du din macOS-version på <a href="https://support.apple.com/guide/mac-help/mh11939/mac" target="blank">Apple-supporten</a> för att se instruktionerna.</p>
+<p><strong>Obs:</strong> Följande steg visar gränssnittet i macOS Big Sur 11. Om du använder en annan version väljer du din macOS-version på <a href="https://support.apple.com/guide/mac-help/mh11939/mac" target="_blank">Apple-supporten</a> för att se instruktionerna.</p>
 <ol>
 <li>
 <p>Klicka på <strong>Apple</strong>-ikonen i det övre vänstra hörnet och välj <strong>System Preferences</strong>.</p>
@@ -7403,10 +7430,27 @@
 </li>
 </ol>
 </details>
+<details>
+<summary>Linux</summary>
+<p>Följande steg använder Ubuntu 24.04 LTS Desktop som exempel.</p>
+<ol>
+<li>
+<p>Öppna <strong>Settings</strong> -&gt; <strong>Network</strong> och klicka på kugghjulet bredvid anslutningen <strong>Wired</strong>.</p>
+<p><img alt="linux ip manually 1" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/faq/debrick/linux_ip_manually_1.png" /></p>
+</li>
+<li>
+<p>Välj fliken <strong>IPv4</strong> och ställ in <strong>IPv4 Method</strong> på <strong>Manual</strong>. Ange <code>192.168.1.2</code> i <strong>Address</strong> och <code>255.255.255.0</code> i <strong>Netmask</strong> under <strong>Addresses</strong>.</p>
+<p><img alt="linux ip manually 2" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/faq/debrick/linux_ip_manually_2.png" /></p>
+</li>
+<li>
+<p>Klicka på <strong>Apply</strong>. Stäng av och slå sedan på den trådbundna anslutningen igen för att tillämpa ändringarna.</p>
+</li>
+</ol>
+</details>
 </li>
 <li>
 <p>Öppna <strong>http://192.168.1.1</strong> i webbläsaren. Detta är U-Boot-webbgränssnittet.</p>
-<p><img alt="Uboot web ui" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/faq/debrick/uboot_ui.png" width="700" /></p>
+<p><img alt="Uboot web ui" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/faq/debrick/uboot_ui.png" /></p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <ul>
@@ -7420,15 +7464,16 @@
 </div>
 </li>
 <li>
-<p>Klicka på knappen <strong>Choose file</strong> för att leta reda på firmwarefilen. Klicka sedan på knappen <strong>Update firmware</strong>.</p>
+<p>Klicka på <strong>Choose file</strong> och välj firmwarefilen. Klicka sedan på <strong>Update firmware</strong>.</p>
 </li>
 <li>
-<p>Vänta i cirka 3 minuter. Stäng inte av enheten under firmwareuppdateringen.</p>
-<p>Routern är klar när den blå lysdioden fortsätter att blinka. På vissa mobilroutermodeller är den klar när både Power- och Wi-Fi-lysdioderna lyser med fast sken.</p>
+<p>Vänta i cirka 3 minuter. <strong>Stäng inte av enheten under firmwareuppdateringen.</strong> Routern startar om automatiskt när installationen är klar.</p>
+<p><img alt="updating" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/faq/debrick/updating.png" /></p>
+<p>När routern har startat om kan du se vad lysdioderna betyder för din modell i guiden <a href="../led/">Lysdiodernas status</a>.</p>
 </li>
 <li>
-<p>Återställ IP-inställningarna från steg 4 och anslut datorn till routerns LAN eller Wi-Fi. Du kan sedan öppna routerns webbadministrationspanel via <strong>192.168.8.1</strong> igen.</p>
-<p><strong>Obs!</strong> Du kan behöva använda inkognitoläget eller radera webbläsarens cache och cookies för att öppna routern.</p>
+<p>Återställ IP-inställningarna som du ändrade i steg 4. Anslut sedan datorn till routerns LAN-port via en Ethernet-kabel eller anslut via Wi-Fi. Du kan därefter öppna routerns webbadministrationspanel via <strong>192.168.8.1</strong> igen.</p>
+<p><strong>Obs!</strong> Du kan behöva öppna ett inkognito- eller InPrivate-fönster eller rensa webbläsarens cache och cookies för att komma åt routern.</p>
 </li>
 </ol>
 <hr />
@@ -7457,7 +7502,7 @@
     <span class="md-icon" title="Senast uppdaterad">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1-2.1-2M12.5 7v5.2l4 2.4-1 1L11 13V7h1.5M11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2v1.8Z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="25 november 2026 04:59:15 UTC">25 november 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="4 december 2026 00:02:40 UTC">4 december 2026</span>
   </span>
 
     

@@ -2469,6 +2469,8 @@
       
         
       
+        
+      
     
     
     
@@ -2595,6 +2597,27 @@
   
   <span class="md-ellipsis">
     TCP чи UDP
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../openvpn_dco/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    OpenVPN DCO
   </span>
   
 
@@ -7200,7 +7223,12 @@
 <p><strong>Примітка:</strong> відновлення через U-Boot видалить налаштування маршрутизатора та встановлені плагіни.</p>
 <hr />
 <h2 id="preparation">Підготовка<a class="headerlink" href="#preparation" title="Permanent link">&para;</a></h2>
-<p>Підготуйте комп’ютер або ноутбук із портом Ethernet. Якщо такого порту немає, потрібен додатковий адаптер USB–Ethernet.</p>
+<p>Що знадобиться</p>
+<ul>
+<li>Комп’ютер або ноутбук із портом Ethernet. Якщо такого порту немає, потрібен адаптер USB–Ethernet.</li>
+<li>Кабель Ethernet</li>
+<li>Шпилька або скріпка (за потреби). Скористайтеся нею, якщо кнопка Reset розташована в заглибленому отворі.</li>
+</ul>
 <p><strong>Примітка</strong>: GL-E5800 (Mudi 7) наразі не підтримує встановлення прошивки через U-Boot.</p>
 <h2 id="unbrick-steps">Дії для відновлення<a class="headerlink" href="#unbrick-steps" title="Permanent link">&para;</a></h2>
 <p>Перегляньте це відео або виконайте наведені нижче дії, щоб відкрити вебінтерфейс U-Boot і перевстановити прошивку.</p>
@@ -7209,22 +7237,21 @@
 <p><small>Дії для перевстановлення прошивки через U-Boot загалом подібні. У відео використано Mudi/Mudi V2. Для інших моделей виконайте інструкції нижче.</small></p>
 <ol>
 <li>
-<p>Завантажте на комп’ютер прошивку для U-Boot за <a href="https://dl.gl-inet.com/" target="_blank">цим посиланням</a>.</p>
+<p>Завантажте на комп’ютер прошивку для U-Boot із <a href="https://dl.gl-inet.com/" target="_blank">центру завантаження прошивок для маршрутизаторів</a>.</p>
 <p>Для деяких моделей доступні два варіанти прошивки. Завантажте варіант, сумісний з U‑Boot.</p>
 </li>
 <li>
-<p>Вимкніть маршрутизатор. Підключіть комп’ютер до його <strong>порту Ethernet LAN</strong>, залишивши всі інші порти непідключеними.</p>
+<p>Від’єднайте маршрутизатор від живлення. Підключіть комп’ютер до його <strong>порту Ethernet LAN</strong>, залишивши всі інші порти непідключеними.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>На деяких моделях певний порт LAN можна перемкнути на WAN. Не використовуйте цей порт для встановлення прошивки. Наприклад, на GL-MT6000 (Flint 2) не використовуйте LAN 1. Підключіться до LAN 2, LAN 3 або LAN 4.</p>
 </div>
 </li>
 <li>
-<p>Натисніть і утримуйте кнопку Reset та <strong>одночасно увімкніть маршрутизатор</strong>. Якщо кнопки живлення немає, він автоматично увімкнеться після підключення живлення.</p>
-<p>Дочекайтеся кількох повторень послідовності блимання індикатора. Відпустіть Reset <strong>після</strong> зміни характеру блимання.</p>
+<p>Міцно натисніть і утримуйте кнопку Reset <strong>під час увімкнення маршрутизатора</strong>. <strong>Відпустіть кнопку Reset за сигналом для вашої моделі, наведеним нижче.</strong> Якщо маршрутизатор має сенсорний екран, відпустіть кнопку лише після появи відповідної вказівки на екрані.</p>
 <div class="admonition note">
-<p class="admonition-title">Послідовності блимання індикаторів за моделями</p>
-<p><strong>Примітка:</strong> однакові моделі з різних виробничих партій можуть мати різні кольори або послідовності блимання. Це не впливає на відновлення через U-Boot. Орієнтуйтеся на зміну стану блимання.</p>
+<p class="admonition-title">Сигнали для відпускання кнопки Reset за моделями</p>
+<p>В однакових моделей із різних виробничих партій колір або послідовність блимання індикаторів можуть відрізнятися. Процедура відновлення через U-Boot від цього не змінюється. Звертайте увагу на зміну характеру блимання.</p>
 <ul>
 <li>
 <p>Для <strong>GL-MT6000 (Fortify)</strong>: Синій індикатор блимає 6 разів, а потім постійно світиться білим.</p>
@@ -7397,7 +7424,7 @@
 </details>
 <details>
 <summary>macOS</summary>
-<p><strong>Примітка:</strong> У наведених нижче кроках використано інтерфейс macOS Big Sur 11. Якщо у вас інша версія macOS, виберіть її на сайті <a href="https://support.apple.com/guide/mac-help/mh11939/mac" target="blank">служби підтримки Apple</a>, щоб переглянути відповідні інструкції.</p>
+<p><strong>Примітка:</strong> У наведених нижче кроках використано інтерфейс macOS Big Sur 11. Якщо у вас інша версія macOS, виберіть її на сайті <a href="https://support.apple.com/guide/mac-help/mh11939/mac" target="_blank">служби підтримки Apple</a>, щоб переглянути відповідні інструкції.</p>
 <ol>
 <li>
 <p>Натисніть піктограму <strong>Apple</strong> у верхньому лівому куті та виберіть <strong>System Preferences</strong>.</p>
@@ -7417,10 +7444,27 @@
 </li>
 </ol>
 </details>
+<details>
+<summary>Linux</summary>
+<p>Нижче наведено приклад для Ubuntu 24.04 LTS Desktop.</p>
+<ol>
+<li>
+<p>Відкрийте <strong>Settings</strong> -&gt; <strong>Network</strong> і натисніть значок шестірні поруч із підключенням <strong>Wired</strong>.</p>
+<p><img alt="Параметри дротового підключення в Linux" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/faq/debrick/linux_ip_manually_1.png" /></p>
+</li>
+<li>
+<p>На вкладці <strong>IPv4</strong> установіть для <strong>IPv4 Method</strong> значення <strong>Manual</strong>. У розділі <strong>Addresses</strong> введіть <code>192.168.1.2</code> у поле <strong>Address</strong> і <code>255.255.255.0</code> у поле <strong>Netmask</strong>.</p>
+<p><img alt="Ручне налаштування IPv4 у Linux" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/faq/debrick/linux_ip_manually_2.png" /></p>
+</li>
+<li>
+<p>Натисніть <strong>Apply</strong>, потім вимкніть і знову ввімкніть дротове підключення, щоб застосувати зміни.</p>
+</li>
+</ol>
+</details>
 </li>
 <li>
 <p>Відкрийте в браузері <strong>http://192.168.1.1</strong>. Це вебінтерфейс U-Boot.</p>
-<p><img alt="Вебінтерфейс Uboot" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/faq/debrick/uboot_ui.png" width="700" /></p>
+<p><img alt="Вебінтерфейс Uboot" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/faq/debrick/uboot_ui.png" /></p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <ul>
@@ -7434,15 +7478,16 @@
 </div>
 </li>
 <li>
-<p>Натисніть <strong>Choose file</strong>, щоб вибрати файл прошивки, а потім <strong>Update firmware</strong>.</p>
+<p>Натисніть <strong>Choose file</strong> і виберіть файл прошивки. Потім натисніть <strong>Update firmware</strong>.</p>
 </li>
 <li>
-<p>Зачекайте приблизно 3 хвилини. Не вимикайте живлення під час оновлення прошивки.</p>
-<p>Маршрутизатор готовий, коли індикатор постійно блимає синім. На деяких стільникових моделях готовність означає постійне світіння індикаторів Power і Wi‑Fi.</p>
+<p>Зачекайте приблизно 3 хвилини. <strong>Не вимикайте живлення пристрою під час оновлення прошивки.</strong> Після успішного встановлення прошивки маршрутизатор автоматично перезавантажиться.</p>
+<p><img alt="Оновлення прошивки" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/faq/debrick/updating.png" /></p>
+<p>Після перезавантаження перевірте індикатори своєї моделі за посібником <a href="../led/">Стан світлодіодних індикаторів</a>.</p>
 </li>
 <li>
-<p>Поверніть попередні IP-налаштування, змінені на кроці 4, і підключіть комп’ютер до LAN або Wi-Fi маршрутизатора. Вебпанель адміністрування знову буде доступна за <strong>192.168.8.1</strong>.</p>
-<p><strong>Примітка:</strong> для доступу може знадобитися режим інкогніто або видалення кешу й файлів cookie браузера.</p>
+<p>Поверніть попередні IP-налаштування, змінені на кроці 4. Підключіть комп’ютер до порту LAN маршрутизатора кабелем Ethernet або підключіться через Wi-Fi. Вебпанель адміністрування маршрутизатора знову буде доступна за адресою <strong>192.168.8.1</strong>.</p>
+<p><strong>Примітка:</strong> для доступу може знадобитися відкрити вікно інкогніто чи InPrivate або очистити кеш браузера й видалити файли cookie.</p>
 </li>
 </ol>
 <hr />
@@ -7471,7 +7516,7 @@
     <span class="md-icon" title="Востаннє оновлено">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1-2.1-2M12.5 7v5.2l4 2.4-1 1L11 13V7h1.5M11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2v1.8Z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="25 листопада 2026 р. 04:59:15 UTC">25 листопада 2026 р.</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="4 грудня 2026 р. 00:02:40 UTC">4 грудня 2026 р.</span>
   </span>
 
     

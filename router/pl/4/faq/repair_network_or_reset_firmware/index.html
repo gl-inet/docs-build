@@ -2178,7 +2178,7 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#repair-network" class="md-nav__link">
+  <a href="#network-repair" class="md-nav__link">
     <span class="md-ellipsis">
       Naprawa sieci
     </span>
@@ -2187,7 +2187,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#reset-to-factory" class="md-nav__link">
+  <a href="#factory-reset" class="md-nav__link">
     <span class="md-ellipsis">
       Przywracanie ustawień fabrycznych
     </span>
@@ -2489,6 +2489,8 @@
       
         
       
+        
+      
     
     
     
@@ -2615,6 +2617,27 @@
   
   <span class="md-ellipsis">
     TCP czy UDP
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../openvpn_dco/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    OpenVPN DCO
   </span>
   
 
@@ -7232,7 +7255,7 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#repair-network" class="md-nav__link">
+  <a href="#network-repair" class="md-nav__link">
     <span class="md-ellipsis">
       Naprawa sieci
     </span>
@@ -7241,7 +7264,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#reset-to-factory" class="md-nav__link">
+  <a href="#factory-reset" class="md-nav__link">
     <span class="md-ellipsis">
       Przywracanie ustawień fabrycznych
     </span>
@@ -7277,35 +7300,34 @@
 <p>Wszystkie routery GL.iNet są wyposażone w fizyczny mechanizm resetowania (przycisk resetowania lub otwór na szpilkę). Naciśnięcie przycisku lub użycie otworu na szpilkę daje ten sam efekt: przywrócenie łączności sieciowej albo zresetowanie routera do ustawień fabrycznych.</p>
 <p>W modelach z otworem na szpilkę użyj szpilki, wyprostowanego spinacza lub podobnego narzędzia.  </p>
 <p>Przed wykonaniem resetu upewnij się, że router całkowicie się uruchomił. <strong>NIE</strong> naciskaj przycisku resetowania bezpośrednio po włączeniu zasilania, ponieważ może to uruchomić tryb U-Boot failsafe.</p>
-<h2 id="repair-network">Naprawa sieci<a class="headerlink" href="#repair-network" title="Permanent link">&para;</a></h2>
-<p>Naciśnij i przytrzymaj przycisk resetowania przez <strong>4 sekundy</strong>, a następnie puść go, aby wykonać miękki reset, który może naprawić sieć.</p>
-<p>Ta operacja uruchomi ponownie interfejs sieciowy i przywróci domyślne ustawienia interfejsu Internet, zachowując ustawienia Wi-Fi, ustawienia VPN, ustawienia systemowe itd.</p>
-<p><strong>Uwaga</strong>: </p>
+<h2 id="network-repair">Naprawa sieci<a class="headerlink" href="#network-repair" title="Permanent link">&para;</a></h2>
+<p>Ta operacja uruchamia ponownie interfejs internetowy (WAN) i przywraca jego ustawienia domyślne. Jeśli na przykład połączenie WAN korzysta z Ethernetu, protokół połączenia zostanie zmieniony z powrotem na DHCP. Skonfigurowany statyczny adres IP, dane logowania PPPoE, niestandardowe ustawienia DNS i wartości MTU zostaną usunięte. Ustawienia Wi-Fi, VPN i pozostałe ustawienia systemowe zostaną zachowane.</p>
+<p>Naciśnij i przytrzymaj przycisk Reset przez <strong>4 sekundy</strong>, a następnie go zwolnij.</p>
+<p><strong>Uwaga</strong>:</p>
 <ol>
-<li>
-<p>Jeśli Wi-Fi zostało wyłączone, miękki reset przywróci domyślny stan Wi-Fi, czyli włączony.</p>
-</li>
-<li>
-<p>Miękki reset można także wykorzystać do szybkiego przełączenia z trybu innego niż router do trybu routera.</p>
-</li>
+<li>Bieżące połączenie z Internetem zostanie przerwane. Interfejs LAN i jego ustawienia pozostaną bez zmian. Wszystkie tunele VPN korzystające z połączenia WAN zostaną rozłączone bez względu na to, czy router działa jako klient, czy jako serwer VPN. Po przywróceniu połączenia WAN klienci zdalni mogą potrzebować ponownego połączenia. Jeśli interfejs WAN otrzyma nowy adres IP, zaktualizuj konfigurację klientów zdalnych VPN korzystających ze stałego adresu IP. Klienci korzystający z DDNS mogą potrzebować kilku minut na ponowne połączenie.</li>
+<li>Ustawienia Wi-Fi zostaną zachowane. Jeśli Wi-Fi było wyłączone, zostanie ponownie włączone.</li>
+<li>Tej operacji można też użyć, aby szybko wrócić do trybu routera z trybu AP, Extender, WDS lub Bridge.</li>
 </ol>
-<h2 id="reset-to-factory">Przywracanie ustawień fabrycznych<a class="headerlink" href="#reset-to-factory" title="Permanent link">&para;</a></h2>
-<p><strong>W modelach bez ekranu dotykowego</strong> reset firmware można wykonać na dwa sposoby: za pomocą przycisku resetowania lub z poziomu panelu administracyjnego WWW. Obejrzyj ten film lub wykonaj poniższe kroki.</p>
+<h2 id="factory-reset">Przywracanie ustawień fabrycznych<a class="headerlink" href="#factory-reset" title="Permanent link">&para;</a></h2>
+<p>Przywrócenie ustawień fabrycznych usuwa wszystkie ustawienia użytkownika, dane logowania (w tym hasło administratora) i logi. Urządzenie wraca do stanu fabrycznego.</p>
+<p><strong>W modelach bez ekranu dotykowego</strong> można zresetować oprogramowanie sprzętowe przyciskiem Reset lub z poziomu panelu administracyjnego WWW.</p>
+<p>Obejrzyj film lub wykonaj poniższe kroki.</p>
 <iframe width="560" height="315" src="https://www.youtube.com/embed/jguDqBWP-Fw" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
-<ol>
+<ul>
 <li>
-<p>Korzystając z fizycznego mechanizmu resetowania (przycisku lub otworu na szpilkę).</p>
+<p><strong>Metoda 1: użycie przycisku lub otworu resetowania</strong></p>
 <p>Naciśnij i przytrzymaj przycisk resetowania (lub włóż szpilkę do otworu) przez <strong>10 sekund</strong>, a następnie puść go, aby przywrócić router do ustawień fabrycznych. Wszystkie dane użytkownika zostaną usunięte.</p>
 <p><strong>Uwaga:</strong> Jeśli przywracanie ustawień fabrycznych nie działa, może być konieczne skorzystanie z <a href="../debrick/">samouczka U-Boot</a>, aby odratować router.</p>
 </li>
 <li>
-<p>Resetowanie firmware w panelu administracyjnym WWW.</p>
+<p><strong>Metoda 2: reset oprogramowania sprzętowego w panelu administracyjnym WWW</strong></p>
 <p>Zaloguj się do panelu administracyjnego WWW routera i przejdź do <strong>SYSTEM -&gt; Reset Firmware</strong>. Kliknij przycisk, aby zresetować firmware.</p>
 <p><strong>Uwaga:</strong> Wszystkie bieżące ustawienia i dane zostaną utracone. Proces potrwa około 2 minut. NIE wyłączaj routera w trakcie tego procesu.</p>
 <p><img alt="glinet reset firmware" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/faq/repair_network_or_reset_firmware/reset_firmware_4.8.png" /></p>
 </li>
-</ol>
+</ul>
 <p><strong>W modelach z ekranem dotykowym</strong> reset firmware można wykonać na trzy sposoby: za pomocą ekranu dotykowego, przycisku resetowania lub panelu administracyjnego WWW.</p>
 <p>Poniższy film pokazuje te metody na przykładzie Mudi 7 (GL-E5800). Te same kroki dotyczą wszystkich modeli z ekranem dotykowym.</p>
 <iframe width="560" height="315" src="https://www.youtube.com/embed/3Kx_StIFLqo" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen>
@@ -7337,7 +7359,7 @@
     <span class="md-icon" title="Ostatnia aktualizacja">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1-2.1-2M12.5 7v5.2l4 2.4-1 1L11 13V7h1.5M11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2v1.8Z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="20 października 2026 09:53:39 UTC">20 października 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="4 grudnia 2026 00:02:40 UTC">4 grudnia 2026</span>
   </span>
 
     

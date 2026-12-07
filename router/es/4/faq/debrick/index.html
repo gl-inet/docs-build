@@ -2489,6 +2489,8 @@
       
         
       
+        
+      
     
     
     
@@ -2615,6 +2617,27 @@
   
   <span class="md-ellipsis">
     TCP o UDP
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../openvpn_dco/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    OpenVPN DCO
   </span>
   
 
@@ -7278,7 +7301,12 @@
 <p><strong>Nota:</strong> La operación de U-Boot eliminará la configuración del router y los complementos instalados.</p>
 <hr />
 <h2 id="preparation">Preparación<a class="headerlink" href="#preparation" title="Permanent link">&para;</a></h2>
-<p>Prepare un ordenador o portátil con puerto Ethernet. Si su equipo no tiene puerto Ethernet, necesitará además un adaptador USB a Ethernet.</p>
+<p>Necesitará lo siguiente.</p>
+<ul>
+<li>Un ordenador o portátil con puerto Ethernet. Si su equipo no tiene uno, necesitará también un adaptador USB a Ethernet.</li>
+<li>Un cable Ethernet.</li>
+<li>Un pin o un clip (opcional). Puede necesitarlo para pulsar el botón Reset si el router tiene un orificio de restablecimiento.</li>
+</ul>
 <p><strong>Nota</strong>: GL-E5800 (Mudi 7) no admite actualmente el flasheo de firmware mediante U-Boot.</p>
 <h2 id="unbrick-steps">Pasos para recuperar el router<a class="headerlink" href="#unbrick-steps" title="Permanent link">&para;</a></h2>
 <p>Consulte este videotutorial o siga los procedimientos que se indican a continuación para acceder a la interfaz web de U-Boot y reinstalar el firmware.</p>
@@ -7287,22 +7315,21 @@
 <p><small>Los pasos para reinstalar el firmware mediante U-Boot son aproximadamente los mismos, y este vídeo toma como ejemplo Mudi/Mudi V2. Para otros modelos, puede seguir los procedimientos que se indican a continuación.</small></p>
 <ol>
 <li>
-<p>Descargue el firmware compatible con U-Boot <a href="https://dl.gl-inet.com/" target="_blank">aquí</a> en su ordenador.</p>
+<p>Descargue el firmware de U-Boot del <a href="https://dl.gl-inet.com/" target="_blank">centro de descargas de firmware para routers</a> en su ordenador.</p>
 <p>Algunos modelos ofrecen dos variantes de firmware. Descargue la versión compatible con U-Boot.</p>
 </li>
 <li>
-<p>Apague el router. Conecte un ordenador al <strong>puerto LAN Ethernet</strong> del router y deje todos los demás puertos sin conectar.</p>
+<p>Desconecte la alimentación del router. Conecte un ordenador al <strong>puerto LAN Ethernet</strong> del router y deje todos los demás puertos sin conectar.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>En algunos modelos, un puerto LAN concreto puede convertirse en WAN. No utilice ese puerto LAN para flashear el firmware. Por ejemplo, en el GL-MT6000 (Flint 2), no use LAN 1. Use LAN 2, LAN 3 o LAN 4.</p>
 </div>
 </li>
 <li>
-<p>Mantenga pulsado firmemente el botón Reset y, <strong>al mismo tiempo, encienda el router</strong>. Si su router no tiene botón de encendido, al conectar la alimentación se encenderá automáticamente.</p>
-<p>Espere a que el LED parpadee varias veces siguiendo una secuencia regular. Suelte el botón Reset <strong>después</strong> de que cambie el patrón de parpadeo.</p>
+<p>Mantenga pulsado firmemente el botón Reset <strong>mientras enciende el router</strong>. <strong>Suelte el botón Reset cuando aparezca la señal indicada para su modelo.</strong> Si el router tiene pantalla táctil, suelte el botón cuando aparezca la indicación en pantalla.</p>
 <div class="admonition note">
-<p class="admonition-title">Patrones de parpadeo LED por modelo</p>
-<p><strong>Nota:</strong> Un mismo modelo de router puede tener colores o secuencias de LED distintos según el lote de fabricación. Esto no afecta al proceso de recuperación con U-Boot. Lo importante es fijarse en el cambio del patrón de parpadeo.</p>
+<p class="admonition-title">Señales para soltar el botón según el modelo</p>
+<p>Un mismo modelo de router puede tener colores o secuencias de LED distintos según el lote de fabricación. Esto no afecta al proceso de recuperación con U-Boot. Fíjese en el cambio del patrón de parpadeo.</p>
 <ul>
 <li>
 <p>Para <strong>GL-MT6000 (Fortify)</strong>: el LED azul parpadea 6 veces y luego se queda en blanco fijo.</p>
@@ -7475,7 +7502,7 @@
 </details>
 <details>
 <summary>macOS</summary>
-<p><strong>Nota:</strong> Los pasos siguientes muestran la interfaz de macOS Big Sur 11. Si utiliza otra versión de macOS, selecciónela en <a href="https://support.apple.com/guide/mac-help/mh11939/mac" target="blank">Soporte de Apple</a> para ver las instrucciones correspondientes.</p>
+<p><strong>Nota:</strong> Los pasos siguientes muestran la interfaz de macOS Big Sur 11. Si utiliza otra versión de macOS, selecciónela en <a href="https://support.apple.com/guide/mac-help/mh11939/mac" target="_blank">Soporte de Apple</a> para ver las instrucciones correspondientes.</p>
 <ol>
 <li>
 <p>Haga clic en el icono <strong>Apple</strong> situado en la esquina superior izquierda de la pantalla y seleccione <strong>System Preferences</strong>.</p>
@@ -7495,10 +7522,27 @@
 </li>
 </ol>
 </details>
+<details>
+<summary>Linux</summary>
+<p>Los pasos siguientes toman como ejemplo Ubuntu 24.04 LTS Desktop.</p>
+<ol>
+<li>
+<p>Abra <strong>Settings</strong> -&gt; <strong>Network</strong> y haga clic en el icono de engranaje junto a la conexión <strong>Wired</strong>.</p>
+<p><img alt="linux ip manually 1" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/faq/debrick/linux_ip_manually_1.png" /></p>
+</li>
+<li>
+<p>Abra la pestaña <strong>IPv4</strong> y seleccione <strong>Manual</strong> en <strong>IPv4 Method</strong>. En <strong>Addresses</strong>, introduzca <code>192.168.1.2</code> en <strong>Address</strong> y <code>255.255.255.0</code> en <strong>Netmask</strong>.</p>
+<p><img alt="linux ip manually 2" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/faq/debrick/linux_ip_manually_2.png" /></p>
+</li>
+<li>
+<p>Haga clic en <strong>Apply</strong>. Desactive y vuelva a activar la conexión por cable para aplicar los cambios.</p>
+</li>
+</ol>
+</details>
 </li>
 <li>
 <p>Use su navegador web para visitar <strong>http://192.168.1.1</strong>. Esta es la interfaz web de U-Boot.</p>
-<p><img alt="Uboot web ui" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/faq/debrick/uboot_ui.png" width="700" /></p>
+<p><img alt="Uboot web ui" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/faq/debrick/uboot_ui.png" /></p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <ul>
@@ -7512,15 +7556,16 @@
 </div>
 </li>
 <li>
-<p>Haga clic en el botón <strong>Choose file</strong> para buscar el archivo de firmware. Después haga clic en el botón <strong>Update firmware</strong>.</p>
+<p>Haga clic en <strong>Choose file</strong> y seleccione el archivo de firmware. Luego haga clic en <strong>Update firmware</strong>.</p>
 </li>
 <li>
-<p>Espere unos 3 minutos. No apague el dispositivo durante la actualización del firmware.</p>
-<p>El router estará listo cuando el LED siga parpadeando en azul; en algunos modelos celulares, estará listo cuando tanto el LED de alimentación como el LED Wi‑Fi queden encendidos de forma fija.</p>
+<p>Espere unos 3 minutos. <strong>No apague el dispositivo durante la actualización del firmware.</strong> El router se reiniciará automáticamente cuando se complete la instalación.</p>
+<p><img alt="updating" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/faq/debrick/updating.png" /></p>
+<p>Después del reinicio, consulte la guía de <a href="../led/">estado de los indicadores LED</a> para comprobar los indicadores de su modelo.</p>
 </li>
 <li>
-<p>Restaure la configuración IP que realizó en el paso 4 y conecte su ordenador a la LAN o al Wi-Fi del router. Podrá volver a acceder al panel de administración web del router a través de <strong>192.168.8.1</strong>.</p>
-<p><strong>Nota:</strong> Puede ser necesario usar el modo incógnito o eliminar la caché y las cookies del navegador para acceder al router.</p>
+<p>Revierta los cambios de configuración IP del paso 4 y conecte su ordenador al puerto LAN del router con un cable Ethernet o por Wi-Fi. A continuación, podrá volver a acceder al panel de administración web del router en <strong>192.168.8.1</strong>.</p>
+<p><strong>Nota:</strong> Es posible que deba abrir una ventana de incógnito o InPrivate, o borrar la caché y las cookies del navegador, para acceder al router.</p>
 </li>
 </ol>
 <hr />
@@ -7549,7 +7594,7 @@
     <span class="md-icon" title="Última actualización">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1-2.1-2M12.5 7v5.2l4 2.4-1 1L11 13V7h1.5M11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2v1.8Z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="25 de noviembre de 2026 04:59:15 UTC">25 de noviembre de 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="4 de diciembre de 2026 00:02:40 UTC">4 de diciembre de 2026</span>
   </span>
 
     
