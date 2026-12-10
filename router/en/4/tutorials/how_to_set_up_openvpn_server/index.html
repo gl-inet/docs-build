@@ -7451,55 +7451,88 @@
 <p>This tutorial will show you how to set up an OpenVPN server on GL.iNet routers. A VPN server allows you to establish a secure connection to your home or office network remotely. With a GL.iNet router, you can set up an OpenVPN server in a few minutes.</p>
 <div class="admonition note">
 <p class="admonition-title">Before you start, make sure you meet the following requirements</p>
+<ul>
+<li>
 <p><strong>Public IP address</strong></p>
-<p>Setting up an OpenVPN server requires a public IP address. To check if you have one, refer to <a href="../how_to_check_if_isp_assigns_you_a_public_ip_address/">this link</a>.</p>
+<p>Setting up an OpenVPN server requires a public IP address. To check if you have one, see <a href="../how_to_check_if_isp_assigns_you_a_public_ip_address/">Check if you have a public IP address</a>.</p>
+</li>
+<li>
 <p><strong>Port forwarding</strong></p>
-<p>If your GL.iNet router is connected behind a primary router, <a href="../how_to_set_up_port_forwarding/">set up port forwarding on the primary router</a>.</p>
+<p>If your GL.iNet router is connected behind a primary router, port forwarding is required. To set it up, see <a href="../how_to_set_up_port_forwarding/">Set up port forwarding on the primary router</a>.</p>
+</li>
+</ul>
 </div>
 <h2 id="1-log-in-to-your-router">1. Log in to your router<a class="headerlink" href="#1-log-in-to-your-router" title="Permanent link">&para;</a></h2>
-<p>Open a web browser and access the router's web admin panel (default IP: 192.168.8.1). Log in with your admin password.</p>
-<p><img alt="log in" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/build_your_own_openvpn_server/router-login.jpeg" /></p>
+<p>Open a web browser and access the router's web Admin Panel (default IP: 192.168.8.1). Log in with your admin password.</p>
+<p><img alt="log in" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/build_your_own_openvpn_server/router-login.png" /></p>
 <h2 id="2-enable-dynamic-dns-optional">2. Enable Dynamic DNS (Optional)<a class="headerlink" href="#2-enable-dynamic-dns-optional" title="Permanent link">&para;</a></h2>
 <p>Setting up an OpenVPN server typically requires a <strong>static public IP address</strong>, which provides a fixed endpoint for other devices to access your VPN server. </p>
 <p>However, if you do not have a static public IP address, e.g., a dynamic one instead, you may need to enable <strong>Dynamic DNS (DDNS)</strong> on your GL.iNet router. This allows persistent connectivity to the OpenVPN server even when your public IP address changes dynamically.</p>
 <p>Follow the steps below to enable Dynamic DNS.</p>
 <ol>
-<li>In the router's web admin panel, go to <strong>APPLICATIONS</strong> &gt; <strong>Dynamic DNS</strong>. 
-<img alt="dynamic DNS" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/build_your_own_openvpn_server/click-dynamic-dns.jpeg" /></li>
-<li>Toggle on <strong>Enable DDNS</strong>, read and agree to the <strong>Terms of Service &amp; Privacy Policy</strong>, then click <strong>Apply</strong>. 
-<img alt="apply" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/build_your_own_openvpn_server/dynamic-dns-click-apply.png" /></li>
+<li>
+<p>In the router's web Admin Panel, go to <strong>APPLICATIONS</strong> -&gt; <strong>Dynamic DNS</strong>.</p>
+</li>
+<li>
+<p>Toggle on <strong>Enable DDNS</strong>, read and agree to the <strong>Terms of Service &amp; Privacy Policy</strong>, then click <strong>Apply</strong>. </p>
+<p><img alt="apply" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/build_your_own_openvpn_server/dynamic-dns-click-apply.png" width="600" /></p>
+</li>
 </ol>
 <h2 id="3-download-configuration-file">3. Download configuration file<a class="headerlink" href="#3-download-configuration-file" title="Permanent link">&para;</a></h2>
 <ol>
-<li>In the router's web admin panel, go to <strong>VPN</strong> &gt; <strong>OpenVPN Server</strong>.</li>
-<li>Click <strong>Generate Configuration</strong>. </li>
-<li>Keep the default settings as-is, then click <strong>Export Client Configuration</strong>. 
-<img alt="click export" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/build_your_own_openvpn_server/click-export-client-configuration.jpeg" /></li>
-<li>In the pop-up window, toggle the switch <strong>Use DDNS Domain</strong> to on if you have set up <strong>Dynamic DNS</strong> previously. </li>
-<li>Click <strong>Download</strong>, then save the file. </li>
-<li>At the top of <strong>OpenVPN Server</strong> page, click <strong>Start</strong>.
-<img alt="click start" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/build_your_own_openvpn_server/openvpn-server-click-start.jpeg" /></li>
+<li>
+<p>In the router's web Admin Panel, go to <strong>VPN</strong> -&gt; <strong>OpenVPN Server</strong>.</p>
+</li>
+<li>
+<p>Click <strong>Generate Configuration</strong>. </p>
+</li>
+<li>
+<p>Keep the default settings as-is, then click <strong>Export Client Configuration</strong>. </p>
+<p><img alt="click export" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/build_your_own_openvpn_server/click-export-client-configuration.png" /></p>
+</li>
+<li>
+<p>In the pop-up window, toggle the switch <strong>Use DDNS Domain</strong> to on if you have set up <strong>Dynamic DNS</strong> previously. </p>
+</li>
+<li>
+<p>Click <strong>Download</strong>, then save the file. </p>
+</li>
+<li>
+<p>At the top of the <strong>OpenVPN Server</strong> page, click <strong>Start</strong>.</p>
+<p><img alt="click start" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/build_your_own_openvpn_server/openvpn-server-click-start.png" /></p>
+</li>
 </ol>
 <details>
 <summary>(Optional) To access the local network of the VPN server, enable these settings:</summary>
-<p>For firmware v4.7 and earlier:</p>
+<p><strong>For firmware v4.7 and earlier</strong>:</p>
 <ol>
-<li>In the left sidebar, click <strong>VPN</strong> &gt; <strong>VPN Dashboard</strong>. </li>
-<li>Click the Options icon.</li>
-<li>Toggle the switch to on for <strong>Remote Access LAN</strong>.</li>
+<li>
+<p>In the left sidebar, click <strong>VPN</strong> -&gt; <strong>VPN Dashboard</strong>. </p>
+</li>
+<li>
+<p>Click the Options icon.</p>
+</li>
+<li>
+<p>Toggle the switch to on for <strong>Remote Access LAN</strong>.</p>
+</li>
 <li>
 <p>Click <strong>Apply</strong>.</p>
 <p><img alt="remote access lan" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/build_your_own_openvpn_server/toggle-enable-remote-access-lan.png" /></p>
 </li>
 </ol>
-<p>For firmware v4.8 and higher:</p>
+<p><strong>For firmware v4.8 and higher</strong>:</p>
 <ol>
-<li>In the left sidebar, click <strong>VPN</strong> &gt; <strong>OpenVPN Server</strong>.</li>
-<li>Click <strong>Options</strong> in the upper right.</li>
-<li>Toggle the switch to on for <strong>Allow Remote Access the LAN Subnet</strong>.</li>
+<li>
+<p>In the left sidebar, click <strong>VPN</strong> -&gt; <strong>OpenVPN Server</strong>.</p>
+</li>
+<li>
+<p>Click <strong>Options</strong> in the upper right.</p>
+</li>
+<li>
+<p>Toggle the switch to on for <strong>Allow Remote Access to the LAN Subnet</strong>.</p>
+</li>
 <li>
 <p>Click <strong>Apply</strong>.</p>
-<p><img alt="remote access lan" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/build_your_own_openvpn_server/enable-remote-access-lan-4.8.png" /></p>
+<p><img alt="remote access lan" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/build_your_own_openvpn_server/enable-remote-access-lan-4.9.png" /></p>
 </li>
 </ol>
 </details>
@@ -7507,11 +7540,17 @@
 <p>To connect to the OpenVPN server, you will need an OpenVPN client. You can set it up by using one of these methods below: </p>
 <details>
 <summary>Method 1: A third-party OpenVPN client app (Use this method if you don't have an additional router that supports setting up an OpenVPN client)</summary>
-<p>In this tutorial, we will use the OpenVPN Connect app, the official app developed by OpenVPN Inc, as an example. </p>
+<p>In this tutorial, we will use the <strong>OpenVPN Connect</strong> app, the official app developed by OpenVPN Inc., as an example. </p>
 <ol>
-<li>On another device, connect to a different Wi-Fi network (or connect to cellular if you are using a mobile device.)</li>
-<li>Send the configuration file you downloaded earlier (e.g., by email) to the device, then download the file to it. </li>
-<li>Download OpenVPN Connect for your device operating system:<ul>
+<li>
+<p>On another device, connect to a different Wi-Fi network (or connect to cellular if you are using a mobile device).</p>
+</li>
+<li>
+<p>Send the configuration file you downloaded earlier (e.g., by email) to the device, then download the file to it. </p>
+</li>
+<li>
+<p>Download <strong>OpenVPN Connect</strong> for your device's operating system:</p>
+<ul>
 <li><a href="https://openvpn.net/client/">Windows</a></li>
 <li><a href="https://openvpn.net/client/">Mac</a></li>
 <li><a href="https://play.google.com/store/apps/details?id=net.openvpn.openvpn&amp;hl=en&amp;gl=US&amp;pli=1">Android</a></li>
@@ -7519,34 +7558,54 @@
 <li><a href="https://openvpn.net/client/">Linux</a></li>
 </ul>
 </li>
-<li>In the app, read the terms and conditions, then select <strong>Agree</strong>. </li>
-<li>Select <strong>Upload File</strong>.
-<img alt="upload file" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/build_your_own_openvpn_server/tap-upload-file.png" /></li>
-<li>Select <strong>Browse</strong>, then select the configuration file you downloaded previously. </li>
-<li>Select <strong>OK</strong>.
-    <img alt="tap ok" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/build_your_own_openvpn_server/tap-ok.png" /> </li>
-<li>Select <strong>Connect</strong> &gt; <strong>OK</strong> &gt; <strong>Allow</strong>. </li>
+<li>
+<p>In the app, read the terms and conditions, then select <strong>Agree</strong>. </p>
+</li>
+<li>
+<p>Select <strong>Upload File</strong>.</p>
+<p><img alt="upload file" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/build_your_own_openvpn_server/tap-upload-file.png" /></p>
+</li>
+<li>
+<p>Select <strong>Browse</strong>, then select the configuration file you downloaded previously. </p>
+</li>
+<li>
+<p>Click <strong>OK</strong>.</p>
+<p><img alt="tap ok" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/build_your_own_openvpn_server/tap-ok.png" /> </p>
+</li>
+<li>
+<p>Select <strong>Connect</strong> -&gt; <strong>OK</strong> -&gt; <strong>Allow</strong>. </p>
+<p>You will see the word "Connected" at the top of the VPN profile.</p>
+<p><img alt="connected status" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/build_your_own_openvpn_server/connected-status.png" /> </p>
+</li>
 </ol>
-<p>You will see the word "Connected" at the top of the VPN profile. 
-<img alt="connected status" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/build_your_own_openvpn_server/connected-status.png" /> </p>
 </details>
 <details>
 <summary>Method 2: A router that supports setting up an OpenVPN client</summary>
-<p>You can use any routers that support setting up the OpenVPN client manual configuration. In this tutorial, we will use GL.iNet's travel router <a href="https://www.gl-inet.com/products/gl-mt3000/">Beryl AX (GL-MT3000)</a> as an example. </p>
+<p>You can use any router that supports OpenVPN client manual configuration. In this tutorial, we will use GL.iNet's travel router <a href="../../user_guide/gl-mt3000/" target="_blank">Beryl AX (GL-MT3000)</a> as an example. </p>
 <ol>
-<li>On another device, connect to a different Wi-Fi network (or connect to cellular if you are using a mobile device.). </li>
-<li>In a web browser's address, enter the URL to your router admin panel (e.g., 192.168.8.1).</li>
-<li>Enter your password, then click <strong>Login</strong>. </li>
-<li>In the left sidebar, click <strong>VPN</strong> &gt; <strong>OpenVPN Client</strong>. 
-<img alt="click openvpn client" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/build_your_own_openvpn_server/click-openvpn-client.png" /> </li>
-<li>Click <strong>Add Manually</strong>. 
-<img alt="click add manually" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/build_your_own_openvpn_server/click-add-manually.png" /> </li>
-<li>Enter a name in the field, then click the check icon. </li>
-<li>Upload the configuration file you downloaded earlier. 
-<img alt="select a file" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/build_your_own_openvpn_server/click-select-a-file.png" /> </li>
-<li>Click <strong>Apply</strong>. </li>
-<li>Click the three-dot icon, then click <strong>Start</strong>. </li>
-<li>Connect a device to the router running the OpenVPN client. </li>
+<li>
+<p>Connect Beryl AX to a network other than your OpenVPN server's network (e.g., a phone's hotspot or a different Wi-Fi network), and connect another device (e.g., a computer or mobile device) to Beryl AX via Wi-Fi or Ethernet.</p>
+<p>In this example, we use a laptop connected to Beryl AX.</p>
+</li>
+<li>
+<p>On the laptop, open a web browser and enter Beryl AX's IP address (e.g., 192.168.8.1) in the address bar. Then log in with your admin password.</p>
+</li>
+<li>
+<p>In the Beryl AX web Admin Panel, go to <strong>VPN</strong> -&gt; <strong>VPN Client Profile</strong> and select the <strong>OpenVPN</strong> tab in the upper right corner. On firmware v4.8 and earlier, go to <strong>VPN</strong> -&gt; <strong>OpenVPN Client</strong>. Then click <strong>Add Manually</strong>. </p>
+<p><img alt="click add manually" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/build_your_own_openvpn_server/ovpnclient_upload1.png" /> </p>
+</li>
+<li>
+<p>Create a name for this group and upload the configuration file.</p>
+<p><img alt="select a file" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/build_your_own_openvpn_server/ovpnclient_upload2.png" /> </p>
+<p>Once the file is uploaded successfully, click <strong>Apply</strong>.</p>
+<p><img alt="apply" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/build_your_own_openvpn_server/ovpnclient_upload3.png" /></p>
+</li>
+<li>
+<p>Click the three-dot icon and select <strong>Start</strong> to establish a connection.</p>
+<p><img alt="start client" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/build_your_own_openvpn_server/ovpnclient_start.png" /></p>
+<p>Wait for about 1 minute. If the status indicator turns green, it means the VPN connection is successful.</p>
+<p><img alt="ovpnclient connected" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/build_your_own_openvpn_server/ovpnclient_connected.png" /></p>
+</li>
 </ol>
 </details>
 <h2 id="5-verify-vpn-connection">5. Verify VPN connection<a class="headerlink" href="#5-verify-vpn-connection" title="Permanent link">&para;</a></h2>
@@ -7577,7 +7636,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1-2.1-2M12.5 7v5.2l4 2.4-1 1L11 13V7h1.5M11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2v1.8Z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="October 21, 2026 06:41:29 UTC">October 21, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 9, 2026 11:19:39 UTC">December 9, 2026</span>
   </span>
 
     
