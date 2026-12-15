@@ -3615,9 +3615,18 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#for-firmware-v48-and-higher" class="md-nav__link">
+  <a href="#for-firmware-v48" class="md-nav__link">
     <span class="md-ellipsis">
-      For firmware v4.8 and higher
+      For firmware v4.8
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#for-firmware-v49-and-later" class="md-nav__link">
+    <span class="md-ellipsis">
+      For firmware v4.9 and later
     </span>
   </a>
   
@@ -7454,9 +7463,18 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#for-firmware-v48-and-higher" class="md-nav__link">
+  <a href="#for-firmware-v48" class="md-nav__link">
     <span class="md-ellipsis">
-      For firmware v4.8 and higher
+      For firmware v4.8
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#for-firmware-v49-and-later" class="md-nav__link">
+    <span class="md-ellipsis">
+      For firmware v4.9 and later
     </span>
   </a>
   
@@ -7522,7 +7540,7 @@
 <p>The VPN Cascading is enabled. Devices connected to your router via VPN will access the Internet through the third-party VPN service, instead of the router's ISP network.</p>
 </li>
 </ol>
-<h3 id="for-firmware-v48-and-higher">For firmware v4.8 and higher<a class="headerlink" href="#for-firmware-v48-and-higher" title="Permanent link">&para;</a></h3>
+<h3 id="for-firmware-v48">For firmware v4.8<a class="headerlink" href="#for-firmware-v48" title="Permanent link">&para;</a></h3>
 <ol>
 <li>
 <p>First, set your router as a VPN server. WireGuard protocol is recommended for faster speed. Please refer to <a href="../../interface_guide/wireguard_server/" target="_blank">this link</a>.</p>
@@ -7573,6 +7591,55 @@
 <p><img alt="vpn test" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/vpn_cascading/4.8-ipcheck.png" /></p>
 </li>
 </ol>
+<h3 id="for-firmware-v49-and-later">For firmware v4.9 and later<a class="headerlink" href="#for-firmware-v49-and-later" title="Permanent link">&para;</a></h3>
+<ol>
+<li>
+<p>First, set your router as a VPN server. WireGuard protocol is recommended for faster speed. Please refer to <a href="../../interface_guide/wireguard_server/" target="_blank">this link</a>.</p>
+</li>
+<li>
+<p>Export a client configuration file from your router and upload it to a client device that will connect to the router via VPN.</p>
+</li>
+<li>
+<p>Set your router as a VPN client to connect to a third-party VPN service. WireGuard protocol is recommended for faster speed. Please refer to <a href="https://docs.gl-inet.com/router/en/4/interface_guide/wireguard_client/">this link</a>. </p>
+</li>
+<li>
+<p>Once the connection is established, the <strong>VPN Dashboard</strong> page will appear as shown below. </p>
+<p>With the default tunnel settings (<strong>All Clients</strong> and <strong>All Targets</strong>), VPN Cascading is enabled automatically. All Internet traffic from devices connected to the router via VPN will pass through the third-party VPN service instead of the router's ISP network.</p>
+<p><img alt="4.9 vpn dashboard" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/vpn_cascading/4.9-vpn-dashboard.png" /></p>
+<p>You can also customize the VPN tunnel rules for VPN Cascading. Follow the VPN Tunnel Setup instructions below.</p>
+<details>
+<summary>VPN Tunnel Setup</summary>
+<p>On the VPN Dashboard, click <strong>Add VPN Tunnel</strong>. A VPN setup wizard will pop up on the right.</p>
+<p><img alt="add vpn tunnel" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/vpn_cascading/add_vpn_tunnel.png" /></p>
+<p>Select one or multiple profiles, and adjust their priority on the right as needed, then click <strong>Next</strong>. </p>
+<p><img alt="select profile" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/vpn_cascading/select_profile.png" width="650" /></p>
+<p>Select the traffic source to apply to this rule. To enable VPN Cascading, please select All Clients, or select Specified Connection Types and then WireGuard Server.</p>
+<ul>
+<li>
+<p><strong>All Clients</strong>: It includes all LAN devices, devices from Drop-in Gateway, devices from Guest network, and devices connected to your router via VPN.</p>
+<p>To apply the same tunnel rule to traffic from all devices, select All Clients and click <strong>Next</strong>.</p>
+<p><img alt="all clients" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/vpn_cascading/4.9_all_clients.png" width="650" /></p>
+</li>
+<li>
+<p><strong>Specified Connection Types</strong>: It allows you to specify those devices connected to the router through a specific method (e.g., devices connected via VPN) to apply this tunnel rule.</p>
+<p>To apply a different tunnel rule to remote VPN clients, select <strong>WireGuard Server</strong> and click <strong>Next</strong>.</p>
+<p><img alt="specified connection types" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/vpn_cascading/4.9_specified_connection_types.png" width="650" /></p>
+</li>
+</ul>
+<p>Select the target destination as needed, then click <strong>Apply</strong>.</p>
+<p><img alt="select target destination" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/vpn_cascading/4.9_select_target_destination.png" width="650" /></p>
+<p>An example of a VPN tunnel rule is shown below.</p>
+<p><img alt="4.9 vpn dashboard" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/vpn_cascading/4.9-vpn-dashboard.png" /></p>
+</details>
+<p>If you created a new VPN tunnel, activate it on the VPN Dashboard. Once connected, traffic matching its rule will pass through the third-party VPN service. </p>
+<p><strong>Note</strong>: If multiple tunnels are enabled, make sure this tunnel has a higher priority than other tunnels with overlapping rules.</p>
+</li>
+<li>
+<p><strong>Connection Test</strong>: Ensure that the cascading tunnel's destination rule includes <code>whatismyipaddress.com</code>. On a laptop connected to the router via VPN, open a browser and visit <a href="https://whatismyipaddress.com/" target="_blank">What Is My IP</a> to check its public IP.</p>
+<p>If it shows the laptop's IP address is in the region of the third-party VPN server (which is Ballerup in this instruction), it indicates that VPN Cascading has taken effect.</p>
+<p><img alt="vpn test" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/vpn_cascading/4.9-ipcheck.png" /></p>
+</li>
+</ol>
 <hr />
 <p>Still have questions? Visit our <a href="https://forum.gl-inet.com" target="_blank">Community Forum</a> or <a href="https://www.gl-inet.com/contacts/" target="_blank">Contact us</a>.</p>
 
@@ -7599,7 +7666,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1-2.1-2M12.5 7v5.2l4 2.4-1 1L11 13V7h1.5M11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2v1.8Z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="October 20, 2026 09:53:39 UTC">October 20, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 15, 2026 02:28:12 UTC">December 15, 2026</span>
   </span>
 
     
