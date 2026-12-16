@@ -641,6 +641,14 @@
           
         
       
+        
+          
+        
+      
+        
+          
+        
+      
     
     
     
@@ -682,6 +690,48 @@
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user_guide/gl-vb7200be/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    GL-VB7200BE (Velica 7 Hub)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user_guide/gl-vb3600be/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    GL-VB3600BE (Velica 7 Node)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
               
             
               
@@ -3545,9 +3595,18 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#for-firmware-v48-and-higher" class="md-nav__link">
+  <a href="#for-firmware-v48" class="md-nav__link">
     <span class="md-ellipsis">
-      Для прошивки v4.8 і новіших версій
+      Для прошивки v4.8
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#for-firmware-v49-and-later" class="md-nav__link">
+    <span class="md-ellipsis">
+      Для прошивки v4.9 і новіших версій
     </span>
   </a>
   
@@ -7326,9 +7385,18 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#for-firmware-v48-and-higher" class="md-nav__link">
+  <a href="#for-firmware-v48" class="md-nav__link">
     <span class="md-ellipsis">
-      Для прошивки v4.8 і новіших версій
+      Для прошивки v4.8
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#for-firmware-v49-and-later" class="md-nav__link">
+    <span class="md-ellipsis">
+      Для прошивки v4.9 і новіших версій
     </span>
   </a>
   
@@ -7394,7 +7462,7 @@
 <p>Каскадне підключення VPN увімкнено. Пристрої, підключені до маршрутизатора через VPN, отримуватимуть доступ до інтернету через сторонню службу VPN замість мережі інтернет-провайдера маршрутизатора.</p>
 </li>
 </ol>
-<h3 id="for-firmware-v48-and-higher">Для прошивки v4.8 і новіших версій<a class="headerlink" href="#for-firmware-v48-and-higher" title="Permanent link">&para;</a></h3>
+<h3 id="for-firmware-v48">Для прошивки v4.8<a class="headerlink" href="#for-firmware-v48" title="Permanent link">&para;</a></h3>
 <ol>
 <li>
 <p>Спочатку налаштуйте маршрутизатор як сервер VPN. Для вищої швидкості рекомендуємо протокол WireGuard. Див. <a href="../../interface_guide/wireguard_server/" target="_blank">цю інструкцію</a>.</p>
@@ -7445,6 +7513,55 @@
 <p><img alt="Перевірка VPN" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/vpn_cascading/4.8-ipcheck.png" /></p>
 </li>
 </ol>
+<h3 id="for-firmware-v49-and-later">Для прошивки v4.9 і новіших версій<a class="headerlink" href="#for-firmware-v49-and-later" title="Permanent link">&para;</a></h3>
+<ol>
+<li>
+<p>Спочатку налаштуйте маршрутизатор як сервер VPN. Для вищої швидкості рекомендуємо протокол WireGuard. Див. <a href="../../interface_guide/wireguard_server/" target="_blank">цю інструкцію</a>.</p>
+</li>
+<li>
+<p>Експортуйте файл конфігурації з маршрутизатора та завантажте його на клієнтський пристрій, який підключатиметься до маршрутизатора через VPN.</p>
+</li>
+<li>
+<p>Налаштуйте маршрутизатор як клієнт VPN, підключений до сторонньої служби VPN. Для вищої швидкості рекомендуємо протокол WireGuard. Див. <a href="https://docs.gl-inet.com/router/en/4/interface_guide/wireguard_client/">цю інструкцію</a>.</p>
+</li>
+<li>
+<p>Після підключення сторінка <strong>VPN Dashboard</strong> матиме такий вигляд.</p>
+<p>За стандартних налаштувань <strong>All Clients</strong> і <strong>All Targets</strong> каскадне підключення VPN вмикається автоматично. Пристрої, підключені до маршрутизатора через VPN, отримуватимуть доступ до інтернету через сторонню службу VPN замість мережі інтернет-провайдера маршрутизатора.</p>
+<p><img alt="4.9 vpn dashboard" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/vpn_cascading/4.9-vpn-dashboard.png" /></p>
+<p>Правила тунелю можна змінити за наведеними нижче інструкціями.</p>
+<details>
+<summary>Налаштування VPN-тунелю</summary>
+<p>На сторінці VPN Dashboard натисніть <strong>Add VPN Tunnel</strong>. Праворуч відкриється майстер налаштування.</p>
+<p><img alt="add vpn tunnel" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/vpn_cascading/add_vpn_tunnel.png" /></p>
+<p>Виберіть один або кілька профілів, за потреби змініть їхній пріоритет праворуч і натисніть <strong>Next</strong>.</p>
+<p><img alt="select profile" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/vpn_cascading/select_profile.png" width="650" /></p>
+<p>Виберіть джерело трафіку, до якого застосовуватиметься це правило. Щоб увімкнути каскадне підключення VPN, виберіть <strong>All Clients</strong> або виберіть <strong>Specified Connection Types</strong>, а потім <strong>WireGuard Server</strong>.</p>
+<ul>
+<li>
+<p><strong>All Clients</strong>: охоплює всі пристрої локальної мережі, пристрої Drop-in Gateway, пристрої гостьової мережі та пристрої, підключені до маршрутизатора через VPN.</p>
+<p>Якщо потрібно застосувати однакове правило тунелю до трафіку всіх пристроїв, виберіть <strong>All Clients</strong> і натисніть <strong>Next</strong>.</p>
+<p><img alt="all clients" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/vpn_cascading/4.9_all_clients.png" width="650" /></p>
+</li>
+<li>
+<p><strong>Specified Connection Types</strong>: дає змогу застосувати правило тунелю до пристроїв, підключених до маршрутизатора певним способом (наприклад, через VPN).</p>
+<p>Якщо для клієнтів VPN вашого маршрутизатора потрібно застосувати інше правило, ніж для решти пристроїв, виберіть <strong>WireGuard Server</strong> і натисніть <strong>Next</strong>.</p>
+<p><img alt="specified connection types" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/vpn_cascading/4.9_specified_connection_types.png" width="650" /></p>
+</li>
+</ul>
+<p>Виберіть потрібне призначення й натисніть <strong>Apply</strong>.</p>
+<p><img alt="select target destination" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/vpn_cascading/4.9_select_target_destination.png" width="650" /></p>
+<p>Приклад правила VPN-тунелю</p>
+<p><img alt="4.9 vpn dashboard" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/vpn_cascading/4.9-vpn-dashboard.png" /></p>
+</details>
+<p>Якщо ви створили новий тунель VPN, активуйте його на сторінці VPN Dashboard. Після підключення трафік, що відповідає правилу, проходитиме через сторонній сервіс VPN.</p>
+<p><strong>Примітка</strong>: Якщо активні кілька тунелів, надайте цьому тунелю вищий пріоритет, ніж іншим тунелям із правилами, що перетинаються.</p>
+</li>
+<li>
+<p>Переконайтеся, що правило призначення тунелю охоплює <code>whatismyipaddress.com</code>. <strong>Перевірка підключення</strong>: на ноутбуці, підключеному до маршрутизатора через VPN, відкрийте браузер і перейдіть на <a href="https://whatismyipaddress.com/" target="_blank">What Is My IP</a>, щоб перевірити публічну IP-адресу.</p>
+<p>Якщо IP-адреса ноутбука відповідає регіону стороннього сервера VPN (у цій інструкції — Баллеруп), каскадне підключення VPN працює.</p>
+<p><img alt="vpn test" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/vpn_cascading/4.9-ipcheck.png" /></p>
+</li>
+</ol>
 <hr />
 <p>Залишилися запитання? Відвідайте наш <a href="https://forum.gl-inet.com" target="_blank">форум спільноти</a> або <a href="https://www.gl-inet.com/contacts/" target="_blank">зв’яжіться з нами</a>.</p>
 
@@ -7471,7 +7588,7 @@
     <span class="md-icon" title="Востаннє оновлено">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1-2.1-2M12.5 7v5.2l4 2.4-1 1L11 13V7h1.5M11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2v1.8Z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="16 жовтня 2026 р. 09:04:21 UTC">16 жовтня 2026 р.</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="16 грудня 2026 р. 02:24:22 UTC">16 грудня 2026 р.</span>
   </span>
 
     

@@ -661,6 +661,14 @@
           
         
       
+        
+          
+        
+      
+        
+          
+        
+      
     
     
     
@@ -702,6 +710,48 @@
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user_guide/gl-vb7200be/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    GL-VB7200BE (Velica 7 Hub)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user_guide/gl-vb3600be/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    GL-VB3600BE (Velica 7 Node)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
               
             
               
@@ -7451,55 +7501,88 @@
 <p>このチュートリアルでは、GL.iNetルーターでOpenVPNサーバーを設定する方法を紹介します。VPNサーバーを使うと、自宅やオフィスのネットワークへ安全にリモート接続できます。GL.iNetルーターなら、数分でOpenVPNサーバーを設定できます。</p>
 <div class="admonition note">
 <p class="admonition-title">開始前に、以下の要件を満たしていることを確認してください</p>
+<ul>
+<li>
 <p><strong>パブリックIPアドレス</strong></p>
 <p>OpenVPNサーバーを設定するには、パブリックIPアドレスが必要です。所有しているか確認するには、<a href="../how_to_check_if_isp_assigns_you_a_public_ip_address/">こちらのリンク</a>を参照してください。</p>
+</li>
+<li>
 <p><strong>ポートフォワーディング</strong></p>
 <p>GL.iNetルーターが上位ルーターの配下に接続されている場合は、<a href="../how_to_set_up_port_forwarding/">上位ルーターでポートフォワーディングを設定</a>してください。</p>
+</li>
+</ul>
 </div>
 <h2 id="1-log-in-to-your-router">1. ルーターにログインする<a class="headerlink" href="#1-log-in-to-your-router" title="Permanent link">&para;</a></h2>
 <p>Webブラウザを開き、ルーターのWeb管理パネル（デフォルトIP: 192.168.8.1）にアクセスします。管理者パスワードでログインしてください。</p>
-<p><img alt="log in" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/build_your_own_openvpn_server/router-login.jpeg" /></p>
+<p><img alt="log in" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/build_your_own_openvpn_server/router-login.png" /></p>
 <h2 id="2-enable-dynamic-dns-optional">2. Dynamic DNSを有効にする（任意）<a class="headerlink" href="#2-enable-dynamic-dns-optional" title="Permanent link">&para;</a></h2>
 <p>通常、OpenVPNサーバーの設定には、他のデバイスがVPNサーバーへアクセスするための固定された接続先となる<strong>固定パブリックIPアドレス</strong>が必要です。</p>
 <p>ただし、固定パブリックIPアドレスがなく、代わりに動的IPアドレスを使用している場合は、GL.iNetルーターで<strong>Dynamic DNS (DDNS)</strong> を有効にする必要があることがあります。これにより、パブリックIPアドレスが変動してもOpenVPNサーバーへの接続を維持できます。</p>
 <p>以下の手順でDynamic DNSを有効にしてください。</p>
 <ol>
-<li>ルーターのWeb管理パネルで、<strong>APPLICATIONS</strong> &gt; <strong>Dynamic DNS</strong> に移動します。
-<img alt="dynamic DNS" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/build_your_own_openvpn_server/click-dynamic-dns.jpeg" /></li>
-<li><strong>Enable DDNS</strong> をオンにし、<strong>Terms of Service &amp; Privacy Policy</strong> を確認して同意したうえで、<strong>Apply</strong> をクリックします。
-<img alt="apply" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/build_your_own_openvpn_server/dynamic-dns-click-apply.png" /></li>
+<li>
+<p>ルーターのWeb管理パネルで、<strong>APPLICATIONS</strong> -&gt; <strong>Dynamic DNS</strong> に移動します。</p>
+</li>
+<li>
+<p><strong>Enable DDNS</strong> をオンにし、<strong>Terms of Service &amp; Privacy Policy</strong> を確認して同意したうえで、<strong>Apply</strong> をクリックします。</p>
+<p><img alt="apply" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/build_your_own_openvpn_server/dynamic-dns-click-apply.png" width="600" /></p>
+</li>
 </ol>
 <h2 id="3-download-configuration-file">3. 設定ファイルをダウンロードする<a class="headerlink" href="#3-download-configuration-file" title="Permanent link">&para;</a></h2>
 <ol>
-<li>ルーターのWeb管理パネルで、<strong>VPN</strong> &gt; <strong>OpenVPN Server</strong> に移動します。</li>
-<li><strong>Generate Configuration</strong> をクリックします。</li>
-<li>デフォルト設定のまま、<strong>Export Client Configuration</strong> をクリックします。
-<img alt="click export" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/build_your_own_openvpn_server/click-export-client-configuration.jpeg" /></li>
-<li>ポップアップウィンドウで、事前に<strong>Dynamic DNS</strong>を設定している場合は、<strong>Use DDNS Domain</strong> をオンにします。</li>
-<li><strong>Download</strong> をクリックし、ファイルを保存します。</li>
-<li><strong>OpenVPN Server</strong> ページ上部の <strong>Start</strong> をクリックします。
-<img alt="click start" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/build_your_own_openvpn_server/openvpn-server-click-start.jpeg" /></li>
+<li>
+<p>ルーターのWeb管理パネルで、<strong>VPN</strong> -&gt; <strong>OpenVPN Server</strong> に移動します。</p>
+</li>
+<li>
+<p><strong>Generate Configuration</strong> をクリックします。</p>
+</li>
+<li>
+<p>デフォルト設定のまま、<strong>Export Client Configuration</strong> をクリックします。</p>
+<p><img alt="click export" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/build_your_own_openvpn_server/click-export-client-configuration.png" /></p>
+</li>
+<li>
+<p>ポップアップウィンドウで、事前に<strong>Dynamic DNS</strong>を設定している場合は、<strong>Use DDNS Domain</strong> をオンにします。</p>
+</li>
+<li>
+<p><strong>Download</strong> をクリックし、ファイルを保存します。</p>
+</li>
+<li>
+<p><strong>OpenVPN Server</strong> ページ上部の <strong>Start</strong> をクリックします。</p>
+<p><img alt="click start" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/build_your_own_openvpn_server/openvpn-server-click-start.png" /></p>
+</li>
 </ol>
 <details>
 <summary>（任意）VPNサーバーのローカルネットワークにアクセスするには、以下の設定を有効にしてください:</summary>
-<p>ファームウェア v4.7 以前:</p>
+<p><strong>ファームウェア v4.7 以前</strong>:</p>
 <ol>
-<li>左側のサイドバーで <strong>VPN</strong> &gt; <strong>VPN Dashboard</strong> をクリックします。</li>
-<li>Optionsアイコンをクリックします。</li>
-<li><strong>Remote Access LAN</strong> をオンにします。</li>
+<li>
+<p>左側のサイドバーで <strong>VPN</strong> -&gt; <strong>VPN Dashboard</strong> をクリックします。</p>
+</li>
+<li>
+<p>Optionsアイコンをクリックします。</p>
+</li>
+<li>
+<p><strong>Remote Access LAN</strong> をオンにします。</p>
+</li>
 <li>
 <p><strong>Apply</strong> をクリックします。</p>
 <p><img alt="remote access lan" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/build_your_own_openvpn_server/toggle-enable-remote-access-lan.png" /></p>
 </li>
 </ol>
-<p>ファームウェア v4.8 以降:</p>
+<p><strong>ファームウェア v4.8 以降</strong>:</p>
 <ol>
-<li>左側のサイドバーで <strong>VPN</strong> &gt; <strong>OpenVPN Server</strong> をクリックします。</li>
-<li>右上の <strong>Options</strong> をクリックします。</li>
-<li><strong>Allow Remote Access the LAN Subnet</strong> をオンにします。</li>
+<li>
+<p>左側のサイドバーで <strong>VPN</strong> -&gt; <strong>OpenVPN Server</strong> をクリックします。</p>
+</li>
+<li>
+<p>右上の <strong>Options</strong> をクリックします。</p>
+</li>
+<li>
+<p><strong>Allow Remote Access to the LAN Subnet</strong> をオンにします。</p>
+</li>
 <li>
 <p><strong>Apply</strong> をクリックします。</p>
-<p><img alt="remote access lan" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/build_your_own_openvpn_server/enable-remote-access-lan-4.8.png" /></p>
+<p><img alt="remote access lan" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/build_your_own_openvpn_server/enable-remote-access-lan-4.9.png" /></p>
 </li>
 </ol>
 </details>
@@ -7509,9 +7592,15 @@
 <summary>方法1: サードパーティ製OpenVPNクライアントアプリを使う（OpenVPNクライアントを設定できる追加のルーターがない場合はこちらを使用）</summary>
 <p>このチュートリアルでは、OpenVPN Inc が提供する公式アプリ <strong>OpenVPN Connect</strong> を例として使用します。</p>
 <ol>
-<li>別のデバイスで別のWi-Fiネットワークに接続します（モバイルデバイスを使用している場合はモバイル通信でも構いません）。</li>
-<li>先ほどダウンロードした設定ファイルを、そのデバイスに送信し（例: メール）、ダウンロードします。</li>
-<li>使用するOS向けの OpenVPN Connect をダウンロードします。<ul>
+<li>
+<p>別のデバイスで別のWi-Fiネットワークに接続します（モバイルデバイスを使用している場合はモバイル通信でも構いません）。</p>
+</li>
+<li>
+<p>先ほどダウンロードした設定ファイルを、そのデバイスに送信し（例: メール）、ダウンロードします。</p>
+</li>
+<li>
+<p>使用するOS向けの <strong>OpenVPN Connect</strong> をダウンロードします。</p>
+<ul>
 <li><a href="https://openvpn.net/client/">Windows</a></li>
 <li><a href="https://openvpn.net/client/">Mac</a></li>
 <li><a href="https://play.google.com/store/apps/details?id=net.openvpn.openvpn&amp;hl=en&amp;gl=US&amp;pli=1">Android</a></li>
@@ -7519,34 +7608,54 @@
 <li><a href="https://openvpn.net/client/">Linux</a></li>
 </ul>
 </li>
-<li>アプリで利用規約を読み、<strong>Agree</strong> を選択します。</li>
-<li><strong>Upload File</strong> を選択します。
-<img alt="upload file" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/build_your_own_openvpn_server/tap-upload-file.png" /></li>
-<li><strong>Browse</strong> を選択し、先ほどダウンロードした設定ファイルを選択します。</li>
-<li><strong>OK</strong> を選択します。
-    <img alt="tap ok" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/build_your_own_openvpn_server/tap-ok.png" /></li>
-<li><strong>Connect</strong> &gt; <strong>OK</strong> &gt; <strong>Allow</strong> を選択します。</li>
+<li>
+<p>アプリで利用規約を読み、<strong>Agree</strong> を選択します。</p>
+</li>
+<li>
+<p><strong>Upload File</strong> を選択します。</p>
+<p><img alt="upload file" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/build_your_own_openvpn_server/tap-upload-file.png" /></p>
+</li>
+<li>
+<p><strong>Browse</strong> を選択し、先ほどダウンロードした設定ファイルを選択します。</p>
+</li>
+<li>
+<p><strong>OK</strong> を選択します。</p>
+<p><img alt="tap ok" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/build_your_own_openvpn_server/tap-ok.png" /></p>
+</li>
+<li>
+<p><strong>Connect</strong> -&gt; <strong>OK</strong> -&gt; <strong>Allow</strong> を選択します。</p>
+<p>VPNプロファイルの上部に "Connected" と表示されます。</p>
+<p><img alt="connected status" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/build_your_own_openvpn_server/connected-status.png" /></p>
+</li>
 </ol>
-<p>VPNプロファイルの上部に "Connected" と表示されます。
-<img alt="connected status" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/build_your_own_openvpn_server/connected-status.png" /></p>
 </details>
 <details>
 <summary>方法2: OpenVPNクライアントを設定できるルーターを使う</summary>
-<p>OpenVPNクライアントの手動設定に対応した任意のルーターを使用できます。このチュートリアルでは、GL.iNetのトラベルルーター <a href="https://www.gl-inet.com/products/gl-mt3000/">Beryl AX (GL-MT3000)</a> を例として使用します。</p>
+<p>OpenVPNクライアントの手動設定に対応した任意のルーターを使用できます。このチュートリアルでは、GL.iNetのトラベルルーター <a href="../../user_guide/gl-mt3000/" target="_blank">Beryl AX (GL-MT3000)</a> を例として使用します。</p>
 <ol>
-<li>別のデバイスで別のWi-Fiネットワークに接続します（モバイルデバイスを使用している場合はモバイル通信でも構いません）。</li>
-<li>Webブラウザのアドレス欄に、ルーターの管理パネルURL（例: 192.168.8.1）を入力します。</li>
-<li>パスワードを入力し、<strong>Login</strong> をクリックします。</li>
-<li>左側のサイドバーで <strong>VPN</strong> &gt; <strong>OpenVPN Client</strong> をクリックします。
-<img alt="click openvpn client" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/build_your_own_openvpn_server/click-openvpn-client.png" /></li>
-<li><strong>Add Manually</strong> をクリックします。
-<img alt="click add manually" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/build_your_own_openvpn_server/click-add-manually.png" /></li>
-<li>フィールドに名前を入力し、チェックアイコンをクリックします。</li>
-<li>先ほどダウンロードした設定ファイルをアップロードします。
-<img alt="select a file" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/build_your_own_openvpn_server/click-select-a-file.png" /></li>
-<li><strong>Apply</strong> をクリックします。</li>
-<li>三点アイコンをクリックし、<strong>Start</strong> をクリックします。</li>
-<li>OpenVPNクライアントを実行しているルーターにデバイスを接続します。</li>
+<li>
+<p>Beryl AXをOpenVPNサーバーとは別のネットワーク（スマートフォンのテザリングや別のWi-Fiネットワークなど）に接続し、パソコンやモバイル端末をWi-FiまたはイーサネットでBeryl AXに接続します。</p>
+<p>ここではノートパソコンを使用します。</p>
+</li>
+<li>
+<p>ノートパソコンでブラウザーを開き、アドレスバーにBeryl AXのIPアドレス（例：192.168.8.1）を入力し、管理者パスワードでログインします。</p>
+</li>
+<li>
+<p>Web管理パネルで<strong>VPN</strong> -&gt; <strong>VPN Client Profile</strong>に移動し、右上の<strong>OpenVPN</strong>タブを選択します。ファームウェアv4.8以前では、<strong>VPN</strong> -&gt; <strong>OpenVPN Client</strong>に移動します。次に<strong>Add Manually</strong>をクリックします。</p>
+<p><img alt="click add manually" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/build_your_own_openvpn_server/ovpnclient_upload1.png" /></p>
+</li>
+<li>
+<p>グループ名を設定し、構成ファイルをアップロードします。</p>
+<p><img alt="select a file" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/build_your_own_openvpn_server/ovpnclient_upload2.png" /></p>
+<p>アップロードが完了したら、<strong>Apply</strong>をクリックします。</p>
+<p><img alt="apply" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/build_your_own_openvpn_server/ovpnclient_upload3.png" /></p>
+</li>
+<li>
+<p>三点アイコンをクリックし、<strong>Start</strong>を選択して接続します。</p>
+<p><img alt="start client" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/build_your_own_openvpn_server/ovpnclient_start.png" /></p>
+<p>約1分待ちます。ステータス表示が緑色になれば、VPN接続は成功です。</p>
+<p><img alt="ovpnclient connected" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/build_your_own_openvpn_server/ovpnclient_connected.png" /></p>
+</li>
 </ol>
 </details>
 <h2 id="5-verify-vpn-connection">5. VPN接続を確認する<a class="headerlink" href="#5-verify-vpn-connection" title="Permanent link">&para;</a></h2>
@@ -7577,7 +7686,7 @@
     <span class="md-icon" title="最終更新日">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1-2.1-2M12.5 7v5.2l4 2.4-1 1L11 13V7h1.5M11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2v1.8Z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年10月22日 08:15:38 UTC">2026年10月22日</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年12月15日 10:32:57 UTC">2026年12月15日</span>
   </span>
 
     

@@ -641,6 +641,14 @@
           
         
       
+        
+          
+        
+      
+        
+          
+        
+      
     
     
     
@@ -682,6 +690,48 @@
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user_guide/gl-vb7200be/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    GL-VB7200BE (Velica 7 Hub)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user_guide/gl-vb3600be/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    GL-VB3600BE (Velica 7 Node)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
               
             
               
@@ -7373,55 +7423,88 @@
 <p>У цьому посібнику описано налаштування сервера OpenVPN на маршрутизаторі GL.iNet. Сервер VPN дає змогу встановлювати захищене з’єднання з домашньою або офісною мережею віддалено. На маршрутизаторі GL.iNet сервер OpenVPN можна налаштувати за кілька хвилин.</p>
 <div class="admonition note">
 <p class="admonition-title">Перед початком перевірте такі вимоги</p>
+<ul>
+<li>
 <p><strong>Публічна IP-адреса</strong></p>
 <p>Для налаштування сервера OpenVPN потрібна публічна IP-адреса. Перевірте її наявність за <a href="../how_to_check_if_isp_assigns_you_a_public_ip_address/">цією інструкцією</a>.</p>
+</li>
+<li>
 <p><strong>Перенаправлення портів</strong></p>
 <p>Якщо GL.iNet підключено за основним маршрутизатором, <a href="../how_to_set_up_port_forwarding/">налаштуйте перенаправлення портів на основному маршрутизаторі</a>.</p>
+</li>
+</ul>
 </div>
 <h2 id="1-log-in-to-your-router">1. Увійдіть у маршрутизатор<a class="headerlink" href="#1-log-in-to-your-router" title="Permanent link">&para;</a></h2>
 <p>Відкрийте вебпанель адміністрування маршрутизатора у веббраузері (IP-адреса за замовчуванням: 192.168.8.1). Увійдіть за допомогою пароля адміністратора.</p>
-<p><img alt="Вхід у маршрутизатор" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/build_your_own_openvpn_server/router-login.jpeg" /></p>
+<p><img alt="log in" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/build_your_own_openvpn_server/router-login.png" /></p>
 <h2 id="2-enable-dynamic-dns-optional">2. Увімкніть Dynamic DNS (необов’язково)<a class="headerlink" href="#2-enable-dynamic-dns-optional" title="Permanent link">&para;</a></h2>
 <p>Для налаштування сервера OpenVPN зазвичай потрібна <strong>статична публічна IP-адреса</strong>, яка забезпечує постійну адресу для доступу інших пристроїв до сервера VPN.</p>
 <p>Якщо замість статичної публічної IP-адреси у вас динамічна, може знадобитися <strong>Dynamic DNS (DDNS)</strong> на маршрутизаторі GL.iNet. Це дає змогу зберігати доступ до сервера OpenVPN навіть після зміни публічної IP-адреси.</p>
 <p>Щоб увімкнути Dynamic DNS, виконайте такі дії.</p>
 <ol>
-<li>У вебпанелі адміністрування маршрутизатора перейдіть до <strong>APPLICATIONS</strong> &gt; <strong>Dynamic DNS</strong>.
-<img alt="Відкриття Dynamic DNS" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/build_your_own_openvpn_server/click-dynamic-dns.jpeg" /></li>
-<li>Увімкніть <strong>Enable DDNS</strong>, прочитайте й прийміть <strong>Terms of Service &amp; Privacy Policy</strong> та натисніть <strong>Apply</strong>.
-<img alt="Увімкнення DDNS" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/build_your_own_openvpn_server/dynamic-dns-click-apply.png" /></li>
+<li>
+<p>У вебпанелі адміністрування маршрутизатора перейдіть до <strong>APPLICATIONS</strong> -&gt; <strong>Dynamic DNS</strong>.</p>
+</li>
+<li>
+<p>Увімкніть <strong>Enable DDNS</strong>, прочитайте й прийміть <strong>Terms of Service &amp; Privacy Policy</strong> та натисніть <strong>Apply</strong>.</p>
+<p><img alt="apply" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/build_your_own_openvpn_server/dynamic-dns-click-apply.png" width="600" /></p>
+</li>
 </ol>
 <h2 id="3-download-configuration-file">3. Завантажте файл конфігурації<a class="headerlink" href="#3-download-configuration-file" title="Permanent link">&para;</a></h2>
 <ol>
-<li>У вебпанелі адміністрування маршрутизатора перейдіть до <strong>VPN</strong> &gt; <strong>OpenVPN Server</strong>.</li>
-<li>Натисніть <strong>Generate Configuration</strong>.</li>
-<li>Залиште налаштування за замовчуванням і натисніть <strong>Export Client Configuration</strong>.
-<img alt="Експорт конфігурації клієнта" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/build_your_own_openvpn_server/click-export-client-configuration.jpeg" /></li>
-<li>У спливному вікні ввімкніть <strong>Use DDNS Domain</strong>, якщо Dynamic DNS було налаштовано раніше.</li>
-<li>Натисніть <strong>Download</strong> і збережіть файл.</li>
-<li>Угорі сторінки <strong>OpenVPN Server</strong> натисніть <strong>Start</strong>.
-<img alt="Запуск сервера OpenVPN" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/build_your_own_openvpn_server/openvpn-server-click-start.jpeg" /></li>
+<li>
+<p>У вебпанелі адміністрування маршрутизатора перейдіть до <strong>VPN</strong> -&gt; <strong>OpenVPN Server</strong>.</p>
+</li>
+<li>
+<p>Натисніть <strong>Generate Configuration</strong>.</p>
+</li>
+<li>
+<p>Залиште налаштування за замовчуванням і натисніть <strong>Export Client Configuration</strong>.</p>
+<p><img alt="click export" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/build_your_own_openvpn_server/click-export-client-configuration.png" /></p>
+</li>
+<li>
+<p>У спливному вікні ввімкніть <strong>Use DDNS Domain</strong>, якщо Dynamic DNS було налаштовано раніше.</p>
+</li>
+<li>
+<p>Натисніть <strong>Download</strong> і збережіть файл.</p>
+</li>
+<li>
+<p>Угорі сторінки <strong>OpenVPN Server</strong> натисніть <strong>Start</strong>.</p>
+<p><img alt="click start" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/build_your_own_openvpn_server/openvpn-server-click-start.png" /></p>
+</li>
 </ol>
 <details>
 <summary>(Необов’язково) Для доступу до локальної мережі сервера VPN увімкніть такі параметри</summary>
-<p>Для прошивки v4.7 та раніших версій:</p>
+<p><strong>Для прошивки v4.7 та раніших версій</strong>:</p>
 <ol>
-<li>У меню ліворуч виберіть <strong>VPN</strong> &gt; <strong>VPN Dashboard</strong>.</li>
-<li>Натисніть значок Options.</li>
-<li>Увімкніть <strong>Remote Access LAN</strong>.</li>
+<li>
+<p>У меню ліворуч виберіть <strong>VPN</strong> -&gt; <strong>VPN Dashboard</strong>.</p>
+</li>
+<li>
+<p>Натисніть значок Options.</p>
+</li>
+<li>
+<p>Увімкніть <strong>Remote Access LAN</strong>.</p>
+</li>
 <li>
 <p>Натисніть <strong>Apply</strong>.</p>
-<p><img alt="Дозвіл віддаленого доступу до LAN" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/build_your_own_openvpn_server/toggle-enable-remote-access-lan.png" /></p>
+<p><img alt="remote access lan" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/build_your_own_openvpn_server/toggle-enable-remote-access-lan.png" /></p>
 </li>
 </ol>
-<p>Для прошивки v4.8 та новіших версій:</p>
+<p><strong>Для прошивки v4.8 та новіших версій</strong>:</p>
 <ol>
-<li>У меню ліворуч виберіть <strong>VPN</strong> &gt; <strong>OpenVPN Server</strong>.</li>
-<li>Натисніть <strong>Options</strong> угорі праворуч.</li>
-<li>Увімкніть <strong>Allow Remote Access the LAN Subnet</strong>.</li>
+<li>
+<p>У меню ліворуч виберіть <strong>VPN</strong> -&gt; <strong>OpenVPN Server</strong>.</p>
+</li>
+<li>
+<p>Натисніть <strong>Options</strong> угорі праворуч.</p>
+</li>
+<li>
+<p>Увімкніть <strong>Allow Remote Access to the LAN Subnet</strong>.</p>
+</li>
 <li>
 <p>Натисніть <strong>Apply</strong>.</p>
-<p><img alt="Дозвіл віддаленого доступу до LAN" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/build_your_own_openvpn_server/enable-remote-access-lan-4.8.png" /></p>
+<p><img alt="remote access lan" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/build_your_own_openvpn_server/enable-remote-access-lan-4.9.png" /></p>
 </li>
 </ol>
 </details>
@@ -7429,11 +7512,17 @@
 <p>Для підключення до сервера OpenVPN потрібен клієнт OpenVPN. Налаштуйте його одним із наведених способів.</p>
 <details>
 <summary>Спосіб 1: сторонній застосунок OpenVPN (якщо немає додаткового маршрутизатора з підтримкою клієнта OpenVPN)</summary>
-<p>У прикладі використовується OpenVPN Connect — офіційний застосунок OpenVPN Inc.</p>
+<p>У прикладі використовується <strong>OpenVPN Connect</strong> — офіційний застосунок OpenVPN Inc.</p>
 <ol>
-<li>На іншому пристрої підключіться до іншої мережі Wi-Fi або до стільникової мережі, якщо це мобільний пристрій.</li>
-<li>Передайте отриманий файл конфігурації на пристрій, наприклад електронною поштою, і завантажте його на цей пристрій.</li>
-<li>Завантажте OpenVPN Connect для операційної системи пристрою:<ul>
+<li>
+<p>На іншому пристрої підключіться до іншої мережі Wi-Fi або до стільникової мережі, якщо це мобільний пристрій.</p>
+</li>
+<li>
+<p>Передайте отриманий файл конфігурації на пристрій, наприклад електронною поштою, і завантажте його на цей пристрій.</p>
+</li>
+<li>
+<p>Завантажте <strong>OpenVPN Connect</strong> для операційної системи пристрою:</p>
+<ul>
 <li><a href="https://openvpn.net/client/">Windows</a></li>
 <li><a href="https://openvpn.net/client/">Mac</a></li>
 <li><a href="https://play.google.com/store/apps/details?id=net.openvpn.openvpn&amp;hl=en&amp;gl=US&amp;pli=1">Android</a></li>
@@ -7441,34 +7530,54 @@
 <li><a href="https://openvpn.net/client/">Linux</a></li>
 </ul>
 </li>
-<li>У застосунку прочитайте умови та виберіть <strong>Agree</strong>.</li>
-<li>Виберіть <strong>Upload File</strong>.
-<img alt="Імпорт файла в OpenVPN Connect" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/build_your_own_openvpn_server/tap-upload-file.png" /></li>
-<li>Виберіть <strong>Browse</strong> і отриманий файл конфігурації.</li>
-<li>Виберіть <strong>OK</strong>.
-    <img alt="Підтвердження імпорту конфігурації" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/build_your_own_openvpn_server/tap-ok.png" /></li>
-<li>Виберіть <strong>Connect</strong> &gt; <strong>OK</strong> &gt; <strong>Allow</strong>.</li>
+<li>
+<p>У застосунку прочитайте умови та виберіть <strong>Agree</strong>.</p>
+</li>
+<li>
+<p>Виберіть <strong>Upload File</strong>.</p>
+<p><img alt="upload file" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/build_your_own_openvpn_server/tap-upload-file.png" /></p>
+</li>
+<li>
+<p>Виберіть <strong>Browse</strong> і отриманий файл конфігурації.</p>
+</li>
+<li>
+<p>Виберіть <strong>OK</strong>.</p>
+<p><img alt="tap ok" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/build_your_own_openvpn_server/tap-ok.png" /></p>
+</li>
+<li>
+<p>Виберіть <strong>Connect</strong> -&gt; <strong>OK</strong> -&gt; <strong>Allow</strong>.</p>
+<p>Угорі профілю VPN з’явиться "Connected".</p>
+<p><img alt="connected status" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/build_your_own_openvpn_server/connected-status.png" /></p>
+</li>
 </ol>
-<p>Угорі профілю VPN з’явиться "Connected".
-<img alt="Стан успішного підключення" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/build_your_own_openvpn_server/connected-status.png" /></p>
 </details>
 <details>
 <summary>Спосіб 2: маршрутизатор із підтримкою клієнта OpenVPN</summary>
-<p>Можна використовувати будь-який маршрутизатор із підтримкою ручного налаштування клієнта OpenVPN. У цьому прикладі використовується маршрутизатор GL.iNet для подорожей <a href="https://www.gl-inet.com/products/gl-mt3000/">Beryl AX (GL-MT3000)</a>.</p>
+<p>Можна використовувати будь-який маршрутизатор із підтримкою ручного налаштування клієнта OpenVPN. У цьому прикладі використовується маршрутизатор GL.iNet для подорожей <a href="../../user_guide/gl-mt3000/" target="_blank">Beryl AX (GL-MT3000)</a>.</p>
 <ol>
-<li>На іншому пристрої підключіться до іншої мережі Wi-Fi або до стільникової мережі, якщо це мобільний пристрій.</li>
-<li>Уведіть адресу панелі адміністрування маршрутизатора у веббраузері, наприклад 192.168.8.1.</li>
-<li>Уведіть пароль і натисніть <strong>Login</strong>.</li>
-<li>У меню ліворуч виберіть <strong>VPN</strong> &gt; <strong>OpenVPN Client</strong>.
-<img alt="Відкриття клієнта OpenVPN" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/build_your_own_openvpn_server/click-openvpn-client.png" /></li>
-<li>Натисніть <strong>Add Manually</strong>.
-<img alt="Ручне додавання конфігурації" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/build_your_own_openvpn_server/click-add-manually.png" /></li>
-<li>Уведіть назву в поле та натисніть значок позначки.</li>
-<li>Завантажте отриманий файл конфігурації.
-<img alt="Вибір файла конфігурації" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/build_your_own_openvpn_server/click-select-a-file.png" /></li>
-<li>Натисніть <strong>Apply</strong>.</li>
-<li>Натисніть значок із трьома крапками та <strong>Start</strong>.</li>
-<li>Підключіть пристрій до маршрутизатора з клієнтом OpenVPN.</li>
+<li>
+<p>Підключіть Beryl AX до іншої мережі, ніж мережа сервера OpenVPN (наприклад, до точки доступу телефона або іншої мережі Wi-Fi). Підключіть комп’ютер або мобільний пристрій до Beryl AX через Wi-Fi чи Ethernet.</p>
+<p>У цьому прикладі використано ноутбук.</p>
+</li>
+<li>
+<p>В адресному рядку браузера на ноутбуці введіть IP-адресу Beryl AX (наприклад, 192.168.8.1) і ввійдіть за допомогою пароля адміністратора.</p>
+</li>
+<li>
+<p>У вебпанелі адміністратора перейдіть до <strong>VPN</strong> -&gt; <strong>VPN Client Profile</strong> і виберіть вкладку <strong>OpenVPN</strong> у верхньому правому куті. У прошивці v4.8 і попередніх версіях перейдіть до <strong>VPN</strong> -&gt; <strong>OpenVPN Client</strong>. Потім натисніть <strong>Add Manually</strong>.</p>
+<p><img alt="click add manually" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/build_your_own_openvpn_server/ovpnclient_upload1.png" /></p>
+</li>
+<li>
+<p>Задайте назву групи й завантажте файл конфігурації.</p>
+<p><img alt="select a file" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/build_your_own_openvpn_server/ovpnclient_upload2.png" /></p>
+<p>Після завантаження натисніть <strong>Apply</strong>.</p>
+<p><img alt="apply" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/build_your_own_openvpn_server/ovpnclient_upload3.png" /></p>
+</li>
+<li>
+<p>Натисніть значок із трьома крапками й виберіть <strong>Start</strong>, щоб установити з’єднання.</p>
+<p><img alt="start client" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/build_your_own_openvpn_server/ovpnclient_start.png" /></p>
+<p>Зачекайте приблизно хвилину. Якщо індикатор стану став зеленим, VPN-з’єднання встановлено.</p>
+<p><img alt="ovpnclient connected" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/build_your_own_openvpn_server/ovpnclient_connected.png" /></p>
+</li>
 </ol>
 </details>
 <h2 id="5-verify-vpn-connection">5. Перевірте з’єднання VPN<a class="headerlink" href="#5-verify-vpn-connection" title="Permanent link">&para;</a></h2>
@@ -7499,7 +7608,7 @@
     <span class="md-icon" title="Востаннє оновлено">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1-2.1-2M12.5 7v5.2l4 2.4-1 1L11 13V7h1.5M11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2v1.8Z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="21 жовтня 2026 р. 06:41:29 UTC">21 жовтня 2026 р.</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="15 грудня 2026 р. 10:32:57 UTC">15 грудня 2026 р.</span>
   </span>
 
     

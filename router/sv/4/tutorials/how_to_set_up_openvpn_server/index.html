@@ -641,6 +641,14 @@
           
         
       
+        
+          
+        
+      
+        
+          
+        
+      
     
     
     
@@ -682,6 +690,48 @@
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user_guide/gl-vb7200be/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    GL-VB7200BE (Velica 7 Hub)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user_guide/gl-vb3600be/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    GL-VB3600BE (Velica 7 Node)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
               
             
               
@@ -7373,55 +7423,88 @@
 <p>Den här guiden visar hur du konfigurerar en OpenVPN-server på GL.iNet-routrar. Med en VPN-server kan du upprätta en säker fjärranslutning till nätverket hemma eller på kontoret. På en GL.iNet-router kan du konfigurera en OpenVPN-server på några minuter.</p>
 <div class="admonition note">
 <p class="admonition-title">Kontrollera följande krav innan du börjar</p>
+<ul>
+<li>
 <p><strong>Offentlig IP-adress</strong></p>
 <p>En offentlig IP-adress krävs för att konfigurera en OpenVPN-server. Följ <a href="../how_to_check_if_isp_assigns_you_a_public_ip_address/">den här länken</a> för att kontrollera om du har en.</p>
+</li>
+<li>
 <p><strong>Portvidarebefordran</strong></p>
 <p>Om GL.iNet-routern är ansluten bakom en primär router <a href="../how_to_set_up_port_forwarding/">konfigurerar du portvidarebefordran på den primära routern</a>.</p>
+</li>
+</ul>
 </div>
 <h2 id="1-log-in-to-your-router">1. Logga in på routern<a class="headerlink" href="#1-log-in-to-your-router" title="Permanent link">&para;</a></h2>
 <p>Öppna en webbläsare och gå till routerns webbadministrationspanel (standard-IP: 192.168.8.1). Logga in med administratörslösenordet.</p>
-<p><img alt="log in" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/build_your_own_openvpn_server/router-login.jpeg" /></p>
+<p><img alt="log in" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/build_your_own_openvpn_server/router-login.png" /></p>
 <h2 id="2-enable-dynamic-dns-optional">2. Aktivera Dynamic DNS (valfritt)<a class="headerlink" href="#2-enable-dynamic-dns-optional" title="Permanent link">&para;</a></h2>
 <p>En OpenVPN-server kräver vanligtvis en <strong>statisk offentlig IP-adress</strong>, som ger andra enheter en fast slutpunkt för åtkomst till VPN-servern.</p>
 <p>Om du i stället har en dynamisk offentlig IP-adress kan du behöva aktivera <strong>Dynamic DNS (DDNS)</strong> på GL.iNet-routern. Då kan anslutningen till OpenVPN-servern behållas även när den offentliga IP-adressen ändras dynamiskt.</p>
 <p>Följ stegen nedan för att aktivera Dynamic DNS.</p>
 <ol>
-<li>Gå till <strong>APPLICATIONS</strong> &gt; <strong>Dynamic DNS</strong> i routerns webbadministrationspanel.
-<img alt="dynamic DNS" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/build_your_own_openvpn_server/click-dynamic-dns.jpeg" /></li>
-<li>Aktivera <strong>Enable DDNS</strong>, läs och godkänn <strong>Terms of Service &amp; Privacy Policy</strong> och klicka sedan på <strong>Apply</strong>.
-<img alt="apply" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/build_your_own_openvpn_server/dynamic-dns-click-apply.png" /></li>
+<li>
+<p>Gå till <strong>APPLICATIONS</strong> -&gt; <strong>Dynamic DNS</strong> i routerns webbadministrationspanel.</p>
+</li>
+<li>
+<p>Aktivera <strong>Enable DDNS</strong>, läs och godkänn <strong>Terms of Service &amp; Privacy Policy</strong> och klicka sedan på <strong>Apply</strong>.</p>
+<p><img alt="apply" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/build_your_own_openvpn_server/dynamic-dns-click-apply.png" width="600" /></p>
+</li>
 </ol>
 <h2 id="3-download-configuration-file">3. Ladda ned konfigurationsfilen<a class="headerlink" href="#3-download-configuration-file" title="Permanent link">&para;</a></h2>
 <ol>
-<li>Gå till <strong>VPN</strong> &gt; <strong>OpenVPN Server</strong> i routerns webbadministrationspanel.</li>
-<li>Klicka på <strong>Generate Configuration</strong>.</li>
-<li>Behåll standardinställningarna och klicka sedan på <strong>Export Client Configuration</strong>.
-<img alt="click export" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/build_your_own_openvpn_server/click-export-client-configuration.jpeg" /></li>
-<li>Aktivera <strong>Use DDNS Domain</strong> i dialogrutan om du tidigare har konfigurerat <strong>Dynamic DNS</strong>.</li>
-<li>Klicka på <strong>Download</strong> och spara filen.</li>
-<li>Klicka på <strong>Start</strong> högst upp på sidan <strong>OpenVPN Server</strong>.
-<img alt="click start" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/build_your_own_openvpn_server/openvpn-server-click-start.jpeg" /></li>
+<li>
+<p>Gå till <strong>VPN</strong> -&gt; <strong>OpenVPN Server</strong> i routerns webbadministrationspanel.</p>
+</li>
+<li>
+<p>Klicka på <strong>Generate Configuration</strong>.</p>
+</li>
+<li>
+<p>Behåll standardinställningarna och klicka sedan på <strong>Export Client Configuration</strong>.</p>
+<p><img alt="click export" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/build_your_own_openvpn_server/click-export-client-configuration.png" /></p>
+</li>
+<li>
+<p>Aktivera <strong>Use DDNS Domain</strong> i dialogrutan om du tidigare har konfigurerat <strong>Dynamic DNS</strong>.</p>
+</li>
+<li>
+<p>Klicka på <strong>Download</strong> och spara filen.</p>
+</li>
+<li>
+<p>Klicka på <strong>Start</strong> högst upp på sidan <strong>OpenVPN Server</strong>.</p>
+<p><img alt="click start" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/build_your_own_openvpn_server/openvpn-server-click-start.png" /></p>
+</li>
 </ol>
 <details>
 <summary>(Valfritt) Aktivera följande inställningar för åtkomst till VPN-serverns lokala nätverk:</summary>
-<p>För firmware v4.7 och tidigare:</p>
+<p><strong>För firmware v4.7 och tidigare</strong>:</p>
 <ol>
-<li>Klicka på <strong>VPN</strong> &gt; <strong>VPN Dashboard</strong> i det vänstra sidofältet.</li>
-<li>Klicka på ikonen Options.</li>
-<li>Aktivera <strong>Remote Access LAN</strong>.</li>
+<li>
+<p>Klicka på <strong>VPN</strong> -&gt; <strong>VPN Dashboard</strong> i det vänstra sidofältet.</p>
+</li>
+<li>
+<p>Klicka på ikonen Options.</p>
+</li>
+<li>
+<p>Aktivera <strong>Remote Access LAN</strong>.</p>
+</li>
 <li>
 <p>Klicka på <strong>Apply</strong>.</p>
 <p><img alt="remote access lan" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/build_your_own_openvpn_server/toggle-enable-remote-access-lan.png" /></p>
 </li>
 </ol>
-<p>För firmware v4.8 och senare:</p>
+<p><strong>För firmware v4.8 och senare</strong>:</p>
 <ol>
-<li>Klicka på <strong>VPN</strong> &gt; <strong>OpenVPN Server</strong> i det vänstra sidofältet.</li>
-<li>Klicka på <strong>Options</strong> i det övre högra hörnet.</li>
-<li>Aktivera <strong>Allow Remote Access the LAN Subnet</strong>.</li>
+<li>
+<p>Klicka på <strong>VPN</strong> -&gt; <strong>OpenVPN Server</strong> i det vänstra sidofältet.</p>
+</li>
+<li>
+<p>Klicka på <strong>Options</strong> i det övre högra hörnet.</p>
+</li>
+<li>
+<p>Aktivera <strong>Allow Remote Access to the LAN Subnet</strong>.</p>
+</li>
 <li>
 <p>Klicka på <strong>Apply</strong>.</p>
-<p><img alt="remote access lan" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/build_your_own_openvpn_server/enable-remote-access-lan-4.8.png" /></p>
+<p><img alt="remote access lan" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/build_your_own_openvpn_server/enable-remote-access-lan-4.9.png" /></p>
 </li>
 </ol>
 </details>
@@ -7429,11 +7512,17 @@
 <p>Du behöver en OpenVPN-klient för att ansluta till OpenVPN-servern. Konfigurera den med någon av följande metoder:</p>
 <details>
 <summary>Metod 1: En OpenVPN-klientapp från tredje part (använd metoden om du saknar en extra router som kan konfigureras som OpenVPN-klient)</summary>
-<p>I guiden används OpenVPN Connect, den officiella appen från OpenVPN Inc, som exempel.</p>
+<p>I guiden används <strong>OpenVPN Connect</strong>, den officiella appen från OpenVPN Inc, som exempel.</p>
 <ol>
-<li>Anslut en annan enhet till ett annat Wi-Fi-nätverk (eller till mobilnätet om du använder en mobil enhet).</li>
-<li>Skicka konfigurationsfilen som du hämtade tidigare till enheten, till exempel via e-post, och ladda sedan ned filen på enheten.</li>
-<li>Ladda ned OpenVPN Connect för enhetens operativsystem:<ul>
+<li>
+<p>Anslut en annan enhet till ett annat Wi-Fi-nätverk (eller till mobilnätet om du använder en mobil enhet).</p>
+</li>
+<li>
+<p>Skicka konfigurationsfilen som du hämtade tidigare till enheten, till exempel via e-post, och ladda sedan ned filen på enheten.</p>
+</li>
+<li>
+<p>Ladda ned <strong>OpenVPN Connect</strong> för enhetens operativsystem:</p>
+<ul>
 <li><a href="https://openvpn.net/client/">Windows</a></li>
 <li><a href="https://openvpn.net/client/">Mac</a></li>
 <li><a href="https://play.google.com/store/apps/details?id=net.openvpn.openvpn&amp;hl=en&amp;gl=US&amp;pli=1">Android</a></li>
@@ -7441,34 +7530,54 @@
 <li><a href="https://openvpn.net/client/">Linux</a></li>
 </ul>
 </li>
-<li>Läs villkoren i appen och välj sedan <strong>Agree</strong>.</li>
-<li>Välj <strong>Upload File</strong>.
-<img alt="upload file" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/build_your_own_openvpn_server/tap-upload-file.png" /></li>
-<li>Välj <strong>Browse</strong> och sedan konfigurationsfilen som du laddade ned tidigare.</li>
-<li>Välj <strong>OK</strong>.
-    <img alt="tap ok" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/build_your_own_openvpn_server/tap-ok.png" /></li>
-<li>Välj <strong>Connect</strong> &gt; <strong>OK</strong> &gt; <strong>Allow</strong>.</li>
+<li>
+<p>Läs villkoren i appen och välj sedan <strong>Agree</strong>.</p>
+</li>
+<li>
+<p>Välj <strong>Upload File</strong>.</p>
+<p><img alt="upload file" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/build_your_own_openvpn_server/tap-upload-file.png" /></p>
+</li>
+<li>
+<p>Välj <strong>Browse</strong> och sedan konfigurationsfilen som du laddade ned tidigare.</p>
+</li>
+<li>
+<p>Välj <strong>OK</strong>.</p>
+<p><img alt="tap ok" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/build_your_own_openvpn_server/tap-ok.png" /></p>
+</li>
+<li>
+<p>Välj <strong>Connect</strong> -&gt; <strong>OK</strong> -&gt; <strong>Allow</strong>.</p>
+<p>Ordet "Connected" visas högst upp i VPN-profilen.</p>
+<p><img alt="connected status" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/build_your_own_openvpn_server/connected-status.png" /></p>
+</li>
 </ol>
-<p>Ordet "Connected" visas högst upp i VPN-profilen.
-<img alt="connected status" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/build_your_own_openvpn_server/connected-status.png" /></p>
 </details>
 <details>
 <summary>Metod 2: En router som kan konfigureras som OpenVPN-klient</summary>
-<p>Du kan använda valfri router som stöder manuell konfiguration av en OpenVPN-klient. I guiden används GL.iNets reserouter <a href="https://www.gl-inet.com/products/gl-mt3000/">Beryl AX (GL-MT3000)</a> som exempel.</p>
+<p>Du kan använda valfri router som stöder manuell konfiguration av en OpenVPN-klient. I guiden används GL.iNets reserouter <a href="../../user_guide/gl-mt3000/" target="_blank">Beryl AX (GL-MT3000)</a> som exempel.</p>
 <ol>
-<li>Anslut en annan enhet till ett annat Wi-Fi-nätverk (eller till mobilnätet om du använder en mobil enhet).</li>
-<li>Ange webbadressen till routerns administrationspanel (t.ex. 192.168.8.1) i webbläsarens adressfält.</li>
-<li>Ange lösenordet och klicka sedan på <strong>Login</strong>.</li>
-<li>Klicka på <strong>VPN</strong> &gt; <strong>OpenVPN Client</strong> i det vänstra sidofältet.
-<img alt="click openvpn client" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/build_your_own_openvpn_server/click-openvpn-client.png" /></li>
-<li>Klicka på <strong>Add Manually</strong>.
-<img alt="click add manually" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/build_your_own_openvpn_server/click-add-manually.png" /></li>
-<li>Ange ett namn i fältet och klicka sedan på bockikonen.</li>
-<li>Ladda upp konfigurationsfilen som du hämtade tidigare.
-<img alt="select a file" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/build_your_own_openvpn_server/click-select-a-file.png" /></li>
-<li>Klicka på <strong>Apply</strong>.</li>
-<li>Klicka på ikonen med tre punkter och sedan på <strong>Start</strong>.</li>
-<li>Anslut en enhet till routern som kör OpenVPN-klienten.</li>
+<li>
+<p>Anslut Beryl AX till ett annat nätverk än OpenVPN-serverns (t.ex. en mobil hotspot eller ett annat Wi-Fi-nätverk). Anslut en dator eller mobil enhet till Beryl AX via Wi-Fi eller Ethernet.</p>
+<p>I exemplet använder vi en bärbar dator.</p>
+</li>
+<li>
+<p>Ange IP-adressen för Beryl AX (t.ex. 192.168.8.1) i webbläsarens adressfält på datorn och logga in med administratörslösenordet.</p>
+</li>
+<li>
+<p>Gå till <strong>VPN</strong> -&gt; <strong>VPN Client Profile</strong> i webbadministrationspanelen och välj fliken <strong>OpenVPN</strong> uppe till höger. För firmware v4.8 och tidigare går du till <strong>VPN</strong> -&gt; <strong>OpenVPN Client</strong>. Klicka sedan på <strong>Add Manually</strong>.</p>
+<p><img alt="click add manually" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/build_your_own_openvpn_server/ovpnclient_upload1.png" /></p>
+</li>
+<li>
+<p>Ge gruppen ett namn och ladda upp konfigurationsfilen.</p>
+<p><img alt="select a file" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/build_your_own_openvpn_server/ovpnclient_upload2.png" /></p>
+<p>Klicka på <strong>Apply</strong> när filen har laddats upp.</p>
+<p><img alt="apply" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/build_your_own_openvpn_server/ovpnclient_upload3.png" /></p>
+</li>
+<li>
+<p>Klicka på de tre punkterna och välj <strong>Start</strong> för att ansluta.</p>
+<p><img alt="start client" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/build_your_own_openvpn_server/ovpnclient_start.png" /></p>
+<p>Vänta ungefär en minut. När statusindikatorn blir grön är VPN-anslutningen upprättad.</p>
+<p><img alt="ovpnclient connected" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/build_your_own_openvpn_server/ovpnclient_connected.png" /></p>
+</li>
 </ol>
 </details>
 <h2 id="5-verify-vpn-connection">5. Verifiera VPN-anslutningen<a class="headerlink" href="#5-verify-vpn-connection" title="Permanent link">&para;</a></h2>
@@ -7499,7 +7608,7 @@
     <span class="md-icon" title="Senast uppdaterad">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1-2.1-2M12.5 7v5.2l4 2.4-1 1L11 13V7h1.5M11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2v1.8Z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="21 oktober 2026 12:05:42 UTC">21 oktober 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="16 december 2026 01:45:18 UTC">16 december 2026</span>
   </span>
 
     

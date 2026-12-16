@@ -641,6 +641,14 @@
           
         
       
+        
+          
+        
+      
+        
+          
+        
+      
     
     
     
@@ -682,6 +690,48 @@
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user_guide/gl-vb7200be/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    GL-VB7200BE (Velica 7 Hub)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user_guide/gl-vb3600be/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    GL-VB3600BE (Velica 7 Node)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
               
             
               
@@ -3545,9 +3595,18 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#for-firmware-v48-and-higher" class="md-nav__link">
+  <a href="#for-firmware-v48" class="md-nav__link">
     <span class="md-ellipsis">
-      För firmware v4.8 och senare
+      För firmware v4.8
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#for-firmware-v49-and-later" class="md-nav__link">
+    <span class="md-ellipsis">
+      För firmware v4.9 och senare
     </span>
   </a>
   
@@ -7326,9 +7385,18 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#for-firmware-v48-and-higher" class="md-nav__link">
+  <a href="#for-firmware-v48" class="md-nav__link">
     <span class="md-ellipsis">
-      För firmware v4.8 och senare
+      För firmware v4.8
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#for-firmware-v49-and-later" class="md-nav__link">
+    <span class="md-ellipsis">
+      För firmware v4.9 och senare
     </span>
   </a>
   
@@ -7388,7 +7456,7 @@
 <p>VPN Cascading är aktiverat. Enheter som är anslutna till routern via VPN kommer åt internet genom VPN-tjänsten från tredje part i stället för routerns internetleverantörsnätverk.</p>
 </li>
 </ol>
-<h3 id="for-firmware-v48-and-higher">För firmware v4.8 och senare<a class="headerlink" href="#for-firmware-v48-and-higher" title="Permanent link">&para;</a></h3>
+<h3 id="for-firmware-v48">För firmware v4.8<a class="headerlink" href="#for-firmware-v48" title="Permanent link">&para;</a></h3>
 <ol>
 <li>Konfigurera först routern som VPN-server. WireGuard rekommenderas för högre hastighet. Följ <a href="../../interface_guide/wireguard_server/" target="_blank">den här länken</a>.</li>
 <li>Exportera en konfigurationsfil från routern och ladda upp den till en klientenhet som ska ansluta till routern via VPN.</li>
@@ -7433,6 +7501,55 @@
 <p><img alt="vpn test" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/vpn_cascading/4.8-ipcheck.png" /></p>
 </li>
 </ol>
+<h3 id="for-firmware-v49-and-later">För firmware v4.9 och senare<a class="headerlink" href="#for-firmware-v49-and-later" title="Permanent link">&para;</a></h3>
+<ol>
+<li>
+<p>Konfigurera först routern som VPN-server. WireGuard rekommenderas för högre hastighet. Följ <a href="../../interface_guide/wireguard_server/" target="_blank">den här länken</a>.</p>
+</li>
+<li>
+<p>Exportera en konfigurationsfil från routern och ladda upp den till en klientenhet som ska ansluta till routern via VPN.</p>
+</li>
+<li>
+<p>Konfigurera routern som VPN-klient och anslut den till en VPN-tjänst från tredje part. WireGuard rekommenderas för högre hastighet. Följ <a href="https://docs.gl-inet.com/router/en/4/interface_guide/wireguard_client/">den här länken</a>.</p>
+</li>
+<li>
+<p>När anslutningen har upprättats ser <strong>VPN Dashboard</strong> ut som nedan.</p>
+<p>Med standardinställningarna <strong>All Clients</strong> och <strong>All Targets</strong> aktiveras VPN-kaskadkoppling automatiskt. Enheter som är anslutna till routern via VPN kommer åt internet genom VPN-tjänsten från tredje part i stället för routerns internetleverantörsnätverk.</p>
+<p><img alt="4.9 vpn dashboard" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/vpn_cascading/4.9-vpn-dashboard.png" /></p>
+<p>Du kan anpassa tunnelreglerna enligt följande.</p>
+<details>
+<summary>Konfigurera VPN-tunneln</summary>
+<p>Klicka på <strong>Add VPN Tunnel</strong> på VPN Dashboard. Guiden öppnas till höger.</p>
+<p><img alt="add vpn tunnel" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/vpn_cascading/add_vpn_tunnel.png" /></p>
+<p>Välj en eller flera profiler, justera prioriteten till höger vid behov och klicka på <strong>Next</strong>.</p>
+<p><img alt="select profile" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/vpn_cascading/select_profile.png" width="650" /></p>
+<p>Välj trafikkällan som regeln ska gälla för. Aktivera VPN Cascading genom att välja <strong>All Clients</strong> eller <strong>Specified Connection Types</strong> och sedan <strong>WireGuard Server</strong>.</p>
+<ul>
+<li>
+<p><strong>All Clients</strong>: Omfattar alla LAN-enheter, enheter från Drop-in Gateway, enheter i gästnätverket och enheter som är anslutna till routern via VPN.</p>
+<p>Om trafiken från alla enheter ska följa samma tunnelregel väljer du <strong>All Clients</strong> och klickar på <strong>Next</strong>.</p>
+<p><img alt="all clients" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/vpn_cascading/4.9_all_clients.png" width="650" /></p>
+</li>
+<li>
+<p><strong>Specified Connection Types</strong>: Låter dig ange att enheter som ansluter till routern med en viss metod, till exempel via VPN, ska följa tunnelregeln.</p>
+<p>Om routerns VPN-klienter ska följa en annan regel än övriga enheter väljer du <strong>WireGuard Server</strong> och klickar på <strong>Next</strong>.</p>
+<p><img alt="specified connection types" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/vpn_cascading/4.9_specified_connection_types.png" width="650" /></p>
+</li>
+</ul>
+<p>Välj önskad destination och klicka på <strong>Apply</strong>.</p>
+<p><img alt="select target destination" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/vpn_cascading/4.9_select_target_destination.png" width="650" /></p>
+<p>Exempel på en VPN-tunnelregel</p>
+<p><img alt="4.9 vpn dashboard" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/vpn_cascading/4.9-vpn-dashboard.png" /></p>
+</details>
+<p>Om du har skapat en ny VPN-tunnel aktiverar du den på VPN Dashboard. När anslutningen är klar går trafik som matchar regeln via VPN-tjänsten från tredje part.</p>
+<p><strong>Obs</strong>: Om flera tunnlar är aktiva måste den här tunneln ha högre prioritet än andra tunnlar med överlappande regler.</p>
+</li>
+<li>
+<p>Kontrollera att tunnelns destinationsregel omfattar <code>whatismyipaddress.com</code>. <strong>Anslutningstest</strong>: Öppna en webbläsare på en bärbar dator som är ansluten till routern via VPN och besök <a href="https://whatismyipaddress.com/" target="_blank">What Is My IP</a> för att kontrollera den offentliga IP-adressen.</p>
+<p>Om den bärbara datorns IP-adress visas i regionen för VPN-servern från tredje part (Ballerup i den här guiden) fungerar VPN Cascading.</p>
+<p><img alt="vpn test" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/vpn_cascading/4.9-ipcheck.png" /></p>
+</li>
+</ol>
 <hr />
 <p>Har du fortfarande frågor? Besök vårt <a href="https://forum.gl-inet.com" target="_blank">communityforum</a> eller <a href="https://www.gl-inet.com/contacts/" target="_blank">kontakta oss</a>.</p>
 
@@ -7459,7 +7576,7 @@
     <span class="md-icon" title="Senast uppdaterad">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1-2.1-2M12.5 7v5.2l4 2.4-1 1L11 13V7h1.5M11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2v1.8Z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="21 oktober 2026 12:05:42 UTC">21 oktober 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="16 december 2026 02:24:22 UTC">16 december 2026</span>
   </span>
 
     

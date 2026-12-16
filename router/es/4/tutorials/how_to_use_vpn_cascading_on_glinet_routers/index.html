@@ -661,6 +661,14 @@
           
         
       
+        
+          
+        
+      
+        
+          
+        
+      
     
     
     
@@ -702,6 +710,48 @@
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user_guide/gl-vb7200be/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    GL-VB7200BE (Velica 7 Hub)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user_guide/gl-vb3600be/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    GL-VB3600BE (Velica 7 Node)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
               
             
               
@@ -3565,9 +3615,18 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#for-firmware-v48-and-higher" class="md-nav__link">
+  <a href="#for-firmware-v48" class="md-nav__link">
     <span class="md-ellipsis">
-      Para firmware v4.8 y posteriores
+      Para firmware v4.8
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#for-firmware-v49-and-later" class="md-nav__link">
+    <span class="md-ellipsis">
+      Para firmware v4.9 y posteriores
     </span>
   </a>
   
@@ -7404,9 +7463,18 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#for-firmware-v48-and-higher" class="md-nav__link">
+  <a href="#for-firmware-v48" class="md-nav__link">
     <span class="md-ellipsis">
-      Para firmware v4.8 y posteriores
+      Para firmware v4.8
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#for-firmware-v49-and-later" class="md-nav__link">
+    <span class="md-ellipsis">
+      Para firmware v4.9 y posteriores
     </span>
   </a>
   
@@ -7472,7 +7540,7 @@
 <ol>
 <li>VPN Cascading ya está habilitado. Los dispositivos conectados a su router mediante VPN accederán a Internet a través del servicio VPN de terceros, en lugar de la red ISP del router.</li>
 </ol>
-<h3 id="for-firmware-v48-and-higher">Para firmware v4.8 y posteriores<a class="headerlink" href="#for-firmware-v48-and-higher" title="Permanent link">&para;</a></h3>
+<h3 id="for-firmware-v48">Para firmware v4.8<a class="headerlink" href="#for-firmware-v48" title="Permanent link">&para;</a></h3>
 <ol>
 <li>
 <p>Primero, configure su router como servidor VPN. Se recomienda el protocolo WireGuard por ofrecer mayor velocidad. Consulte <a href="../../interface_guide/wireguard_server/" target="_blank">este enlace</a>.</p>
@@ -7523,6 +7591,55 @@
 <p><img alt="vpn test" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/vpn_cascading/4.8-ipcheck.png" /></p>
 </li>
 </ol>
+<h3 id="for-firmware-v49-and-later">Para firmware v4.9 y posteriores<a class="headerlink" href="#for-firmware-v49-and-later" title="Permanent link">&para;</a></h3>
+<ol>
+<li>
+<p>Primero, configure su router como servidor VPN. Se recomienda el protocolo WireGuard por ofrecer mayor velocidad. Consulte <a href="../../interface_guide/wireguard_server/" target="_blank">este enlace</a>.</p>
+</li>
+<li>
+<p>Exporte un archivo de configuración desde su router y súbalo a un dispositivo cliente, que será el que se conectará al router por VPN.</p>
+</li>
+<li>
+<p>Configure su router como cliente VPN, conectándolo a un servicio VPN de terceros. Se recomienda el protocolo WireGuard por ofrecer mayor velocidad. Consulte <a href="https://docs.gl-inet.com/router/en/4/interface_guide/wireguard_client/">este enlace</a>.</p>
+</li>
+<li>
+<p>Una vez establecida la conexión, <strong>VPN Dashboard</strong> tendrá este aspecto.</p>
+<p>Con los ajustes predeterminados <strong>All Clients</strong> y <strong>All Targets</strong>, la conexión VPN en cascada se activa automáticamente. Los dispositivos conectados a su router mediante VPN accederán a Internet a través del servicio VPN de terceros, en lugar de la red ISP del router.</p>
+<p><img alt="4.9 vpn dashboard" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/vpn_cascading/4.9-vpn-dashboard.png" /></p>
+<p>Puede personalizar las reglas del túnel siguiendo estos pasos.</p>
+<details>
+<summary>Configuración del túnel VPN</summary>
+<p>En VPN Dashboard, haga clic en <strong>Add VPN Tunnel</strong>. El asistente se abrirá a la derecha.</p>
+<p><img alt="add vpn tunnel" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/vpn_cascading/add_vpn_tunnel.png" /></p>
+<p>Seleccione uno o varios perfiles, ajuste su prioridad a la derecha si es necesario y haga clic en <strong>Next</strong>.</p>
+<p><img alt="select profile" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/vpn_cascading/select_profile.png" width="650" /></p>
+<p>Seleccione el origen del tráfico al que se aplicará esta regla. Para habilitar VPN Cascading, seleccione <strong>All Clients</strong>, o bien seleccione <strong>Specified Connection Types</strong> y luego <strong>WireGuard Server</strong>.</p>
+<ul>
+<li>
+<p><strong>All Clients</strong>: incluye todos los dispositivos LAN, los dispositivos de Drop-in Gateway, los dispositivos de la red de invitados y los dispositivos conectados a su router mediante VPN.</p>
+<p>Si quiere que el tráfico de todos los dispositivos use la misma regla de túnel, seleccione <strong>All Clients</strong> y haga clic en <strong>Next</strong>.</p>
+<p><img alt="all clients" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/vpn_cascading/4.9_all_clients.png" width="650" /></p>
+</li>
+<li>
+<p><strong>Specified Connection Types</strong>: le permite especificar los dispositivos conectados al router mediante un método concreto, por ejemplo dispositivos conectados por VPN, para aplicarles esta regla de túnel.</p>
+<p>Si quiere que los clientes VPN de su router apliquen una regla distinta de la de otros dispositivos, seleccione <strong>WireGuard Server</strong> y haga clic en <strong>Next</strong>.</p>
+<p><img alt="specified connection types" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/vpn_cascading/4.9_specified_connection_types.png" width="650" /></p>
+</li>
+</ul>
+<p>Seleccione el destino y haga clic en <strong>Apply</strong>.</p>
+<p><img alt="select target destination" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/vpn_cascading/4.9_select_target_destination.png" width="650" /></p>
+<p>Ejemplo de regla de túnel VPN</p>
+<p><img alt="4.9 vpn dashboard" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/vpn_cascading/4.9-vpn-dashboard.png" /></p>
+</details>
+<p>Si ha creado un nuevo túnel VPN, actívelo en VPN Dashboard. Una vez conectado, el tráfico que coincida con la regla pasará por la VPN de terceros.</p>
+<p><strong>Nota</strong>: Si hay varios túneles activos, este debe tener mayor prioridad que los demás túneles con reglas superpuestas.</p>
+</li>
+<li>
+<p>Compruebe que la regla de destino del túnel incluya <code>whatismyipaddress.com</code>.  <strong>Prueba de conexión</strong>: en un portátil conectado al router mediante VPN, abra un navegador y visite <a href="https://whatismyipaddress.com/" target="_blank">What Is My IP</a> para comprobar su IP pública.</p>
+<p>Si muestra que la dirección IP del portátil está en la región del servidor VPN de terceros, que en este ejemplo es Ballerup, significa que VPN Cascading está funcionando.</p>
+<p><img alt="vpn test" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/vpn_cascading/4.9-ipcheck.png" /></p>
+</li>
+</ol>
 <hr />
 <p>¿Todavía tiene preguntas? Visite nuestro <a href="https://forum.gl-inet.com" target="_blank">Foro de la comunidad</a> o <a href="https://www.gl-inet.com/contacts/" target="_blank">contáctenos</a>.</p>
 
@@ -7549,7 +7666,7 @@
     <span class="md-icon" title="Última actualización">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1-2.1-2M12.5 7v5.2l4 2.4-1 1L11 13V7h1.5M11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2v1.8Z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="20 de octubre de 2026 09:53:39 UTC">20 de octubre de 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="16 de diciembre de 2026 02:24:22 UTC">16 de diciembre de 2026</span>
   </span>
 
     

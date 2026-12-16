@@ -661,6 +661,14 @@
           
         
       
+        
+          
+        
+      
+        
+          
+        
+      
     
     
     
@@ -702,6 +710,48 @@
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user_guide/gl-vb7200be/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    GL-VB7200BE (Velica 7 Hub)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user_guide/gl-vb3600be/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    GL-VB3600BE (Velica 7 Node)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
               
             
               
@@ -3565,9 +3615,18 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#for-firmware-v48-and-higher" class="md-nav__link">
+  <a href="#for-firmware-v48" class="md-nav__link">
     <span class="md-ellipsis">
-      Dla firmware v4.8 i nowszych
+      Dla firmware v4.8
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#for-firmware-v49-and-later" class="md-nav__link">
+    <span class="md-ellipsis">
+      Dla firmware v4.9 i nowszych
     </span>
   </a>
   
@@ -7404,9 +7463,18 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#for-firmware-v48-and-higher" class="md-nav__link">
+  <a href="#for-firmware-v48" class="md-nav__link">
     <span class="md-ellipsis">
-      Dla firmware v4.8 i nowszych
+      Dla firmware v4.8
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#for-firmware-v49-and-later" class="md-nav__link">
+    <span class="md-ellipsis">
+      Dla firmware v4.9 i nowszych
     </span>
   </a>
   
@@ -7472,7 +7540,7 @@
 <p>Kaskadowanie VPN jest włączone. Urządzenia podłączone do routera przez VPN będą uzyskiwać dostęp do Internetu za pośrednictwem usługi VPN innej firmy, zamiast sieci ISP routera.</p>
 </li>
 </ol>
-<h3 id="for-firmware-v48-and-higher">Dla firmware v4.8 i nowszych<a class="headerlink" href="#for-firmware-v48-and-higher" title="Permanent link">&para;</a></h3>
+<h3 id="for-firmware-v48">Dla firmware v4.8<a class="headerlink" href="#for-firmware-v48" title="Permanent link">&para;</a></h3>
 <ol>
 <li>
 <p>Najpierw ustaw router jako serwer VPN. Protokół WireGuard jest zalecany dla większej prędkości. Zapoznaj się z <a href="../../interface_guide/wireguard_server/" target="_blank">tym linkiem</a>.</p>
@@ -7523,6 +7591,55 @@
 <p><img alt="vpn test" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/vpn_cascading/4.8-ipcheck.png" /></p>
 </li>
 </ol>
+<h3 id="for-firmware-v49-and-later">Dla firmware v4.9 i nowszych<a class="headerlink" href="#for-firmware-v49-and-later" title="Permanent link">&para;</a></h3>
+<ol>
+<li>
+<p>Najpierw ustaw router jako serwer VPN. Protokół WireGuard jest zalecany dla większej prędkości. Zapoznaj się z <a href="../../interface_guide/wireguard_server/" target="_blank">tym linkiem</a>.</p>
+</li>
+<li>
+<p>Wyeksportuj plik konfiguracyjny z routera i prześlij go na urządzenie klienckie, które będzie łączyć się z routerem przez VPN.</p>
+</li>
+<li>
+<p>Ustaw router jako klient VPN, łącząc się z usługą VPN innej firmy. Protokół WireGuard jest zalecany dla większej prędkości. Zapoznaj się z <a href="https://docs.gl-inet.com/router/en/4/interface_guide/wireguard_client/">tym linkiem</a>.</p>
+</li>
+<li>
+<p>Po nawiązaniu połączenia strona <strong>VPN Dashboard</strong> będzie wyglądać jak poniżej.</p>
+<p>Przy domyślnych ustawieniach <strong>All Clients</strong> i <strong>All Targets</strong> kaskadowanie VPN włącza się automatycznie. Urządzenia podłączone do routera przez VPN będą uzyskiwać dostęp do Internetu za pośrednictwem usługi VPN innej firmy, zamiast sieci ISP routera.</p>
+<p><img alt="4.9 vpn dashboard" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/vpn_cascading/4.9-vpn-dashboard.png" /></p>
+<p>Reguły tunelu możesz dostosować w następujący sposób.</p>
+<details>
+<summary>Konfiguracja tunelu VPN</summary>
+<p>Na stronie VPN Dashboard kliknij <strong>Add VPN Tunnel</strong>. Po prawej stronie otworzy się kreator.</p>
+<p><img alt="add vpn tunnel" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/vpn_cascading/add_vpn_tunnel.png" /></p>
+<p>Wybierz jeden lub kilka profili, w razie potrzeby dostosuj ich priorytet po prawej stronie i kliknij <strong>Next</strong>.</p>
+<p><img alt="select profile" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/vpn_cascading/select_profile.png" width="650" /></p>
+<p>Wybierz źródło ruchu, do którego ma być zastosowana ta reguła. Aby włączyć kaskadowanie VPN, wybierz <strong>All Clients</strong> lub wybierz <strong>Specified Connection Types</strong>, a następnie <strong>WireGuard Server</strong>.</p>
+<ul>
+<li>
+<p><strong>All Clients</strong>: Obejmuje wszystkie urządzenia LAN, urządzenia z Drop-in Gateway, urządzenia z sieci gościnnej oraz urządzenia podłączone do routera przez VPN.</p>
+<p>Jeśli chcesz, aby ruch ze wszystkich urządzeń stosował tę samą regułę tunelu, wybierz <strong>All Clients</strong> i kliknij <strong>Next</strong>.</p>
+<p><img alt="all clients" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/vpn_cascading/4.9_all_clients.png" width="650" /></p>
+</li>
+<li>
+<p><strong>Specified Connection Types</strong>: Umożliwia określenie tych urządzeń podłączonych do routera przez określoną metodę (np. urządzenia podłączone przez VPN), aby zastosować tę regułę tunelu.</p>
+<p>Jeśli chcesz określić klientów VPN routera, aby zastosowali inną regułę niż inne urządzenia, wybierz <strong>WireGuard Server</strong> i kliknij <strong>Next</strong>.</p>
+<p><img alt="specified connection types" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/vpn_cascading/4.9_specified_connection_types.png" width="650" /></p>
+</li>
+</ul>
+<p>Wybierz miejsce docelowe i kliknij <strong>Apply</strong>.</p>
+<p><img alt="select target destination" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/vpn_cascading/4.9_select_target_destination.png" width="650" /></p>
+<p>Przykład reguły tunelu VPN</p>
+<p><img alt="4.9 vpn dashboard" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/vpn_cascading/4.9-vpn-dashboard.png" /></p>
+</details>
+<p>Jeśli utworzono nowy tunel VPN, aktywuj go na stronie VPN Dashboard. Po nawiązaniu połączenia ruch pasujący do reguły będzie przechodził przez zewnętrzną usługę VPN.</p>
+<p><strong>Uwaga</strong>: Jeśli działa kilka tuneli, nadaj temu tunelowi wyższy priorytet niż pozostałym tunelom z nakładającymi się regułami.</p>
+</li>
+<li>
+<p>Upewnij się, że reguła celu tunelu obejmuje <code>whatismyipaddress.com</code>. <strong>Test połączenia</strong>: Na laptopie podłączonym do routera przez VPN otwórz przeglądarkę i odwiedź <a href="https://whatismyipaddress.com/" target="_blank">What Is My IP</a>, aby sprawdzić jego publiczny adres IP.</p>
+<p>Jeśli pokazuje, że adres IP laptopa znajduje się w regionie serwera VPN innej firmy (którym w tej instrukcji jest Ballerup), oznacza to, że kaskadowanie VPN zaczęło działać.</p>
+<p><img alt="vpn test" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/vpn_cascading/4.9-ipcheck.png" /></p>
+</li>
+</ol>
 <hr />
 <p>Masz jeszcze pytania? Odwiedź nasze <a href="https://forum.gl-inet.com" target="_blank">Forum społecznościowe</a> lub <a href="https://www.gl-inet.com/contacts/" target="_blank">Skontaktuj się z nami</a>.</p>
 
@@ -7549,7 +7666,7 @@
     <span class="md-icon" title="Ostatnia aktualizacja">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1-2.1-2M12.5 7v5.2l4 2.4-1 1L11 13V7h1.5M11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2v1.8Z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="20 października 2026 09:53:39 UTC">20 października 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="16 grudnia 2026 02:24:22 UTC">16 grudnia 2026</span>
   </span>
 
     

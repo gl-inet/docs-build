@@ -661,6 +661,14 @@
           
         
       
+        
+          
+        
+      
+        
+          
+        
+      
     
     
     
@@ -702,6 +710,48 @@
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user_guide/gl-vb7200be/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    GL-VB7200BE (Velica 7 Hub)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user_guide/gl-vb3600be/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    GL-VB3600BE (Velica 7 Node)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
               
             
               
@@ -7426,7 +7476,7 @@
 </ol>
 <p><img alt="manual dns" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/route_vpn_dns_to_server_upstream_dns/manual_dns.png" /></p>
 <ol>
-<li>Ve a <strong>VPN</strong> -&gt; <strong>WireGuard Server</strong> -&gt; pestaña <strong>Configuration</strong> y anota la dirección IPv4, que normalmente es <code>10.0.0.1/24</code> o <code>10.1.0.1/24</code>, según el modelo y la versión del firmware.</li>
+<li>Vaya a <strong>VPN</strong> -&gt; <strong>WireGuard Server</strong> -&gt; pestaña <strong>Configuration</strong> y anote la dirección IPv4, que normalmente es <code>10.0.0.1/24</code> o <code>10.1.0.1/24</code>, según el modelo y la versión del firmware. Anote para el paso 4 la dirección IP sin la longitud del prefijo, por ejemplo <code>10.0.0.1</code>.</li>
 </ol>
 <p><img alt="server ip" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/route_vpn_dns_to_server_upstream_dns/server_ip.png" /></p>
 <ol>
@@ -7443,14 +7493,18 @@
 </ol>
 <p><img alt="start server" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/route_vpn_dns_to_server_upstream_dns/start_server.png" /></p>
 <ol>
-<li>Inicie sesión en el panel de administración web del Slate 7 y vaya a <strong>VPN</strong> -&gt; <strong>WireGuard Client</strong>.</li>
+<li>Slate 7: Desde el firmware v4.9: En el panel de administración web, vaya a <strong>VPN</strong> -&gt; <strong>VPN Client Profile</strong> y seleccione la pestaña <strong>WireGuard</strong> en la esquina superior derecha. En el firmware v4.8 y versiones anteriores, vaya a <strong>VPN</strong> -&gt; <strong>WireGuard Client</strong>.</li>
 </ol>
 <p>Haga clic en <strong>Add Manually</strong> y cargue el perfil editado.</p>
 <p><img alt="upload config" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/route_vpn_dns_to_server_upstream_dns/upload_config.png" /></p>
 <ol>
-<li>Haga clic en el icono de tres puntos para iniciar la conexión VPN. Si el indicador de estado se pone en verde, significa que la conexión VPN se ha establecido correctamente.</li>
-</ol>
+<li>
+<p>Haga clic en los tres puntos y seleccione <strong>Start</strong> para establecer la conexión.</p>
 <p><img alt="start client" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/route_vpn_dns_to_server_upstream_dns/start_client.png" /></p>
+<p>Espere aproximadamente un minuto. Si el indicador de estado se pone verde, la conexión VPN se ha establecido.</p>
+</li>
+</ol>
+<p><img alt="wireguard client connected" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/route_vpn_dns_to_server_upstream_dns/wg_client_connected.png" /></p>
 <h2 id="verify-dns-resolution">Verificar la resolución DNS<a class="headerlink" href="#verify-dns-resolution" title="Permanent link">&para;</a></h2>
 <p>Ejecute el siguiente comando para capturar el tráfico DNS en el cliente VPN. Mostrará que todo el tráfico DNS del cliente VPN va al servidor VPN, es decir, <code>10.0.0.1</code> en este ejemplo.</p>
 <p><img alt="client dns traffic" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/route_vpn_dns_to_server_upstream_dns/client_dns_traffic.png" /></p>
@@ -7482,7 +7536,7 @@
     <span class="md-icon" title="Última actualización">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1-2.1-2M12.5 7v5.2l4 2.4-1 1L11 13V7h1.5M11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2v1.8Z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="20 de octubre de 2026 09:53:39 UTC">20 de octubre de 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="16 de diciembre de 2026 01:49:52 UTC">16 de diciembre de 2026</span>
   </span>
 
     

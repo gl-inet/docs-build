@@ -641,6 +641,14 @@
           
         
       
+        
+          
+        
+      
+        
+          
+        
+      
     
     
     
@@ -682,6 +690,48 @@
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user_guide/gl-vb7200be/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    GL-VB7200BE (Velica 7 Hub)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user_guide/gl-vb3600be/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    GL-VB3600BE (Velica 7 Node)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
               
             
               
@@ -3545,9 +3595,18 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#for-firmware-v48-and-higher" class="md-nav__link">
+  <a href="#for-firmware-v48" class="md-nav__link">
     <span class="md-ellipsis">
-      Voor firmware v4.8 en nieuwer
+      Voor firmware v4.8
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#for-firmware-v49-and-later" class="md-nav__link">
+    <span class="md-ellipsis">
+      Voor firmware v4.9 en nieuwer
     </span>
   </a>
   
@@ -7326,9 +7385,18 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#for-firmware-v48-and-higher" class="md-nav__link">
+  <a href="#for-firmware-v48" class="md-nav__link">
     <span class="md-ellipsis">
-      Voor firmware v4.8 en nieuwer
+      Voor firmware v4.8
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#for-firmware-v49-and-later" class="md-nav__link">
+    <span class="md-ellipsis">
+      Voor firmware v4.9 en nieuwer
     </span>
   </a>
   
@@ -7394,7 +7462,7 @@
 <p>VPN Cascading is ingeschakeld. Apparaten die via VPN met je router zijn verbonden, krijgen via de VPN-service van derden toegang tot internet in plaats van via het ISP-netwerk van de router.</p>
 </li>
 </ol>
-<h3 id="for-firmware-v48-and-higher">Voor firmware v4.8 en nieuwer<a class="headerlink" href="#for-firmware-v48-and-higher" title="Permanent link">&para;</a></h3>
+<h3 id="for-firmware-v48">Voor firmware v4.8<a class="headerlink" href="#for-firmware-v48" title="Permanent link">&para;</a></h3>
 <ol>
 <li>
 <p>Stel je router eerst in als VPN-server. Voor hogere snelheden wordt het WireGuard-protocol aanbevolen. Raadpleeg <a href="../../interface_guide/wireguard_server/" target="_blank">deze handleiding</a>.</p>
@@ -7445,6 +7513,55 @@
 <p><img alt="vpn test" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/vpn_cascading/4.8-ipcheck.png" /></p>
 </li>
 </ol>
+<h3 id="for-firmware-v49-and-later">Voor firmware v4.9 en nieuwer<a class="headerlink" href="#for-firmware-v49-and-later" title="Permanent link">&para;</a></h3>
+<ol>
+<li>
+<p>Stel je router eerst in als VPN-server. Voor hogere snelheden wordt het WireGuard-protocol aanbevolen. Raadpleeg <a href="../../interface_guide/wireguard_server/" target="_blank">deze handleiding</a>.</p>
+</li>
+<li>
+<p>Exporteer een configuratiebestand uit je router en upload het naar een clientapparaat dat via VPN verbinding met de router maakt.</p>
+</li>
+<li>
+<p>Stel je router in als VPN-client die verbinding maakt met een VPN-service van derden. Voor hogere snelheden wordt het WireGuard-protocol aanbevolen. Raadpleeg <a href="https://docs.gl-inet.com/router/en/4/interface_guide/wireguard_client/">deze handleiding</a>.</p>
+</li>
+<li>
+<p>Na verbinding ziet het <strong>VPN Dashboard</strong> er als volgt uit.</p>
+<p>Met de standaardinstellingen <strong>All Clients</strong> en <strong>All Targets</strong> is VPN-cascadering automatisch ingeschakeld. Apparaten die via VPN met je router zijn verbonden, krijgen via de VPN-service van derden toegang tot internet in plaats van via het ISP-netwerk van de router.</p>
+<p><img alt="4.9 vpn dashboard" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/vpn_cascading/4.9-vpn-dashboard.png" /></p>
+<p>Je kunt de tunnelregels als volgt aanpassen.</p>
+<details>
+<summary>VPN-tunnel instellen</summary>
+<p>Klik in het VPN Dashboard op <strong>Add VPN Tunnel</strong>. De wizard verschijnt rechts.</p>
+<p><img alt="add vpn tunnel" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/vpn_cascading/add_vpn_tunnel.png" /></p>
+<p>Selecteer een of meer profielen, wijzig zo nodig rechts de prioriteit en klik op <strong>Next</strong>.</p>
+<p><img alt="select profile" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/vpn_cascading/select_profile.png" width="650" /></p>
+<p>Selecteer de verkeersbron waarop deze regel moet worden toegepast. Selecteer <strong>All Clients</strong> om VPN Cascading in te schakelen, of selecteer <strong>Specified Connection Types</strong> en vervolgens <strong>WireGuard Server</strong>.</p>
+<ul>
+<li>
+<p><strong>All Clients</strong>: omvat alle LAN-apparaten, apparaten van Drop-in Gateway, apparaten van het gastnetwerk en apparaten die via VPN met je router zijn verbonden.</p>
+<p>Als je op het verkeer van alle apparaten dezelfde tunnelregel wilt toepassen, selecteer je <strong>All Clients</strong> en klik je op <strong>Next</strong>.</p>
+<p><img alt="all clients" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/vpn_cascading/4.9_all_clients.png" width="650" /></p>
+</li>
+<li>
+<p><strong>Specified Connection Types</strong>: hiermee kun je apparaten selecteren die via een specifieke methode met de router zijn verbonden, bijvoorbeeld via VPN, en de tunnelregel op deze apparaten toepassen.</p>
+<p>Als je op de VPN-clients van je router een andere regel wilt toepassen dan op andere apparaten, selecteer je <strong>WireGuard Server</strong> en klik je op <strong>Next</strong>.</p>
+<p><img alt="specified connection types" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/vpn_cascading/4.9_specified_connection_types.png" width="650" /></p>
+</li>
+</ul>
+<p>Selecteer de gewenste bestemming en klik op <strong>Apply</strong>.</p>
+<p><img alt="select target destination" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/vpn_cascading/4.9_select_target_destination.png" width="650" /></p>
+<p>Voorbeeld van een VPN-tunnelregel</p>
+<p><img alt="4.9 vpn dashboard" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/vpn_cascading/4.9-vpn-dashboard.png" /></p>
+</details>
+<p>Als je een nieuwe VPN-tunnel hebt gemaakt, activeer je deze in het VPN Dashboard. Na verbinding gaat verkeer dat aan de regel voldoet via de externe VPN-dienst.</p>
+<p><strong>Opmerking</strong>: Geef deze tunnel bij meerdere actieve tunnels een hogere prioriteit dan andere tunnels met overlappende regels.</p>
+</li>
+<li>
+<p>Controleer of de bestemmingsregel van de tunnel <code>whatismyipaddress.com</code> omvat. <strong>Verbindingstest</strong>: open een browser op een laptop die via VPN met de router is verbonden en ga naar <a href="https://whatismyipaddress.com/" target="_blank">What Is My IP</a> om het openbare IP-adres te controleren.</p>
+<p>Als wordt aangegeven dat het IP-adres van de laptop zich in de regio van de VPN-server van derden bevindt, in deze handleiding Ballerup, is VPN Cascading actief.</p>
+<p><img alt="vpn test" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/vpn_cascading/4.9-ipcheck.png" /></p>
+</li>
+</ol>
 <hr />
 <p>Heb je nog vragen? Bezoek ons <a href="https://forum.gl-inet.com" target="_blank">communityforum</a> of <a href="https://www.gl-inet.com/contacts/" target="_blank">neem contact met ons op</a>.</p>
 
@@ -7471,7 +7588,7 @@
     <span class="md-icon" title="Laatst geüpdatet">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1-2.1-2M12.5 7v5.2l4 2.4-1 1L11 13V7h1.5M11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2v1.8Z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="21 oktober 2026 12:05:42 UTC">21 oktober 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="16 december 2026 02:24:22 UTC">16 december 2026</span>
   </span>
 
     
