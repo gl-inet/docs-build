@@ -3299,17 +3299,6 @@
         
       
       
-        <label class="md-nav__link md-nav__link--active" for="__toc">
-          
-  
-  <span class="md-ellipsis">
-    Konfigurera OpenVPN-klient
-  </span>
-  
-
-          <span class="md-nav__icon md-icon"></span>
-        </label>
-      
       <a href="./" class="md-nav__link md-nav__link--active">
         
   
@@ -3319,52 +3308,6 @@
   
 
       </a>
-      
-        
-
-<nav class="md-nav md-nav--secondary" aria-label="Innehållsförteckning">
-  
-  
-  
-    
-  
-  
-    <label class="md-nav__title" for="__toc">
-      <span class="md-nav__icon md-icon"></span>
-      Innehållsförteckning
-    </label>
-    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
-      
-        <li class="md-nav__item">
-  <a href="#1-log-in-to-your-router" class="md-nav__link">
-    <span class="md-ellipsis">
-      1. Logga in på routern
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#2-set-up-vpn-client" class="md-nav__link">
-    <span class="md-ellipsis">
-      2. Konfigurera VPN-klienten
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#3-verify-vpn-connection" class="md-nav__link">
-    <span class="md-ellipsis">
-      3. Verifiera VPN-anslutningen
-    </span>
-  </a>
-  
-</li>
-      
-    </ul>
-  
-</nav>
       
     </li>
   
@@ -7326,41 +7269,6 @@
     
   
   
-    <label class="md-nav__title" for="__toc">
-      <span class="md-nav__icon md-icon"></span>
-      Innehållsförteckning
-    </label>
-    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
-      
-        <li class="md-nav__item">
-  <a href="#1-log-in-to-your-router" class="md-nav__link">
-    <span class="md-ellipsis">
-      1. Logga in på routern
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#2-set-up-vpn-client" class="md-nav__link">
-    <span class="md-ellipsis">
-      2. Konfigurera VPN-klienten
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#3-verify-vpn-connection" class="md-nav__link">
-    <span class="md-ellipsis">
-      3. Verifiera VPN-anslutningen
-    </span>
-  </a>
-  
-</li>
-      
-    </ul>
-  
 </nav>
                   </div>
                 </div>
@@ -7389,68 +7297,71 @@
 <iframe width="560" height="315" src="https://www.youtube.com/embed/04sW3l6_rDM" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
 <hr />
-<p>Kontrollera innan du börjar att du har en aktiv prenumeration hos en VPN-tjänsteleverantör som stöder manuell OpenVPN-konfiguration. Klicka <a href="https://www.gl-inet.com/solutions/vpn/" target="_blank">här</a> för att se vilka OpenVPN-leverantörer som är kompatibla med GL.iNet.</p>
+<p>Kontrollera innan du börjar att du har en aktiv prenumeration hos en VPN-tjänsteleverantör som stöder manuell OpenVPN-konfiguration. Om du är osäker på hur du får tag på konfigurationsfilen kan du följa <a href="../../interface_guide/openvpn_client/#get-configuration-files-from-openvpn-service-providers">de här anvisningarna</a> eller kontakta leverantörens support.</p>
 <p>Följ stegen nedan för att konfigurera en OpenVPN-klient via routerns webbadministrationspanel.</p>
-<h2 id="1-log-in-to-your-router">1. Logga in på routern<a class="headerlink" href="#1-log-in-to-your-router" title="Permanent link">&para;</a></h2>
+<ol>
+<li>
+<p>Logga in på routern.</p>
 <p>Öppna en webbläsare och gå till routerns webbadministrationspanel (standard-IP: 192.168.8.1). Logga in med administratörslösenordet.</p>
 <p><img alt="log in" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/set_up_openvpn_client/router-login.jpeg" /></p>
-<h2 id="2-set-up-vpn-client">2. Konfigurera VPN-klienten<a class="headerlink" href="#2-set-up-vpn-client" title="Permanent link">&para;</a></h2>
+</li>
+<li>
+<p>Gå till <strong>VPN</strong> -&gt; <strong>VPN Client Profile</strong> och välj fliken <strong>OpenVPN</strong> uppe till höger. Om du använder firmware v4.8 eller tidigare går du till <strong>VPN</strong> -&gt; <strong>OpenVPN Client</strong>.</p>
+<p>Om du har en NordVPN-prenumeration klickar du på <strong>NordVPN</strong> för att logga in. Annars klickar du på <strong>Add Manually</strong> för att ladda upp konfigurationsfilerna för OpenVPN.</p>
+<p><img alt="openvpn client initial" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/set_up_openvpn_client/openvpn_client_initial.png" /></p>
 <p>Följ avsnittet för den VPN-tjänsteleverantör som du använder.</p>
 <details>
 <summary>NordVPN</summary>
 <ol>
 <li>
-<p>Gå till <strong>VPN</strong> &gt; <strong>OpenVPN Client</strong> i routerns webbadministrationspanel.</p>
-</li>
-<li>
 <p>Klicka på <strong>NordVPN</strong>.</p>
-<p><img alt="nordvpn" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/set_up_openvpn_client/click-nordvpn.png" /></p>
+<p><img alt="nordvpn 1" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/set_up_openvpn_client/nordvpn1.png" /></p>
 </li>
 <li>
 <p>Ange tjänstens inloggningsuppgifter och klicka sedan på <strong>Save and Continue</strong>.</p>
-<p>Obs! Det är inte kontots e-postadress och lösenord, utan de tjänsteuppgifter som hämtas från NordVPN website -&gt; Nord Dashboard.</p>
-<p><img alt="save and continue" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/set_up_openvpn_client/click-save-and-continue.png" /></p>
+<p>Obs! Använd tjänstens inloggningsuppgifter från NordVPN Dashboard på NordVPN:s webbplats. Använd inte kontots e-postadress och lösenord.</p>
+<p><img alt="nordvpn 2" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/set_up_openvpn_client/nordvpn2.png" /></p>
 </li>
 <li>
-<p>Välj VPN-platserna som du vill ansluta till i dialogrutan och klicka sedan på <strong>Apply</strong>.</p>
-<p><img alt="apply" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/set_up_openvpn_client/nordvpn-servers-click-apply.png" /></p>
+<p>Välj platserna för de VPN-servrar du vill ansluta till och klicka på <strong>Apply</strong>. Då visas en lista med konfigurationsfiler.</p>
+<p><img alt="nordvpn 3" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/set_up_openvpn_client/nordvpn3.png" /></p>
 </li>
 <li>
-<p>Välj VPN-servern som du vill ansluta till, klicka på ikonen med tre punkter och välj <strong>Start</strong>.</p>
-<p><img alt="start" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/set_up_openvpn_client/openvpn-click-start.png" /></p>
+<p>Välj den VPN-server du vill ansluta till, klicka på ikonen med tre punkter till höger och välj <strong>Start</strong>.</p>
+<p><img alt="nordvpn 4" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/set_up_openvpn_client/nordvpn4.png" /></p>
 </li>
 </ol>
 </details>
 <details>
-<summary>Andra VPN-tjänsteleverantörer (t.ex. Surfshark)</summary>
+<summary>Andra OpenVPN-leverantörer</summary>
 <ol>
 <li>
-<p>Gå till <strong>VPN</strong> &gt; <strong>OpenVPN Client</strong> i routerns webbadministrationspanel.</p>
-</li>
-<li>
 <p>Klicka på <strong>Add Manually</strong>.</p>
-<p><img alt="add manually" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/set_up_openvpn_client/openvpn-click-add-manually.png" /></p>
+<p><img alt="add manually 1" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/set_up_openvpn_client/manual1.png" /></p>
 </li>
 <li>
-<p>Ange ett namn. Du kan ange VPN-tjänsteleverantörens namn och sedan klicka på bockikonen.</p>
-<p><img alt="click-check-icon" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/set_up_openvpn_client/click-check-icon.png" /></p>
+<p>En grupp skapas automatiskt i vänster sidofält. Ge gruppen ett beskrivande namn och klicka på bockikonen.</p>
+<p><img alt="add manually 2" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/set_up_openvpn_client/manual2.png" /></p>
 </li>
 <li>
-<p>Kontrollera att du har laddat ned konfigurationsfilen från VPN-tjänsteleverantören och eventuella tjänsteuppgifter.</p>
+<p>Kontrollera att du har laddat ned konfigurationsfilen från VPN-tjänsteleverantören och eventuella tjänsteuppgifter. Om du är osäker på hur du får tag på konfigurationsfilen kan du följa <a href="../../interface_guide/openvpn_client/#get-configuration-files-from-openvpn-service-providers">de här anvisningarna</a> eller kontakta leverantörens support.</p>
 </li>
 <li>
-<p>Ladda upp konfigurationsfilen som du hämtade.</p>
-<p>Ange tjänstens inloggningsuppgifter om de krävs och klicka sedan på <strong>Apply</strong>.</p>
-<p><img alt="apply" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/set_up_openvpn_client/openvpn-click-apply.png" /></p>
+<p>Ladda upp konfigurationsfilen som du hämtade. Ange tjänstens inloggningsuppgifter om de krävs och klicka sedan på <strong>Apply</strong>.</p>
+<p><img alt="add manually 3" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/set_up_openvpn_client/manual3.png" /></p>
 </li>
 <li>
-<p>Klicka på ikonen med tre punkter bredvid VPN-serveradressen och välj <strong>Start</strong>.</p>
-<p><img alt="start" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/set_up_openvpn_client/openvpn-manual-click-start.png" /></p>
+<p>Klicka på ikonen med tre punkter till höger och sedan på <strong>Start</strong> för att ansluta.</p>
+<p><img alt="add manually 4" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/set_up_openvpn_client/manual4.png" /></p>
 </li>
 </ol>
 </details>
-<h2 id="3-verify-vpn-connection">3. Verifiera VPN-anslutningen<a class="headerlink" href="#3-verify-vpn-connection" title="Permanent link">&para;</a></h2>
+</li>
+<li>
+<p>Verifiera VPN-anslutningen.</p>
 <p>Öppna en webbläsare och sök efter din IP-adress och plats. Om de stämmer överens med VPN-serverns IP-adress och plats i stället för internetleverantörens har VPN-anslutningen upprättats.</p>
+</li>
+</ol>
 <hr />
 <p>Har du fortfarande frågor? Besök vårt <a href="https://forum.gl-inet.com" target="_blank">communityforum</a> eller <a href="https://www.gl-inet.com/contacts/" target="_blank">kontakta oss</a>.</p>
 
@@ -7477,7 +7388,7 @@
     <span class="md-icon" title="Senast uppdaterad">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1-2.1-2M12.5 7v5.2l4 2.4-1 1L11 13V7h1.5M11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2v1.8Z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="21 oktober 2026 12:05:42 UTC">21 oktober 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="16 december 2026 23:41:41 UTC">16 december 2026</span>
   </span>
 
     

@@ -7293,32 +7293,39 @@
   <!-- Markdown content -->
   <h1 id="how-to-connect-to-nordvpn-with-a-dedicated-ip-on-glinet-routers">Як підключитися до NordVPN із виділеною IP-адресою на маршрутизаторах GL.iNet?<a class="headerlink" href="#how-to-connect-to-nordvpn-with-a-dedicated-ip-on-glinet-routers" title="Permanent link">&para;</a></h1>
 <p>У цій статті описано налаштування з’єднання NordVPN із виділеною IP-адресою на маршрутизаторах GL.iNet.</p>
-<p>У прикладі використовується GL-AXT1800.</p>
+<p>У прикладі використано Slate AX (GL-AXT1800). Меню можуть дещо відрізнятися залежно від версії прошивки.</p>
 <ol>
 <li>
-<p>Увійдіть у Nord Account і перевірте відомості про виділену IP-адресу. У цьому прикладі призначена IP-адреса — <strong>193.32.211.142</strong>, а сервер — <strong>United Kingdom #1625</strong>.</p>
+<p>Увійдіть у Nord Account і перевірте відомості про виділену IP-адресу.</p>
+<p>У цьому прикладі призначена IP-адреса — <strong>193.32.211.142</strong>, а сервер — <strong>United Kingdom 1625</strong>.</p>
 <p><img alt="Відомості про виділену IP-адресу NordVPN" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/connect_to_nordvpn_dedicated_ip/dedicated_ip_info.png" /></p>
 </li>
 <li>
-<p>Перейдіть на <a href="https://nordvpn.com/ovpn/" target="_blank">https://nordvpn.com/ovpn/</a> і знайдіть файл конфігурації для <strong>United Kingdom #1625</strong>. Завантажте конфігурацію UDP або TCP.</p>
+<p>Перейдіть на <a href="https://nordvpn.com/ovpn/" target="_blank">https://nordvpn.com/ovpn/</a> і знайдіть файл конфігурації для <strong>United Kingdom 1625</strong>. Завантажте конфігурацію UDP або TCP.</p>
 <p><img alt="Завантаження конфігурації виділеної IP-адреси NordVPN" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/connect_to_nordvpn_dedicated_ip/download_dedicated_ip_config.png" /></p>
 </li>
 <li>
 <p>Поверніться до Nord Account, перейдіть до <strong>Manual Setup</strong> і натисніть <strong>Set up NordVPN Manually</strong>, щоб отримати <strong>облікові дані служби</strong>.</p>
 <p><img alt="Ручне налаштування NordVPN" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/connect_to_nordvpn_dedicated_ip/nordvpn_manual_setup.png" /></p>
+<p>Нижче показано облікові дані служби.</p>
 <p><img alt="Облікові дані служби NordVPN" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/connect_to_nordvpn_dedicated_ip/nordvpn_manual_setup_service_credential.png" /></p>
 </li>
 <li>
-<p>Увійдіть у вебпанель адміністрування маршрутизатора та перейдіть до <strong>VPN</strong> &gt; <strong>OpenVPN Client</strong>. Створіть нову групу, завантажте файл конфігурації з кроку 2 та введіть облікові дані служби з кроку 3.</p>
-<p><img alt="Налаштування NordVPN на маршрутизаторі GL.iNet" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/connect_to_nordvpn_dedicated_ip/set_up_nordvpn_on_glinet_router.png" /></p>
-<p>Як показано вище, виявлено дійсний файл конфігурації. Уведіть облікові дані служби NordVPN.</p>
+<p>Увійдіть у вебпанель адміністрування маршрутизатора. Перейдіть до <strong>VPN</strong> -&gt; <strong>VPN Client Profile</strong> і виберіть вкладку <strong>OpenVPN</strong> у верхньому правому куті. У прошивці v4.8 і попередніх версіях перейдіть до <strong>VPN</strong> -&gt; <strong>OpenVPN Client</strong>. Потім натисніть <strong>Add Manually</strong>.</p>
+<p><img alt="Додавання вручну" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/connect_to_nordvpn_dedicated_ip/add_manually.png" /></p>
 </li>
 <li>
-<p>Натисніть значок із трьома крапками праворуч, щоб підключитися. Також можна відкрити <strong>VPN Dashboard</strong>, вибрати файл конфігурації та натиснути <strong>Apply</strong> для встановлення з’єднання.</p>
+<p>На лівій бічній панелі автоматично з’явиться група. Дайте їй описову назву й натисніть значок галочки.</p>
+<p>Завантажте на маршрутизатор файл конфігурації, отриманий на кроці 2, введіть облікові дані служби з кроку 3 й натисніть <strong>Apply</strong>.</p>
+<p><img alt="Завантаження конфігурації" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/connect_to_nordvpn_dedicated_ip/upload_config_to_router.png" /></p>
 </li>
 <li>
-<p>Після підключення перевірте публічну IP-адресу <a href="https://whatismyipaddress.com/" target="_blank">тут</a> та переконайтеся, що вона збігається з виділеною IP-адресою NordVPN.</p>
-<p><img alt="Перевірка IP-адреси після підключення" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/connect_to_nordvpn_dedicated_ip/check_ip_after_connected.png" /></p>
+<p>Щоб підключитися, натисніть значок із трьома крапками праворуч. Перед підключенням можна також перейти до <strong>VPN Dashboard</strong>, вибрати файл конфігурації та налаштувати політику VPN.</p>
+</li>
+<li>
+<p>Коли маршрутизатор підключиться до NordVPN, відкрийте в браузері <a href="https://whatismyipaddress.com/" target="_blank">https://whatismyipaddress.com/</a> або інший сайт для перевірки IP-адреси.</p>
+<p>Якщо показана IP-адреса збігається з виділеною IP-адресою від NordVPN, VPN-з’єднання встановлено успішно.</p>
+<p><img alt="Перевірка IP-адреси" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/connect_to_nordvpn_dedicated_ip/check_ip_after_connected.png" /></p>
 </li>
 </ol>
 <hr />
@@ -7347,7 +7354,7 @@
     <span class="md-icon" title="Востаннє оновлено">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1-2.1-2M12.5 7v5.2l4 2.4-1 1L11 13V7h1.5M11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2v1.8Z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="16 жовтня 2026 р. 09:04:21 UTC">16 жовтня 2026 р.</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="16 грудня 2026 р. 23:41:41 UTC">16 грудня 2026 р.</span>
   </span>
 
     

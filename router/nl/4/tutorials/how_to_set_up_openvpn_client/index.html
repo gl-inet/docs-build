@@ -3299,17 +3299,6 @@
         
       
       
-        <label class="md-nav__link md-nav__link--active" for="__toc">
-          
-  
-  <span class="md-ellipsis">
-    OpenVPN-client instellen
-  </span>
-  
-
-          <span class="md-nav__icon md-icon"></span>
-        </label>
-      
       <a href="./" class="md-nav__link md-nav__link--active">
         
   
@@ -3319,52 +3308,6 @@
   
 
       </a>
-      
-        
-
-<nav class="md-nav md-nav--secondary" aria-label="Inhoudsopgave">
-  
-  
-  
-    
-  
-  
-    <label class="md-nav__title" for="__toc">
-      <span class="md-nav__icon md-icon"></span>
-      Inhoudsopgave
-    </label>
-    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
-      
-        <li class="md-nav__item">
-  <a href="#1-log-in-to-your-router" class="md-nav__link">
-    <span class="md-ellipsis">
-      1. Aanmelden bij je router
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#2-set-up-vpn-client" class="md-nav__link">
-    <span class="md-ellipsis">
-      2. De VPN-client instellen
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#3-verify-vpn-connection" class="md-nav__link">
-    <span class="md-ellipsis">
-      3. De VPN-verbinding controleren
-    </span>
-  </a>
-  
-</li>
-      
-    </ul>
-  
-</nav>
       
     </li>
   
@@ -7326,41 +7269,6 @@
     
   
   
-    <label class="md-nav__title" for="__toc">
-      <span class="md-nav__icon md-icon"></span>
-      Inhoudsopgave
-    </label>
-    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
-      
-        <li class="md-nav__item">
-  <a href="#1-log-in-to-your-router" class="md-nav__link">
-    <span class="md-ellipsis">
-      1. Aanmelden bij je router
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#2-set-up-vpn-client" class="md-nav__link">
-    <span class="md-ellipsis">
-      2. De VPN-client instellen
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#3-verify-vpn-connection" class="md-nav__link">
-    <span class="md-ellipsis">
-      3. De VPN-verbinding controleren
-    </span>
-  </a>
-  
-</li>
-      
-    </ul>
-  
 </nav>
                   </div>
                 </div>
@@ -7389,68 +7297,71 @@
 <iframe width="560" height="315" src="https://www.youtube.com/embed/04sW3l6_rDM" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
 <hr />
-<p>Zorg voordat je begint dat je een actief abonnement hebt bij een VPN-serviceprovider die handmatige OpenVPN-configuratie ondersteunt. Klik <a href="https://www.gl-inet.com/solutions/vpn/" target="_blank">hier</a> voor een overzicht van OpenVPN-providers die compatibel zijn met GL.iNet.</p>
+<p>Zorg voordat je begint dat je een actief abonnement hebt bij een VPN-serviceprovider die handmatige OpenVPN-configuratie ondersteunt. Weet je niet hoe je het configuratiebestand kunt verkrijgen? Raadpleeg dan <a href="../../interface_guide/openvpn_client/#get-configuration-files-from-openvpn-service-providers">deze instructies</a> of neem contact op met de ondersteuning van je VPN-provider.</p>
 <p>Hieronder vind je de stappen om een OpenVPN-client via het webbeheerpaneel van de router in te stellen.</p>
-<h2 id="1-log-in-to-your-router">1. Aanmelden bij je router<a class="headerlink" href="#1-log-in-to-your-router" title="Permanent link">&para;</a></h2>
+<ol>
+<li>
+<p>Meld je aan bij je router.</p>
 <p>Open een webbrowser en ga naar het webbeheerpaneel van de router (standaard-IP-adres: 192.168.8.1). Meld je aan met je beheerderswachtwoord.</p>
 <p><img alt="log in" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/set_up_openvpn_client/router-login.jpeg" /></p>
-<h2 id="2-set-up-vpn-client">2. De VPN-client instellen<a class="headerlink" href="#2-set-up-vpn-client" title="Permanent link">&para;</a></h2>
+</li>
+<li>
+<p>Ga naar <strong>VPN</strong> -&gt; <strong>VPN Client Profile</strong> en selecteer rechtsboven het tabblad <strong>OpenVPN</strong>. Ga bij firmware v4.8 en eerder naar <strong>VPN</strong> -&gt; <strong>OpenVPN Client</strong>.</p>
+<p>Heb je een NordVPN-abonnement, klik dan op <strong>NordVPN</strong> om je aan te melden. Klik anders op <strong>Add Manually</strong> om de OpenVPN-configuratiebestanden te uploaden.</p>
+<p><img alt="openvpn client initial" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/set_up_openvpn_client/openvpn_client_initial.png" /></p>
 <p>Raadpleeg het gedeelte voor de VPN-serviceprovider die je gebruikt.</p>
 <details>
 <summary>NordVPN</summary>
 <ol>
 <li>
-<p>Ga in het webbeheerpaneel van de router naar <strong>VPN</strong> &gt; <strong>OpenVPN Client</strong>.</p>
-</li>
-<li>
 <p>Klik op <strong>NordVPN</strong>.</p>
-<p><img alt="nordvpn" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/set_up_openvpn_client/click-nordvpn.png" /></p>
+<p><img alt="nordvpn 1" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/set_up_openvpn_client/nordvpn1.png" /></p>
 </li>
 <li>
 <p>Voer je serviceaanmeldgegevens in en klik op <strong>Save and Continue</strong>.</p>
-<p>Opmerking: dit zijn niet het e-mailadres en wachtwoord waarmee je je aanmeldt, maar de serviceaanmeldgegevens die je vindt op de NordVPN-website onder Nord Dashboard.</p>
-<p><img alt="save and continue" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/set_up_openvpn_client/click-save-and-continue.png" /></p>
+<p>Opmerking: gebruik de serviceaanmeldgegevens uit je NordVPN Dashboard op de NordVPN-website. Gebruik hiervoor niet het e-mailadres en wachtwoord van je account.</p>
+<p><img alt="nordvpn 2" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/set_up_openvpn_client/nordvpn2.png" /></p>
 </li>
 <li>
-<p>Selecteer in het dialoogvenster de VPN-locaties waarmee je verbinding wilt maken en klik op <strong>Apply</strong>.</p>
-<p><img alt="apply" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/set_up_openvpn_client/nordvpn-servers-click-apply.png" /></p>
+<p>Selecteer de locaties van de VPN-servers waarmee je verbinding wilt maken en klik op <strong>Apply</strong>. Je ziet dan een lijst met configuratiebestanden.</p>
+<p><img alt="nordvpn 3" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/set_up_openvpn_client/nordvpn3.png" /></p>
 </li>
 <li>
-<p>Selecteer de VPN-server waarmee je verbinding wilt maken en klik op het pictogram met drie stippen en vervolgens op <strong>Start</strong>.</p>
-<p><img alt="start" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/set_up_openvpn_client/openvpn-click-start.png" /></p>
+<p>Selecteer de gewenste VPN-server, klik rechts op het pictogram met drie stippen en kies <strong>Start</strong>.</p>
+<p><img alt="nordvpn 4" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/set_up_openvpn_client/nordvpn4.png" /></p>
 </li>
 </ol>
 </details>
 <details>
-<summary>Andere VPN-serviceproviders (bijvoorbeeld Surfshark)</summary>
+<summary>Andere OpenVPN-providers</summary>
 <ol>
 <li>
-<p>Ga in het webbeheerpaneel van de router naar <strong>VPN</strong> &gt; <strong>OpenVPN Client</strong>.</p>
-</li>
-<li>
 <p>Klik op <strong>Add Manually</strong>.</p>
-<p><img alt="add manually" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/set_up_openvpn_client/openvpn-click-add-manually.png" /></p>
+<p><img alt="add manually 1" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/set_up_openvpn_client/manual1.png" /></p>
 </li>
 <li>
-<p>Geef de configuratie een naam. Je kunt de naam van je VPN-serviceprovider invoeren. Klik vervolgens op het vinkje.</p>
-<p><img alt="click-check-icon" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/set_up_openvpn_client/click-check-icon.png" /></p>
+<p>In de linkerzijbalk wordt automatisch een groep gemaakt. Geef de groep een beschrijvende naam en klik op het vinkje.</p>
+<p><img alt="add manually 2" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/set_up_openvpn_client/manual2.png" /></p>
 </li>
 <li>
-<p>Zorg dat je het configuratiebestand van je VPN-serviceprovider en eventuele serviceaanmeldgegevens hebt gedownload.</p>
+<p>Zorg dat je het configuratiebestand van je VPN-serviceprovider en eventuele serviceaanmeldgegevens hebt gedownload. Weet je niet hoe je het configuratiebestand kunt verkrijgen? Raadpleeg dan <a href="../../interface_guide/openvpn_client/#get-configuration-files-from-openvpn-service-providers">deze instructies</a> of neem contact op met de ondersteuning van je VPN-provider.</p>
 </li>
 <li>
-<p>Upload het gedownloade configuratiebestand.</p>
-<p>Voer indien nodig de serviceaanmeldgegevens in en klik op <strong>Apply</strong>.</p>
-<p><img alt="apply" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/set_up_openvpn_client/openvpn-click-apply.png" /></p>
+<p>Upload het gedownloade configuratiebestand. Voer indien nodig de serviceaanmeldgegevens in en klik op <strong>Apply</strong>.</p>
+<p><img alt="add manually 3" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/set_up_openvpn_client/manual3.png" /></p>
 </li>
 <li>
-<p>Klik naast het VPN-serveradres op het pictogram met drie stippen en vervolgens op <strong>Start</strong>.</p>
-<p><img alt="start" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/set_up_openvpn_client/openvpn-manual-click-start.png" /></p>
+<p>Klik rechts op het pictogram met drie stippen en vervolgens op <strong>Start</strong> om verbinding te maken.</p>
+<p><img alt="add manually 4" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/set_up_openvpn_client/manual4.png" /></p>
 </li>
 </ol>
 </details>
-<h2 id="3-verify-vpn-connection">3. De VPN-verbinding controleren<a class="headerlink" href="#3-verify-vpn-connection" title="Permanent link">&para;</a></h2>
+</li>
+<li>
+<p>De VPN-verbinding controleren.</p>
 <p>Open een webbrowser en zoek je IP-adres en locatie op. Als deze overeenkomen met het IP-adres en de locatie van de VPN-server, in plaats van die van je internetprovider, is de VPN-verbinding geslaagd.</p>
+</li>
+</ol>
 <hr />
 <p>Heb je nog vragen? Bezoek ons <a href="https://forum.gl-inet.com" target="_blank">communityforum</a> of <a href="https://www.gl-inet.com/contacts/" target="_blank">neem contact met ons op</a>.</p>
 
@@ -7477,7 +7388,7 @@
     <span class="md-icon" title="Laatst geüpdatet">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1-2.1-2M12.5 7v5.2l4 2.4-1 1L11 13V7h1.5M11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2v1.8Z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="21 oktober 2026 12:05:42 UTC">21 oktober 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="16 december 2026 23:41:41 UTC">16 december 2026</span>
   </span>
 
     

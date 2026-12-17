@@ -7371,32 +7371,39 @@
   <!-- Markdown content -->
   <h1 id="how-to-connect-to-nordvpn-with-a-dedicated-ip-on-glinet-routers">Comment se connecter à NordVPN avec une IP dédiée sur les routeurs GL.iNet ?<a class="headerlink" href="#how-to-connect-to-nordvpn-with-a-dedicated-ip-on-glinet-routers" title="Permanent link">&para;</a></h1>
 <p>Cet article présente les étapes pour configurer une connexion NordVPN avec une IP dédiée sur les routeurs GL.iNet.</p>
-<p>Nous utilisons le GL-AXT1800 comme exemple.</p>
+<p>Les étapes suivantes prennent le Slate AX (GL-AXT1800) comme exemple. Les menus peuvent varier légèrement selon la version du firmware.</p>
 <ol>
 <li>
-<p>Connectez-vous à votre Nord Account et vérifiez les détails de l'IP dédiée. Comme indiqué ci-dessous, l'IP attribuée est <strong>193.32.211.142</strong> et le serveur est <strong>United Kingdom #1625</strong>.</p>
+<p>Connectez-vous à votre compte Nord et vérifiez les détails de l'IP dédiée.</p>
+<p>Comme indiqué ci-dessous, l'IP attribuée est <strong>193.32.211.142</strong> et le serveur est <strong>United Kingdom 1625</strong>.</p>
 <p><img alt="nordvpn dedicated ip info" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/connect_to_nordvpn_dedicated_ip/dedicated_ip_info.png" /></p>
 </li>
 <li>
-<p>Accédez à <a href="https://nordvpn.com/ovpn/">https://nordvpn.com/ovpn/</a> et recherchez le fichier de configuration pour <strong>United Kingdom #1625</strong>. Téléchargez le fichier de configuration UDP ou TCP.</p>
+<p>Accédez à <a href="https://nordvpn.com/ovpn/" target="_blank">https://nordvpn.com/ovpn/</a> et recherchez le fichier de configuration pour <strong>United Kingdom 1625</strong>. Téléchargez le fichier de configuration UDP ou TCP.</p>
 <p><img alt="download nordvpn dedicated ip info" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/connect_to_nordvpn_dedicated_ip/download_dedicated_ip_config.png" /></p>
 </li>
 <li>
-<p>Revenez sur la page de votre Nord Account, allez dans <strong>Manual Setup</strong> et cliquez sur <strong>Set up NordVPN Manually</strong> pour obtenir vos <strong>identifiants de service</strong>.</p>
+<p>Revenez sur la page de votre compte Nord, allez dans <strong>Manual Setup</strong> et cliquez sur <strong>Set up NordVPN Manually</strong> pour obtenir vos <strong>identifiants de service</strong>.</p>
 <p><img alt="nordvpn manual setup" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/connect_to_nordvpn_dedicated_ip/nordvpn_manual_setup.png" /></p>
+<p>Les identifiants de service se présentent comme suit.</p>
 <p><img alt="nordvpn manual setup service credential" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/connect_to_nordvpn_dedicated_ip/nordvpn_manual_setup_service_credential.png" /></p>
 </li>
 <li>
-<p>Connectez-vous au panneau d'administration web de votre routeur, puis allez dans <strong>VPN</strong> &gt; <strong>OpenVPN Client</strong>. Créez un nouveau groupe et téléversez le fichier de configuration téléchargé à l'étape 2, puis saisissez les identifiants de service obtenus à l'étape 3.</p>
-<p><img alt="set up nordvpn on glinet router" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/connect_to_nordvpn_dedicated_ip/set_up_nordvpn_on_glinet_router.png" /></p>
-<p>Comme indiqué ci-dessus, un fichier de configuration valide a été détecté. Saisissez vos identifiants de service NordVPN.</p>
+<p>Connectez-vous au panneau d’administration web de votre routeur. Accédez à <strong>VPN</strong> -&gt; <strong>VPN Client Profile</strong> et sélectionnez l’onglet <strong>OpenVPN</strong> en haut à droite. Avec la version v4.8 du firmware ou une version antérieure, accédez à <strong>VPN</strong> -&gt; <strong>OpenVPN Client</strong>. Cliquez ensuite sur <strong>Add Manually</strong>.</p>
+<p><img alt="Ajout manuel" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/connect_to_nordvpn_dedicated_ip/add_manually.png" /></p>
 </li>
 <li>
-<p>Cliquez sur l'icône à trois points à droite pour vous connecter. Vous pouvez également aller dans <strong>VPN Dashboard</strong>, sélectionner le fichier de configuration et cliquer sur <strong>Apply</strong> pour établir la connexion.</p>
+<p>Un groupe est automatiquement créé dans la barre latérale gauche. Vous pouvez lui donner un nom descriptif. Cliquez ensuite sur la coche.</p>
+<p>Importez le fichier de configuration téléchargé à l’étape 2, saisissez les identifiants de service obtenus à l’étape 3, puis cliquez sur <strong>Apply</strong>.</p>
+<p><img alt="Importation du fichier de configuration" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/connect_to_nordvpn_dedicated_ip/upload_config_to_router.png" /></p>
 </li>
 <li>
-<p>Une fois connecté, vérifiez votre IP publique <a href="https://whatismyipaddress.com/">ici</a> et confirmez qu'elle correspond à votre IP dédiée fournie par NordVPN.</p>
-<p><img alt="check ip after connected" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/connect_to_nordvpn_dedicated_ip/check_ip_after_connected.png" /></p>
+<p>Cliquez sur l’icône à trois points à droite pour vous connecter. Vous pouvez également accéder à <strong>VPN Dashboard</strong>, sélectionner le fichier de configuration et définir votre stratégie VPN avant d’établir la connexion.</p>
+</li>
+<li>
+<p>Une fois le routeur connecté à NordVPN, ouvrez un navigateur et consultez <a href="https://whatismyipaddress.com/" target="_blank">https://whatismyipaddress.com/</a> ou tout autre site permettant de vérifier votre adresse IP.</p>
+<p>Si l’adresse IP affichée correspond à l’adresse IP dédiée que NordVPN vous a attribuée, la connexion VPN est établie.</p>
+<p><img alt="Vérification de l’adresse IP" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/connect_to_nordvpn_dedicated_ip/check_ip_after_connected.png" /></p>
 </li>
 </ol>
 <hr />
@@ -7425,7 +7432,7 @@
     <span class="md-icon" title="Dernière mise à jour">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1-2.1-2M12.5 7v5.2l4 2.4-1 1L11 13V7h1.5M11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2v1.8Z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="20 octobre 2026 09:53:39 UTC">20 octobre 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="16 décembre 2026 23:41:41 UTC">16 décembre 2026</span>
   </span>
 
     

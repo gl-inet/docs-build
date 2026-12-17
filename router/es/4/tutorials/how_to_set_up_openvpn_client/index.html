@@ -3319,17 +3319,6 @@
         
       
       
-        <label class="md-nav__link md-nav__link--active" for="__toc">
-          
-  
-  <span class="md-ellipsis">
-    Configurar cliente OpenVPN
-  </span>
-  
-
-          <span class="md-nav__icon md-icon"></span>
-        </label>
-      
       <a href="./" class="md-nav__link md-nav__link--active">
         
   
@@ -3339,52 +3328,6 @@
   
 
       </a>
-      
-        
-
-<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
-  
-  
-  
-    
-  
-  
-    <label class="md-nav__title" for="__toc">
-      <span class="md-nav__icon md-icon"></span>
-      Tabla de contenidos
-    </label>
-    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
-      
-        <li class="md-nav__item">
-  <a href="#1-log-in-to-your-router" class="md-nav__link">
-    <span class="md-ellipsis">
-      1. Inicie sesión en su router
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#2-set-up-vpn-client" class="md-nav__link">
-    <span class="md-ellipsis">
-      2. Configura el cliente VPN
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#3-verify-vpn-connection" class="md-nav__link">
-    <span class="md-ellipsis">
-      3. Verifica la conexión VPN
-    </span>
-  </a>
-  
-</li>
-      
-    </ul>
-  
-</nav>
       
     </li>
   
@@ -7404,41 +7347,6 @@
     
   
   
-    <label class="md-nav__title" for="__toc">
-      <span class="md-nav__icon md-icon"></span>
-      Tabla de contenidos
-    </label>
-    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
-      
-        <li class="md-nav__item">
-  <a href="#1-log-in-to-your-router" class="md-nav__link">
-    <span class="md-ellipsis">
-      1. Inicie sesión en su router
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#2-set-up-vpn-client" class="md-nav__link">
-    <span class="md-ellipsis">
-      2. Configura el cliente VPN
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#3-verify-vpn-connection" class="md-nav__link">
-    <span class="md-ellipsis">
-      3. Verifica la conexión VPN
-    </span>
-  </a>
-  
-</li>
-      
-    </ul>
-  
 </nav>
                   </div>
                 </div>
@@ -7462,73 +7370,76 @@
 
   <!-- Markdown content -->
   <h1 id="how-to-set-up-openvpn-client-on-glinet-routers">Cómo configurar un cliente OpenVPN en routers GL.iNet<a class="headerlink" href="#how-to-set-up-openvpn-client-on-glinet-routers" title="Permanent link">&para;</a></h1>
-<p>Este tutorial le mostrará cómo configurar un cliente OpenVPN en routers GL.iNet.</p>
+<p>Este tutorial le muestra cómo configurar un cliente OpenVPN en routers GL.iNet.</p>
 <p>Vea este vídeo o siga los pasos que se indican a continuación.</p>
 <iframe width="560" height="315" src="https://www.youtube.com/embed/04sW3l6_rDM" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
 <hr />
-<p>Antes de empezar, asegúrese de tener una suscripción activa con un proveedor de servicios VPN que admita la configuración manual de OpenVPN. Haga clic <a href="https://www.gl-inet.com/solutions/vpn/" target="_blank">aquí</a> para consultar los proveedores OpenVPN compatibles con GL.iNet.</p>
+<p>Antes de empezar, asegúrese de tener una suscripción activa con un proveedor de servicios VPN que admita la configuración manual de OpenVPN. Si no sabe cómo obtener el archivo de configuración, consulte <a href="../../interface_guide/openvpn_client/#get-configuration-files-from-openvpn-service-providers">esta guía</a> o póngase en contacto con el servicio de asistencia de su proveedor.</p>
 <p>A continuación se indican los pasos para configurar un cliente OpenVPN mediante el panel de administración web del router.</p>
-<h2 id="1-log-in-to-your-router">1. Inicie sesión en su router<a class="headerlink" href="#1-log-in-to-your-router" title="Permanent link">&para;</a></h2>
+<ol>
+<li>
+<p>Inicie sesión en su router.</p>
 <p>Abra un navegador web y acceda al panel de administración web del router, con IP predeterminada <code>192.168.8.1</code>. Inicie sesión con su contraseña de administrador.</p>
 <p><img alt="log in" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/set_up_openvpn_client/router-login.jpeg" /></p>
-<h2 id="2-set-up-vpn-client">2. Configura el cliente VPN<a class="headerlink" href="#2-set-up-vpn-client" title="Permanent link">&para;</a></h2>
-<p>Consulte la sección correspondiente al proveedor de servicio VPN que esté utilizando.</p>
+</li>
+<li>
+<p>Vaya a <strong>VPN</strong> -&gt; <strong>VPN Client Profile</strong> y seleccione la pestaña <strong>OpenVPN</strong> en la esquina superior derecha. En la versión v4.8 del firmware y anteriores, vaya a <strong>VPN</strong> -&gt; <strong>OpenVPN Client</strong>.</p>
+<p>Si tiene una suscripción a NordVPN, haga clic en <strong>NordVPN</strong> para iniciar sesión. De lo contrario, haga clic en <strong>Add Manually</strong> para cargar los archivos de configuración de OpenVPN.</p>
+<p><img alt="Vista inicial del cliente OpenVPN" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/set_up_openvpn_client/openvpn_client_initial.png" /></p>
+<p>Siga las instrucciones correspondientes a su proveedor de servicios VPN.</p>
 <details>
 <summary>NordVPN</summary>
 <ol>
 <li>
-<p>En el panel de administración web del router, vaya a <strong>VPN</strong> &gt; <strong>OpenVPN Client</strong>.</p>
-</li>
-<li>
 <p>Haga clic en <strong>NordVPN</strong>.</p>
-<p><img alt="nordvpn" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/set_up_openvpn_client/click-nordvpn.png" /></p>
+<p><img alt="NordVPN 1" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/set_up_openvpn_client/nordvpn1.png" /></p>
 </li>
 <li>
 <p>Introduzca sus credenciales del servicio y haga clic en <strong>Save and Continue</strong>.</p>
-<p>Nota: NO es el correo electrónico ni la contraseña de la cuenta de inicio de sesión, sino las credenciales del servicio obtenidas en el sitio web de NordVPN -&gt; Nord Dashboard.</p>
-<p><img alt="save and continue" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/set_up_openvpn_client/click-save-and-continue.png" /></p>
+<p>Nota: Utilice las credenciales del servicio que encontrará en el panel de control de NordVPN en el sitio web de NordVPN. No utilice la dirección de correo electrónico ni la contraseña de su cuenta.</p>
+<p><img alt="NordVPN 2" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/set_up_openvpn_client/nordvpn2.png" /></p>
 </li>
 <li>
-<p>En el aviso, seleccione las ubicaciones VPN a las que desea conectarse y haga clic en <strong>Apply</strong>.</p>
-<p><img alt="apply" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/set_up_openvpn_client/nordvpn-servers-click-apply.png" /></p>
+<p>Seleccione las ubicaciones de los servidores VPN a los que desea conectarse y haga clic en <strong>Apply</strong>. Aparecerá una lista de archivos de configuración.</p>
+<p><img alt="NordVPN 3" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/set_up_openvpn_client/nordvpn3.png" /></p>
 </li>
 <li>
-<p>Seleccione el servidor VPN al que desea conectarse, haga clic en el icono de tres puntos y luego en <strong>Start</strong>.</p>
-<p><img alt="start" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/set_up_openvpn_client/openvpn-click-start.png" /></p>
+<p>Seleccione el servidor VPN al que desea conectarse, haga clic en el icono de los tres puntos a la derecha y seleccione <strong>Start</strong>.</p>
+<p><img alt="NordVPN 4" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/set_up_openvpn_client/nordvpn4.png" /></p>
 </li>
 </ol>
 </details>
 <details>
-<summary>Otros proveedores de servicios VPN, por ejemplo Surfshark</summary>
+<summary>Otros proveedores de servicios OpenVPN</summary>
 <ol>
 <li>
-<p>En el panel de administración web del router, vaya a <strong>VPN</strong> &gt; <strong>OpenVPN Client</strong>.</p>
-</li>
-<li>
 <p>Haga clic en <strong>Add Manually</strong>.</p>
-<p><img alt="add manually" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/set_up_openvpn_client/openvpn-click-add-manually.png" /></p>
+<p><img alt="Añadir manualmente 1" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/set_up_openvpn_client/manual1.png" /></p>
 </li>
 <li>
-<p>Defina un nombre. Puede introducir el nombre de su proveedor de servicio VPN y luego hacer clic en el icono de verificación.</p>
-<p><img alt="click-check-icon" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/set_up_openvpn_client/click-check-icon.png" /></p>
+<p>Se creará automáticamente un grupo en la barra lateral izquierda. Asígnele un nombre descriptivo y haga clic en el icono de verificación.</p>
+<p><img alt="Añadir manualmente 2" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/set_up_openvpn_client/manual2.png" /></p>
 </li>
 <li>
-<p>Asegúrese de haber descargado el archivo de configuración proporcionado por su proveedor de servicio VPN, así como las credenciales del servicio si las hubiera.</p>
+<p>Asegúrese de haber descargado el archivo de configuración de su proveedor de servicios VPN y las credenciales, si las hay. Si no sabe cómo obtener el archivo de configuración, consulte <a href="../../interface_guide/openvpn_client/#get-configuration-files-from-openvpn-service-providers">esta guía</a> o póngase en contacto con el servicio de asistencia de su proveedor.</p>
 </li>
 <li>
-<p>Cargue el archivo de configuración que descargó.</p>
-<p>Introduzca las credenciales del servicio si es necesario y luego haga clic en <strong>Apply</strong>.</p>
-<p><img alt="apply" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/set_up_openvpn_client/openvpn-click-apply.png" /></p>
+<p>Cargue el archivo de configuración que descargó. Introduzca las credenciales si es necesario y haga clic en <strong>Apply</strong>.</p>
+<p><img alt="Añadir manualmente 3" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/set_up_openvpn_client/manual3.png" /></p>
 </li>
 <li>
-<p>Junto a la dirección del servidor VPN, haga clic en el icono de tres puntos y luego en <strong>Start</strong>.</p>
-<p><img alt="start" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/set_up_openvpn_client/openvpn-manual-click-start.png" /></p>
+<p>Haga clic en el icono de los tres puntos a la derecha y luego en <strong>Start</strong> para establecer la conexión.</p>
+<p><img alt="Añadir manualmente 4" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/set_up_openvpn_client/manual4.png" /></p>
 </li>
 </ol>
 </details>
-<h2 id="3-verify-vpn-connection">3. Verifica la conexión VPN<a class="headerlink" href="#3-verify-vpn-connection" title="Permanent link">&para;</a></h2>
+</li>
+<li>
+<p>Compruebe la conexión VPN.</p>
 <p>Abra un navegador web y busque su dirección IP y su ubicación. Si coinciden con la IP del servidor VPN, en lugar de la IP de su proveedor de servicios de Internet, y con la ubicación del servidor VPN, la conexión VPN se ha establecido correctamente.</p>
+</li>
+</ol>
 <hr />
 <p>¿Todavía tiene preguntas? Visite nuestro <a href="https://forum.gl-inet.com" target="_blank">Foro de la comunidad</a> o <a href="https://www.gl-inet.com/contacts/" target="_blank">contáctenos</a>.</p>
 
@@ -7555,7 +7466,7 @@
     <span class="md-icon" title="Última actualización">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1-2.1-2M12.5 7v5.2l4 2.4-1 1L11 13V7h1.5M11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2v1.8Z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="20 de octubre de 2026 09:53:39 UTC">20 de octubre de 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="16 de diciembre de 2026 23:41:41 UTC">16 de diciembre de 2026</span>
   </span>
 
     

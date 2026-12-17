@@ -3319,17 +3319,6 @@
         
       
       
-        <label class="md-nav__link md-nav__link--active" for="__toc">
-          
-  
-  <span class="md-ellipsis">
-    OpenVPN クライアントの設定
-  </span>
-  
-
-          <span class="md-nav__icon md-icon"></span>
-        </label>
-      
       <a href="./" class="md-nav__link md-nav__link--active">
         
   
@@ -3339,52 +3328,6 @@
   
 
       </a>
-      
-        
-
-<nav class="md-nav md-nav--secondary" aria-label="目次">
-  
-  
-  
-    
-  
-  
-    <label class="md-nav__title" for="__toc">
-      <span class="md-nav__icon md-icon"></span>
-      目次
-    </label>
-    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
-      
-        <li class="md-nav__item">
-  <a href="#1-log-in-to-your-router" class="md-nav__link">
-    <span class="md-ellipsis">
-      1. ルーターにログインする
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#2-set-up-vpn-client" class="md-nav__link">
-    <span class="md-ellipsis">
-      2. VPNクライアントを設定する
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#3-verify-vpn-connection" class="md-nav__link">
-    <span class="md-ellipsis">
-      3. VPN接続を確認する
-    </span>
-  </a>
-  
-</li>
-      
-    </ul>
-  
-</nav>
       
     </li>
   
@@ -7404,41 +7347,6 @@
     
   
   
-    <label class="md-nav__title" for="__toc">
-      <span class="md-nav__icon md-icon"></span>
-      目次
-    </label>
-    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
-      
-        <li class="md-nav__item">
-  <a href="#1-log-in-to-your-router" class="md-nav__link">
-    <span class="md-ellipsis">
-      1. ルーターにログインする
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#2-set-up-vpn-client" class="md-nav__link">
-    <span class="md-ellipsis">
-      2. VPNクライアントを設定する
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#3-verify-vpn-connection" class="md-nav__link">
-    <span class="md-ellipsis">
-      3. VPN接続を確認する
-    </span>
-  </a>
-  
-</li>
-      
-    </ul>
-  
 </nav>
                   </div>
                 </div>
@@ -7467,68 +7375,71 @@
 <iframe width="560" height="315" src="https://www.youtube.com/embed/04sW3l6_rDM" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
 <hr />
-<p>開始前に、OpenVPNの手動設定に対応したVPNサービスプロバイダーの有効な契約があることを確認してください。GL.iNetと互換性のあるOpenVPNプロバイダーは<a href="https://www.gl-inet.com/solutions/vpn/" target="_blank">こちら</a>で確認できます。</p>
+<p>開始前に、OpenVPNの手動設定に対応したVPNサービスプロバイダーとの契約が有効であることを確認してください。設定ファイルの入手方法がわからない場合は、<a href="../../interface_guide/openvpn_client/#get-configuration-files-from-openvpn-service-providers">こちらの手順</a>を参照するか、プロバイダーのサポート窓口にお問い合わせください。</p>
 <p>以下は、ルーターのWeb管理パネルからOpenVPNクライアントを設定する手順です。</p>
-<h2 id="1-log-in-to-your-router">1. ルーターにログインする<a class="headerlink" href="#1-log-in-to-your-router" title="Permanent link">&para;</a></h2>
+<ol>
+<li>
+<p>ルーターにログインします。</p>
 <p>Webブラウザを開き、ルーターのWeb管理パネル（デフォルトIP: 192.168.8.1）にアクセスします。管理者パスワードでログインしてください。</p>
 <p><img alt="log in" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/set_up_openvpn_client/router-login.jpeg" /></p>
-<h2 id="2-set-up-vpn-client">2. VPNクライアントを設定する<a class="headerlink" href="#2-set-up-vpn-client" title="Permanent link">&para;</a></h2>
-<p>利用しているVPNサービスプロバイダーに対応するセクションを参照してください。</p>
+</li>
+<li>
+<p><strong>VPN</strong> -&gt; <strong>VPN Client Profile</strong> に移動し、右上の <strong>OpenVPN</strong> タブを選択します。ファームウェア v4.8 以前の場合は、<strong>VPN</strong> -&gt; <strong>OpenVPN Client</strong> に移動します。</p>
+<p>NordVPNを契約している場合は、<strong>NordVPN</strong> をクリックしてログインします。それ以外の場合は、<strong>Add Manually</strong> をクリックしてOpenVPNの設定ファイルをアップロードします。</p>
+<p><img alt="openvpn client initial" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/set_up_openvpn_client/openvpn_client_initial.png" /></p>
+<p>契約しているVPNサービスプロバイダーに応じて、以下の手順に従ってください。</p>
 <details>
 <summary>NordVPN</summary>
 <ol>
 <li>
-<p>ルーターのWeb管理パネルで、<strong>VPN</strong> &gt; <strong>OpenVPN Client</strong> に移動します。</p>
-</li>
-<li>
 <p><strong>NordVPN</strong> をクリックします。</p>
-<p><img alt="nordvpn" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/set_up_openvpn_client/click-nordvpn.png" /></p>
+<p><img alt="nordvpn 1" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/set_up_openvpn_client/nordvpn1.png" /></p>
 </li>
 <li>
 <p>サービス認証情報を入力し、<strong>Save and Continue</strong> をクリックします。</p>
-<p>注: ここで入力するのはログイン用のメールアドレスやパスワードではなく、NordVPNのWebサイト -&gt; Nord Dashboard で取得したサービス認証情報です。</p>
-<p><img alt="save and continue" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/set_up_openvpn_client/click-save-and-continue.png" /></p>
+<p>注：NordVPNのWebサイトの NordVPN Dashboard で取得したサービス認証情報を使用してください。アカウントのメールアドレスとパスワードは使用しないでください。</p>
+<p><img alt="nordvpn 2" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/set_up_openvpn_client/nordvpn2.png" /></p>
 </li>
 <li>
-<p>表示された画面で接続したいVPNロケーションを選択し、<strong>Apply</strong> をクリックします。</p>
-<p><img alt="apply" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/set_up_openvpn_client/nordvpn-servers-click-apply.png" /></p>
+<p>接続先のVPNサーバーの所在地を選択し、<strong>Apply</strong> をクリックします。設定ファイルの一覧が表示されます。</p>
+<p><img alt="nordvpn 3" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/set_up_openvpn_client/nordvpn3.png" /></p>
 </li>
 <li>
-<p>接続したいVPNサーバーを選択し、三点アイコンから <strong>Start</strong> をクリックします。</p>
-<p><img alt="start" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/set_up_openvpn_client/openvpn-click-start.png" /></p>
+<p>接続先のVPNサーバーを選択し、右側の三点アイコンをクリックして <strong>Start</strong> を選択します。</p>
+<p><img alt="nordvpn 4" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/set_up_openvpn_client/nordvpn4.png" /></p>
 </li>
 </ol>
 </details>
 <details>
-<summary>その他のVPNサービスプロバイダー（例: Surfshark）</summary>
+<summary>その他のOpenVPNサービスプロバイダー</summary>
 <ol>
 <li>
-<p>ルーターのWeb管理パネルで、<strong>VPN</strong> &gt; <strong>OpenVPN Client</strong> に移動します。</p>
-</li>
-<li>
 <p><strong>Add Manually</strong> をクリックします。</p>
-<p><img alt="add manually" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/set_up_openvpn_client/openvpn-click-add-manually.png" /></p>
+<p><img alt="add manually 1" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/set_up_openvpn_client/manual1.png" /></p>
 </li>
 <li>
-<p>名前を設定します。VPNサービスプロバイダー名を入力し、チェックアイコンをクリックします。</p>
-<p><img alt="click-check-icon" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/set_up_openvpn_client/click-check-icon.png" /></p>
+<p>左側のサイドバーにグループが自動的に作成されます。グループにわかりやすい名前を付け、チェックマークをクリックします。</p>
+<p><img alt="add manually 2" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/set_up_openvpn_client/manual2.png" /></p>
 </li>
 <li>
-<p>VPNサービスプロバイダーから提供された設定ファイルと、必要に応じてサービス認証情報をダウンロードしてあることを確認します。</p>
+<p>VPNサービスプロバイダーから提供された設定ファイルをダウンロードし、必要な場合は認証情報も取得していることを確認します。設定ファイルの入手方法がわからない場合は、<a href="../../interface_guide/openvpn_client/#get-configuration-files-from-openvpn-service-providers">こちらの手順</a>を参照するか、プロバイダーのサポート窓口にお問い合わせください。</p>
 </li>
 <li>
-<p>ダウンロードした設定ファイルをアップロードします。</p>
-<p>必要に応じてサービス認証情報を入力し、<strong>Apply</strong> をクリックします。</p>
-<p><img alt="apply" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/set_up_openvpn_client/openvpn-click-apply.png" /></p>
+<p>ダウンロードした設定ファイルをアップロードします。必要に応じて認証情報を入力し、<strong>Apply</strong> をクリックします。</p>
+<p><img alt="add manually 3" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/set_up_openvpn_client/manual3.png" /></p>
 </li>
 <li>
-<p>VPNサーバーアドレスの横にある三点アイコンをクリックし、<strong>Start</strong> を選択します。</p>
-<p><img alt="start" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/set_up_openvpn_client/openvpn-manual-click-start.png" /></p>
+<p>右側の三点アイコンをクリックし、<strong>Start</strong> をクリックして接続を開始します。</p>
+<p><img alt="add manually 4" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/set_up_openvpn_client/manual4.png" /></p>
 </li>
 </ol>
 </details>
-<h2 id="3-verify-vpn-connection">3. VPN接続を確認する<a class="headerlink" href="#3-verify-vpn-connection" title="Permanent link">&para;</a></h2>
-<p>Webブラウザを開き、自分のIPアドレスと所在地を検索します。表示された情報がインターネットサービスプロバイダーのIPと所在地ではなく、VPNサーバーのIPと所在地に一致していれば、VPN接続は成功しています。</p>
+</li>
+<li>
+<p>VPN接続を確認します。</p>
+<p>Webブラウザを開き、自分のIPアドレスと所在地を検索します。表示された情報がインターネットサービスプロバイダーのIPアドレスと所在地ではなく、VPNサーバーのIPアドレスと所在地に一致していれば、VPN接続は成功です。</p>
+</li>
+</ol>
 <hr />
 <p>ご不明な点がある場合は、<a href="https://forum.gl-inet.com" target="_blank">コミュニティフォーラム</a> または <a href="https://www.gl-inet.com/contacts/" target="_blank">お問い合わせ</a> をご利用ください。</p>
 
@@ -7555,7 +7466,7 @@
     <span class="md-icon" title="最終更新日">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1-2.1-2M12.5 7v5.2l4 2.4-1 1L11 13V7h1.5M11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2v1.8Z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年10月22日 08:15:38 UTC">2026年10月22日</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年12月16日 23:41:41 UTC">2026年12月16日</span>
   </span>
 
     
