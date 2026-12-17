@@ -2704,11 +2704,11 @@
   
   
     <li class="md-nav__item">
-      <a href="../../faq/use_camera_passthrough_for_remote_meetings/" class="md-nav__link">
+      <a href="../../faq/use_camera_forwarding_for_remote_meetings/" class="md-nav__link">
         
   
   <span class="md-ellipsis">
-    Kamera für Remote-Meetings durchschleifen
+    Kamera für Remote-Meetings weiterleiten
   </span>
   
 
@@ -4132,8 +4132,8 @@
 <p>Wenn Geräte wie Computer, Laptops oder Spielkonsolen mit einem Display verbunden werden, lesen sie im Allgemeinen automatisch die EDID aus, um passende Anzeigeparameter festzulegen. Dadurch werden Probleme wie unscharfe Bilder oder Flackern vermieden und eine klare, stabile Darstellung erreicht.</p>
 <p>Die EDID-Einstellungen in GL.iNet KVM dienen dazu, automatisch die optimalen Parameter des Displays abzustimmen. Wenn ein GL.iNet KVM mit dem gesteuerten Gerät verbunden ist, kann es durch Auslesen der EDID des Displays die Anzeigeausgabe automatisch anpassen, um das beste Bild darzustellen.</p>
 <h2 id="preset-edid">Voreingestellte EDID<a class="headerlink" href="#preset-edid" title="Permanent link">&para;</a></h2>
-<p>Navigieren Sie in der GL.iNet KVM-Konsole zu <strong>Settings</strong> -&gt; <strong>Video</strong> -&gt; <strong>EDID</strong>. Dort gibt es einige voreingestellte EDID-Einstellungen.</p>
-<p><img alt="edid preset" class="glboxshadow" src="https://static.gl-inet.com/docs/kvm/tutorials/edid/edid_preset.jpg" /></p>
+<p>Navigieren Sie in der GL.iNet KVM-Konsole zu <strong>Session</strong> -&gt; <strong>Video</strong> -&gt; <strong>EDID</strong> (bei Comet Q, <strong>Settings</strong> -&gt; <strong>Video</strong> -&gt; <strong>EDID</strong>). Dort gibt es einige voreingestellte EDID-Einstellungen.</p>
+<p><img alt="edid preset" class="glboxshadow" src="https://static.gl-inet.com/docs/kvm/tutorials/edid/edid_preset.png" /></p>
 <p><strong>Die Standard-EDID von GL.iNet KVM ist bereits für die meisten Szenarien geeignet und muss normalerweise nicht geändert werden</strong>.</p>
 <p>In besonderen Situationen, z. B. zum Konfigurieren von UEFI/BIOS oder zum Anpassen von Auflösung/Bildwiederholrate, können Sie einen voreingestellten Wert auswählen, z. B. 1920×1280/AUO/60HZ.</p>
 <h2 id="custom-edid">Benutzerdefinierte EDID<a class="headerlink" href="#custom-edid" title="Permanent link">&para;</a></h2>
@@ -4147,15 +4147,15 @@
 <p>Suchen Sie <a href="https://github.com/linuxhw/EDID" target="_blank">hier</a> eine passende EDID und kopieren Sie sie.</p>
 </li>
 <li>
-<p>Melden Sie sich an der GL.iNet KVM-Konsole an und navigieren Sie zu <strong>Settings</strong> -&gt; <strong>EDID</strong>. Wechseln Sie in den Modus <strong>Customize</strong>, fügen Sie die Parameter in das Eingabefeld ein und klicken Sie auf <strong>Set Custom</strong>, um die Einstellungen anzuwenden.</p>
+<p>Melden Sie sich an der GL.iNet KVM-Konsole an und navigieren Sie zu <strong>Session</strong> -&gt; <strong>Video</strong> -&gt; <strong>EDID</strong> (bei Comet Q, <strong>Settings</strong> -&gt; <strong>Video</strong> -&gt; <strong>EDID</strong>). Wechseln Sie in den Modus <strong>Customize</strong>, fügen Sie die Parameter in das Eingabefeld ein und klicken Sie auf <strong>Set Custom</strong>, um die Einstellungen anzuwenden.</p>
 <p><img alt="edid customize" class="glboxshadow" src="https://static.gl-inet.com/docs/kvm/tutorials/edid/edid_customize.png" /></p>
 </li>
 </ol>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <ol>
-<li>Die Auflösung darf 2560×1440@60Hz nicht überschreiten. Eine Auflösung von 2560×1600@60Hz wird beispielsweise nicht unterstützt.</li>
-<li>Die maximal unterstützte Bildwiederholrate beträgt 60Hz. Für Auflösungen über 1920x1080 wird eine Bildrate von 60FPS oder niedriger empfohlen.</li>
+<li>Die Auflösung darf 3840×2160@30Hz nicht überschreiten.</li>
+<li>Die maximal unterstützte Bildwiederholrate beträgt 120Hz bei 1920×1080. Stellen Sie dafür die Bildwiederholrate auf dem gesteuerten System manuell auf 120Hz ein. Für Auflösungen über 1920×1080 wird eine Bildrate von 60 FPS oder niedriger empfohlen.</li>
 <li>Vermeiden Sie interlaced Auflösungen, da dies zu einer fehlerhaften Bildanzeige führen kann.</li>
 <li>Der eingegebene EDID-Codeblock darf höchstens zwei Blöcke umfassen.</li>
 <li>Grundlegende Audiounterstützung ist erforderlich. Andernfalls ist die Soundkarte auf dem gesteuerten Gerät möglicherweise nicht auswählbar, was zu fehlendem Ton führt.</li>
@@ -4172,7 +4172,7 @@
   <small>
     
       Letztes Update:
-      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="21. Oktober 2026 10:12:39 UTC">21. Oktober 2026</span>
+      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="16. Dezember 2026 23:52:23 UTC">16. Dezember 2026</span>
       
     
   </small>

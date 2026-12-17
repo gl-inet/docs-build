@@ -2572,11 +2572,11 @@
   
   
     <li class="md-nav__item">
-      <a href="../../faq/use_camera_passthrough_for_remote_meetings/" class="md-nav__link">
+      <a href="../../faq/use_camera_forwarding_for_remote_meetings/" class="md-nav__link">
         
   
   <span class="md-ellipsis">
-    リモート会議でカメラパススルーを使う
+    リモート会議でカメラ映像の転送を使う
   </span>
   
 
@@ -4000,8 +4000,8 @@
 <p>一般的に、コンピューター、ラップトップ、ゲーム機などのデバイスがディスプレイに接続されると、自動的に EDID を読み取って適切な表示パラメーターを設定し、ぼやけた画像やちらつきなどの問題を回避し、鮮明で安定した視覚体験をユーザーに提供します。</p>
 <p>GL.iNet KVM の EDID 設定は、ディスプレイの最適なパラメーターを自動的に一致させることを目的としています。 GL.iNet KVM が被制御デバイスに接続されている場合、ディスプレイの EDID を読み取ることで、ディスプレイ出力を自動的に調整して最高の画像を表示できます。</p>
 <h2 id="preset-edid">プリセット EDID<a class="headerlink" href="#preset-edid" title="Permanent link">&para;</a></h2>
-<p>GL.iNet KVM コンソールで、<strong>Settings</strong> -&gt; <strong>Video</strong> -&gt; <strong>EDID</strong> に移動します。いくつかのプリセット EDID 設定があります。</p>
-<p><img alt="edid preset" class="glboxshadow" src="https://static.gl-inet.com/docs/kvm/tutorials/edid/edid_preset.jpg" /></p>
+<p>GL.iNet KVM コンソールで、<strong>Session</strong> -&gt; <strong>Video</strong> -&gt; <strong>EDID</strong>（Comet Q では <strong>Settings</strong> -&gt; <strong>Video</strong> -&gt; <strong>EDID</strong>）に移動します。いくつかのプリセット EDID 設定があります。</p>
+<p><img alt="edid preset" class="glboxshadow" src="https://static.gl-inet.com/docs/kvm/tutorials/edid/edid_preset.png" /></p>
 <p><strong>デフォルトの EDID または GL.iNet KVM はすでにほとんどのシナリオに適しており、通常は変更する必要はありません</strong>。</p>
 <p>UEFI/BIOS の構成や解像度/リフレッシュ レートのカスタマイズなどの特別な状況の場合は、プリセット値（例: 1920×1280/AUO/60HZ）を選択できます。</p>
 <h2 id="custom-edid">カスタム EDID<a class="headerlink" href="#custom-edid" title="Permanent link">&para;</a></h2>
@@ -4015,15 +4015,15 @@
 <p>適切な EDID <a href="https://github.com/linuxhw/EDID" target="_blank">こちら </a> を見つけてコピーします。</p>
 </li>
 <li>
-<p>GL.iNet KVM コンソールにログインし、<strong>Settings</strong> -&gt; <strong>EDID</strong> に移動します。 <strong>Customize</strong> モードに切り替え、パラメータを入力ボックスに貼り付け、<strong>Set Custom</strong> をクリックして設定を適用します。</p>
+<p>GL.iNet KVM コンソールにログインし、<strong>Session</strong> -&gt; <strong>Video</strong> -&gt; <strong>EDID</strong>（Comet Q では <strong>Settings</strong> -&gt; <strong>Video</strong> -&gt; <strong>EDID</strong>）に移動します。 <strong>Customize</strong> モードに切り替え、パラメータを入力ボックスに貼り付け、<strong>Set Custom</strong> をクリックして設定を適用します。</p>
 <p><img alt="edid customize" class="glboxshadow" src="https://static.gl-inet.com/docs/kvm/tutorials/edid/edid_customize.png" /></p>
 </li>
 </ol>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <ol>
-<li>解像度は 2560×1440@60Hz を超えてはなりません。たとえば、2560×1600@60Hz の解像度はサポートされていません。</li>
-<li>サポートされる最大リフレッシュ レートは 60Hz です。 1920x1080 を超える解像度の場合は、60FPS 以下のフレーム レートが推奨されます。</li>
+<li>解像度は 3840×2160@30Hz を超えてはなりません。</li>
+<li>サポートされる最大リフレッシュ レートは 1920×1080 で 120Hz です。このモードを使用するには、被制御デバイスのリフレッシュレートを手動で 120Hz に設定します。1920×1080 を超える解像度の場合は、60 FPS 以下のフレーム レートが推奨されます。</li>
 <li>インターレース解像度を含めないでください。そうしないと、画像が異常に表示されます。</li>
 <li>入力 EDID コード ブロックは 2 を超えてはなりません。</li>
 <li>基本的なオーディオ サポートが必要です。そうしないと、被制御デバイスでサウンド カードが選択できなくなり、音が出なくなる可能性があります。</li>
@@ -4040,7 +4040,7 @@
   <small>
     
       最終更新日:
-      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年10月21日 10:10:04 UTC">2026年10月21日</span>
+      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年12月16日 23:52:23 UTC">2026年12月16日</span>
       
     
   </small>
