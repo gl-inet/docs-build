@@ -3322,6 +3322,20 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#set-up-kvm-as-an-exit-node" class="md-nav__link">
+    Konfiguracja KVM jako węzła wyjściowego
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#set-up-subnet-routes" class="md-nav__link">
+    Konfiguracja tras podsieci
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -3970,6 +3984,20 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#set-up-kvm-as-an-exit-node" class="md-nav__link">
+    Konfiguracja KVM jako węzła wyjściowego
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#set-up-subnet-routes" class="md-nav__link">
+    Konfiguracja tras podsieci
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -4077,6 +4105,87 @@
 <p><img alt="Dostęp zdalny został nawiązany" class="glboxshadow" src="https://static.gl-inet.com/docs/kvm/faq/remote_access_controlled_device_via_tailscale/remote_access_via_tailscale.png" /></p>
 </li>
 </ol>
+<h2 id="set-up-kvm-as-an-exit-node">Konfiguracja KVM jako węzła wyjściowego<a class="headerlink" href="#set-up-kvm-as-an-exit-node" title="Permanent link">&para;</a></h2>
+<p>Podczas uzyskiwania dostępu zdalnego do urządzenia KVM przez Tailscale możesz również skonfigurować je jako <strong>Exit Node</strong> (węzeł wyjściowy), aby kierować ruch internetowy urządzenia sterującego przez sieć urządzenia KVM. Ta konfiguracja nie jest wymagana, jeśli potrzebujesz jedynie dostępu zdalnego do konsoli KVM przez Tailscale.</p>
+<p>Wykonaj poniższe czynności, aby skonfigurować <strong>glkvm</strong> jako węzeł wyjściowy Tailscale. W tym przykładzie urządzeniem sterującym jest laptop.</p>
+<p>Przed rozpoczęciem upewnij się, że urządzenie KVM i laptop są połączone z tą samą siecią Tailscale, a urządzenie KVM ma połączenie z Internetem.</p>
+<ol>
+<li>
+<p>Zaloguj się do konsoli KVM i przejdź do <strong>Apps Center</strong> -&gt; <strong>Tailscale</strong>. Zaznacz pole wyboru <strong>Run</strong> obok <strong>Exit Node</strong>.</p>
+<p><img alt="Włączanie węzła wyjściowego" class="glboxshadow" src="https://static.gl-inet.com/docs/kvm/faq/remote_access_controlled_device_via_tailscale/exit-node-1.png" /></p>
+</li>
+<li>
+<p>Otwórz <a href="https://login.tailscale.com/admin/machines">konsolę administracyjną Tailscale</a> i znajdź urządzenie KVM na liście urządzeń. Pod jego nazwą powinna pojawić się etykieta <strong>Exit Node</strong>.</p>
+<p><img alt="Węzeł wyjściowy na liście urządzeń" class="glboxshadow" src="https://static.gl-inet.com/docs/kvm/faq/remote_access_controlled_device_via_tailscale/exit-node-2.png" /></p>
+<p>Kliknij ikonę z trzema kropkami po prawej stronie i wybierz <strong>Edit exit node</strong>.</p>
+<p><img alt="Edycja węzła wyjściowego" class="glboxshadow" src="https://static.gl-inet.com/docs/kvm/faq/remote_access_controlled_device_via_tailscale/exit-node-3.png" /></p>
+<p>Zaznacz <strong>Allow exit node routing for glkvm</strong>, a następnie kliknij <strong>Save</strong>.</p>
+<p><img alt="Zezwalanie na routing przez węzeł wyjściowy" class="glboxshadow" src="https://static.gl-inet.com/docs/kvm/faq/remote_access_controlled_device_via_tailscale/exit-node-4.png" /></p>
+<p>Po zastosowaniu zmian etykieta <strong>Exit Node</strong> pod nazwą urządzenia <strong>glkvm</strong> zmieni kolor na niebieski.</p>
+<p><img alt="Zatwierdzony węzeł wyjściowy" class="glboxshadow" src="https://static.gl-inet.com/docs/kvm/faq/remote_access_controlled_device_via_tailscale/exit-node-5.png" /></p>
+</li>
+<li>
+<p>Wybierz glkvm jako węzeł wyjściowy dla laptopa.</p>
+<p>Uruchom Tailscale na laptopie. Ikona Tailscale pojawi się w zasobniku systemowym w prawym dolnym rogu ekranu.</p>
+<p>Kliknij tę ikonę prawym przyciskiem myszy, kliknij <strong>Exit nodes</strong> i wybierz glkvm.</p>
+<p><img alt="Wybór węzła wyjściowego" class="glboxshadow" src="https://static.gl-inet.cn/docs/router/4/features/debrick/exit-node-6.png" width="500" /></p>
+<p>Od tej chwili cały ruch internetowy z laptopa będzie przechodzić przez glkvm.</p>
+</li>
+<li>
+<p>Sprawdź łączność.</p>
+<ol>
+<li>
+<p>Na laptopie otwórz przeglądarkę i przejdź do strony <a href="https://ipcheck.ing/">ipcheck.ing</a> lub innej witryny do sprawdzania adresu IP. Strona wyświetli publiczny adres IP węzła wyjściowego Tailscale, co potwierdzi, że laptop uzyskuje dostęp do Internetu przez ten węzeł (w tym przykładzie glkvm znajduje się w Hongkongu).</p>
+<p><img alt="Sprawdzanie adresu IP węzła wyjściowego" class="glboxshadow" src="https://static.gl-inet.cn/docs/router/4/features/debrick/test-connectivity-1.png" width="600" /></p>
+</li>
+<li>
+<p>Naciśnij <code>Win+R</code>, wpisz <code>cmd</code> i naciśnij Enter, aby otworzyć wiersz polecenia. Następnie uruchom polecenie <code>tracert google.com</code>, aby prześledzić trasę do Google. W tym przykładzie pierwszym przeskokiem jest glkvm, co wskazuje, że ruch testowy przechodzi przez węzeł wyjściowy KVM.</p>
+<p><img alt="Sprawdzanie trasy połączenia" class="glboxshadow" src="https://static.gl-inet.cn/docs/router/4/features/debrick/test-connectivity-2.png" /></p>
+</li>
+<li>
+<p>Odłącz węzeł wyjściowy, aby przeprowadzić test porównawczy.</p>
+<p>Kliknij prawym przyciskiem myszy ikonę Tailscale w zasobniku systemowym w prawym dolnym rogu ekranu, kliknij <strong>Exit nodes</strong> i wybierz <strong>None</strong>, aby przestać korzystać z węzła wyjściowego.</p>
+<p><img alt="Odłączanie węzła wyjściowego" class="glboxshadow" src="https://static.gl-inet.cn/docs/router/4/features/debrick/test-connectivity-3.png" width="500" /></p>
+<p>Otwórz nową kartę przeglądarki i przejdź do strony <a href="https://ipcheck.ing/">ipcheck.ing</a> lub innej usługi do sprawdzania adresu IP. Strona wyświetli teraz publiczny adres IP Twojego lokalnego połączenia, co potwierdzi, że laptop uzyskuje dostęp do Internetu przez to połączenie zamiast przez węzeł wyjściowy (w tym przykładzie w Bogocie).</p>
+<p><img alt="Sprawdzanie lokalnego publicznego adresu IP" class="glboxshadow" src="https://static.gl-inet.cn/docs/router/4/features/debrick/test-connectivity-4.png" width="600" /></p>
+</li>
+</ol>
+</li>
+</ol>
+<p>Więcej informacji znajdziesz w dokumentacji <a href="https://tailscale.com/docs/features/exit-nodes">Węzły wyjściowe (kierowanie całego ruchu)</a>.</p>
+<details class="note">
+<summary>Co zrobić, jeśli po wybraniu KVM jako węzła wyjściowego nie mam dostępu do Internetu?</summary>
+<p>Jeśli po wybraniu urządzenia KVM jako węzła wyjściowego strony internetowe się nie wczytują, przyczyną może być problem z rozwiązywaniem nazw DNS.</p>
+<p>Otwórz aplikację Tailscale na laptopie, przejdź do <strong>Settings</strong> i wyłącz <strong>Tailscale DNS</strong>.</p>
+<p><img alt="Ustawienia Tailscale DNS" class="glboxshadow" src="https://static.gl-inet.com/docs/kvm/faq/remote_access_controlled_device_via_tailscale/tailscale-settings-2.png" /></p>
+<p>Spróbuj ponownie otworzyć stronę internetową. Wyłączenie <strong>Tailscale DNS</strong> nie wyłącza węzła wyjściowego.</p>
+</details>
+<h2 id="set-up-subnet-routes">Konfiguracja tras podsieci<a class="headerlink" href="#set-up-subnet-routes" title="Permanent link">&para;</a></h2>
+<p>Podczas uzyskiwania dostępu zdalnego do urządzenia KVM przez Tailscale możesz również włączyć <strong>Subnet Routes</strong> (trasy podsieci), aby uzyskać dostęp do innych urządzeń w sieci lokalnej urządzenia KVM, nawet jeśli nie mają zainstalowanego Tailscale. Ta konfiguracja nie jest wymagana, jeśli potrzebujesz jedynie dostępu zdalnego do konsoli KVM przez Tailscale.</p>
+<p>W tym przykładzie urządzenie KVM jest podłączone do routera Flint 3 (GL-BE9300) w podsieci <code>192.168.8.0/24</code>, a urządzeniem sterującym jest laptop.</p>
+<p>Przed rozpoczęciem upewnij się, że urządzenie KVM i laptop są połączone z tą samą siecią Tailscale.</p>
+<ol>
+<li>
+<p>Zaloguj się do konsoli KVM i przejdź do <strong>Apps Center</strong> -&gt; <strong>Tailscale</strong>. Zaznacz pole wyboru <strong>Run</strong> obok <strong>Subnet Routes</strong>.</p>
+<p><img alt="Włączanie tras podsieci" class="glboxshadow" src="https://static.gl-inet.com/docs/kvm/faq/remote_access_controlled_device_via_tailscale/subnet-1.png" /></p>
+<p>Sprawdź, czy wyświetlana podsieć odpowiada sieci lokalnej, do której chcesz uzyskać dostęp (w tym przykładzie <code>192.168.8.0/24</code>).</p>
+</li>
+<li>
+<p>Otwórz <a href="https://login.tailscale.com/admin/machines">konsolę administracyjną Tailscale</a> i znajdź urządzenie KVM na liście urządzeń.</p>
+<p><img alt="Urządzenie KVM na liście urządzeń" class="glboxshadow" src="https://static.gl-inet.com/docs/kvm/faq/remote_access_controlled_device_via_tailscale/subnet-2.png" /></p>
+<p>Kliknij ikonę z trzema kropkami po prawej stronie i wybierz <strong>Edit subnet routes</strong>.</p>
+<p><img alt="Edycja tras podsieci" class="glboxshadow" src="https://static.gl-inet.com/docs/kvm/faq/remote_access_controlled_device_via_tailscale/subnet-3.png" /></p>
+<p>Zaznacz podsieć, do której chcesz uzyskać dostęp, a następnie kliknij <strong>Save</strong>, aby ją zatwierdzić.</p>
+<p><img alt="Zatwierdzanie trasy podsieci" class="glboxshadow" src="https://static.gl-inet.com/docs/kvm/faq/remote_access_controlled_device_via_tailscale/subnet-4.png" /></p>
+<p>Po zastosowaniu zmian etykieta <strong>Subnets</strong> pod nazwą urządzenia <strong>glkvm</strong> zmieni kolor na niebieski.</p>
+<p><img alt="Zatwierdzona trasa podsieci" class="glboxshadow" src="https://static.gl-inet.com/docs/kvm/faq/remote_access_controlled_device_via_tailscale/subnet-5.png" /></p>
+</li>
+<li>
+<p>Na laptopie otwórz przeglądarkę i przejdź pod adres <code>http://192.168.8.1</code>. Jeśli wczyta się internetowy panel administracyjny routera Flint 3, oznacza to, że dostęp do routera przez trasę podsieci urządzenia KVM został nawiązany.</p>
+<p>Aby uzyskać dostęp do innych urządzeń w rozgłaszanej podsieci, użyj ich lokalnych adresów IP i odpowiednich portów usług. Urządzenia docelowe muszą zezwalać na dostęp do tych usług.</p>
+<p><img alt="Dostęp do routera przez trasę podsieci" class="glboxshadow" src="https://static.gl-inet.com/docs/kvm/faq/remote_access_controlled_device_via_tailscale/subnet-6.png" /></p>
+</li>
+</ol>
 <hr />
 <p>Masz jeszcze pytania? Odwiedź nasze <a href="https://forum.gl-inet.com" target="_blank">forum społeczności</a> lub <a href="https://www.gl-inet.com/contacts/" target="_blank">skontaktuj się z nami</a>.</p>
 
@@ -4088,7 +4197,7 @@
   <small>
     
       Ostatnia aktualizacja:
-      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="16 października 2026 10:08:55 UTC">16 października 2026</span>
+      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="17 grudnia 2026 14:19:51 UTC">17 grudnia 2026</span>
       
     
   </small>

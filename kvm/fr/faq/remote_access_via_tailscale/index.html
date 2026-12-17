@@ -3322,6 +3322,20 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#set-up-kvm-as-an-exit-node" class="md-nav__link">
+    Configurer le KVM comme nœud de sortie
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#set-up-subnet-routes" class="md-nav__link">
+    Configurer les routes de sous-réseau
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -3970,6 +3984,20 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#set-up-kvm-as-an-exit-node" class="md-nav__link">
+    Configurer le KVM comme nœud de sortie
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#set-up-subnet-routes" class="md-nav__link">
+    Configurer les routes de sous-réseau
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -4077,6 +4105,87 @@
 <p><img alt="Accès à distance établi" class="glboxshadow" src="https://static.gl-inet.com/docs/kvm/faq/remote_access_controlled_device_via_tailscale/remote_access_via_tailscale.png" /></p>
 </li>
 </ol>
+<h2 id="set-up-kvm-as-an-exit-node">Configurer le KVM comme nœud de sortie<a class="headerlink" href="#set-up-kvm-as-an-exit-node" title="Permanent link">&para;</a></h2>
+<p>Lorsque vous accédez à votre KVM à distance via Tailscale, vous pouvez également configurer le KVM comme <strong>nœud de sortie</strong> pour acheminer le trafic Internet de votre appareil de contrôle via le réseau du KVM. Cette configuration n’est pas nécessaire si vous souhaitez uniquement accéder à distance à la console du KVM via Tailscale.</p>
+<p>Suivez les étapes ci-dessous pour configurer <strong>glkvm</strong> comme nœud de sortie Tailscale. Dans cet exemple, nous utilisons un ordinateur portable comme appareil de contrôle.</p>
+<p>Avant de commencer, assurez-vous que votre KVM et votre ordinateur portable sont connectés au même réseau Tailscale et que le KVM est connecté à Internet.</p>
+<ol>
+<li>
+<p>Connectez-vous à la console de votre KVM et accédez à <strong>Apps Center</strong> -&gt; <strong>Tailscale</strong>. Cochez la case <strong>Run</strong> à côté de <strong>Exit Node</strong>.</p>
+<p><img alt="Nœud de sortie 1" class="glboxshadow" src="https://static.gl-inet.com/docs/kvm/faq/remote_access_controlled_device_via_tailscale/exit-node-1.png" /></p>
+</li>
+<li>
+<p>Ouvrez la <a href="https://login.tailscale.com/admin/machines">console d’administration Tailscale</a> et repérez votre KVM dans la liste des appareils. Une étiquette <strong>Exit Node</strong> doit apparaître sous son nom.</p>
+<p><img alt="Nœud de sortie 2" class="glboxshadow" src="https://static.gl-inet.com/docs/kvm/faq/remote_access_controlled_device_via_tailscale/exit-node-2.png" /></p>
+<p>Cliquez sur l’icône à trois points à droite et sélectionnez <strong>Edit exit node</strong>.</p>
+<p><img alt="Nœud de sortie 3" class="glboxshadow" src="https://static.gl-inet.com/docs/kvm/faq/remote_access_controlled_device_via_tailscale/exit-node-3.png" /></p>
+<p>Sélectionnez <strong>Allow exit node routing for glkvm</strong>, puis cliquez sur <strong>Save</strong>.</p>
+<p><img alt="Nœud de sortie 4" class="glboxshadow" src="https://static.gl-inet.com/docs/kvm/faq/remote_access_controlled_device_via_tailscale/exit-node-4.png" /></p>
+<p>Une fois les modifications appliquées, l’étiquette <strong>Exit Node</strong> sous le nom de l’appareil <strong>glkvm</strong> devient bleue.</p>
+<p><img alt="Nœud de sortie 5" class="glboxshadow" src="https://static.gl-inet.com/docs/kvm/faq/remote_access_controlled_device_via_tailscale/exit-node-5.png" /></p>
+</li>
+<li>
+<p>Sélectionnez glkvm comme nœud de sortie pour votre ordinateur portable.</p>
+<p>Lancez Tailscale sur votre ordinateur portable. L’icône Tailscale apparaît dans la zone de notification, en bas à droite.</p>
+<p>Faites un clic droit sur l’icône, cliquez sur <strong>Exit nodes</strong> et sélectionnez glkvm.</p>
+<p><img alt="Nœud de sortie 6" class="glboxshadow" src="https://static.gl-inet.cn/docs/router/4/features/debrick/exit-node-6.png" width="500" /></p>
+<p>Tout le trafic Internet de votre ordinateur portable passe désormais par glkvm.</p>
+</li>
+<li>
+<p>Testez la connectivité.</p>
+<ol>
+<li>
+<p>Sur votre ordinateur portable, ouvrez un navigateur et consultez <a href="https://ipcheck.ing/">ipcheck.ing</a> ou un autre site de vérification d’adresse IP. La page affiche l’adresse IP publique de votre nœud de sortie Tailscale, ce qui confirme que l’ordinateur portable accède à Internet via ce nœud de sortie (glkvm situé à Hong Kong dans cet exemple).</p>
+<p><img alt="Test de connectivité 1" class="glboxshadow" src="https://static.gl-inet.cn/docs/router/4/features/debrick/test-connectivity-1.png" width="600" /></p>
+</li>
+<li>
+<p>Appuyez sur <code>Win+R</code>, saisissez <code>cmd</code>, puis appuyez sur Entrée pour ouvrir l’invite de commandes. Exécutez ensuite <code>tracert google.com</code> pour tracer l’itinéraire vers Google. Dans cet exemple, le premier saut est glkvm, ce qui indique que le trafic de test passe par le nœud de sortie KVM.</p>
+<p><img alt="Test de connectivité 2" class="glboxshadow" src="https://static.gl-inet.cn/docs/router/4/features/debrick/test-connectivity-2.png" /></p>
+</li>
+<li>
+<p>Déconnectez le nœud de sortie pour effectuer un test comparatif.</p>
+<p>Faites un clic droit sur l’icône Tailscale dans la zone de notification, en bas à droite, cliquez sur <strong>Exit nodes</strong> et sélectionnez <strong>None</strong> pour cesser d’utiliser le nœud de sortie.</p>
+<p><img alt="Test de connectivité 3" class="glboxshadow" src="https://static.gl-inet.cn/docs/router/4/features/debrick/test-connectivity-3.png" width="500" /></p>
+<p>Ouvrez un nouvel onglet du navigateur et consultez <a href="https://ipcheck.ing/">ipcheck.ing</a> ou un autre service de vérification d’adresse IP. La page affiche désormais votre adresse IP publique locale, ce qui confirme que votre ordinateur portable accède à Internet via votre connexion locale (à Bogotá dans cet exemple).</p>
+<p><img alt="Test de connectivité 4" class="glboxshadow" src="https://static.gl-inet.cn/docs/router/4/features/debrick/test-connectivity-4.png" width="600" /></p>
+</li>
+</ol>
+</li>
+</ol>
+<p>Pour plus d’informations, consultez <a href="https://tailscale.com/docs/features/exit-nodes">Nœuds de sortie (acheminer tout le trafic)</a>.</p>
+<details class="note">
+<summary>Que faire si je ne peux plus accéder à Internet après avoir sélectionné le KVM comme nœud de sortie ?</summary>
+<p>Si les sites Web ne se chargent plus après avoir sélectionné votre KVM comme nœud de sortie, il peut s’agir d’un problème de résolution DNS.</p>
+<p>Ouvrez l’application Tailscale sur l’ordinateur portable, accédez à <strong>Settings</strong> et désactivez <strong>Tailscale DNS</strong>.</p>
+<p><img alt="Paramètres Tailscale 2" class="glboxshadow" src="https://static.gl-inet.com/docs/kvm/faq/remote_access_controlled_device_via_tailscale/tailscale-settings-2.png" /></p>
+<p>Essayez à nouveau d’ouvrir un site Web. La désactivation de <strong>Tailscale DNS</strong> ne désactive pas le nœud de sortie.</p>
+</details>
+<h2 id="set-up-subnet-routes">Configurer les routes de sous-réseau<a class="headerlink" href="#set-up-subnet-routes" title="Permanent link">&para;</a></h2>
+<p>Lorsque vous accédez à votre KVM à distance via Tailscale, vous pouvez également activer les <strong>routes de sous-réseau</strong> pour accéder à d’autres appareils du réseau local du KVM, même si Tailscale n’y est pas installé. Cette configuration n’est pas nécessaire si vous souhaitez uniquement accéder à distance à la console du KVM via Tailscale.</p>
+<p>Dans cet exemple, le KVM est connecté à un routeur Flint 3 (GL-BE9300) sur le sous-réseau <code>192.168.8.0/24</code>, et nous utilisons un ordinateur portable comme appareil de contrôle.</p>
+<p>Avant de commencer, assurez-vous que votre KVM et votre ordinateur portable sont connectés au même réseau Tailscale.</p>
+<ol>
+<li>
+<p>Connectez-vous à la console de votre KVM et accédez à <strong>Apps Center</strong> -&gt; <strong>Tailscale</strong>. Cochez la case <strong>Run</strong> à côté de <strong>Subnet Routes</strong>.</p>
+<p><img alt="Sous-réseau 1" class="glboxshadow" src="https://static.gl-inet.com/docs/kvm/faq/remote_access_controlled_device_via_tailscale/subnet-1.png" /></p>
+<p>Vérifiez que le sous-réseau affiché correspond au réseau local auquel vous souhaitez accéder (<code>192.168.8.0/24</code> dans cet exemple).</p>
+</li>
+<li>
+<p>Ouvrez la <a href="https://login.tailscale.com/admin/machines">console d’administration Tailscale</a> et repérez votre KVM dans la liste des appareils.</p>
+<p><img alt="Sous-réseau 2" class="glboxshadow" src="https://static.gl-inet.com/docs/kvm/faq/remote_access_controlled_device_via_tailscale/subnet-2.png" /></p>
+<p>Cliquez sur l’icône à trois points à droite et sélectionnez <strong>Edit subnet routes</strong>.</p>
+<p><img alt="Sous-réseau 3" class="glboxshadow" src="https://static.gl-inet.com/docs/kvm/faq/remote_access_controlled_device_via_tailscale/subnet-3.png" /></p>
+<p>Sélectionnez le sous-réseau auquel vous souhaitez accéder, puis cliquez sur <strong>Save</strong> pour l’approuver.</p>
+<p><img alt="Sous-réseau 4" class="glboxshadow" src="https://static.gl-inet.com/docs/kvm/faq/remote_access_controlled_device_via_tailscale/subnet-4.png" /></p>
+<p>Une fois les modifications appliquées, l’étiquette <strong>Subnets</strong> sous le nom de l’appareil <strong>glkvm</strong> devient bleue.</p>
+<p><img alt="Sous-réseau 5" class="glboxshadow" src="https://static.gl-inet.com/docs/kvm/faq/remote_access_controlled_device_via_tailscale/subnet-5.png" /></p>
+</li>
+<li>
+<p>Sur votre ordinateur portable, ouvrez un navigateur et accédez à <code>http://192.168.8.1</code>. Si le panneau d’administration Web du Flint 3 se charge, vous avez bien accédé au routeur via la route de sous-réseau du KVM.</p>
+<p>Pour accéder à d’autres appareils du sous-réseau annoncé, utilisez leurs adresses IP locales et les ports de service appropriés. Les appareils cibles doivent autoriser l’accès à ces services.</p>
+<p><img alt="Sous-réseau 6" class="glboxshadow" src="https://static.gl-inet.com/docs/kvm/faq/remote_access_controlled_device_via_tailscale/subnet-6.png" /></p>
+</li>
+</ol>
 <hr />
 <p>Vous avez d’autres questions ? Consultez notre <a href="https://forum.gl-inet.com" target="_blank">forum communautaire</a> ou <a href="https://www.gl-inet.com/contacts/" target="_blank">contactez-nous</a>.</p>
 
@@ -4088,7 +4197,7 @@
   <small>
     
       Dernière mise à jour:
-      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="16 octobre 2026 09:25:38 UTC">16 octobre 2026</span>
+      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="17 décembre 2026 14:19:51 UTC">17 décembre 2026</span>
       
     
   </small>
