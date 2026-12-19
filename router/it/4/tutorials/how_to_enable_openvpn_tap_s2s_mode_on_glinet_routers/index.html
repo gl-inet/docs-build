@@ -172,6 +172,12 @@
           </li>
         
           <li class="md-select__item">
+            <a href="/router/ko/4/tutorials/how_to_enable_openvpn_tap_s2s_mode_on_glinet_routers/" hreflang="ko" class="md-select__link">
+              한국어
+            </a>
+          </li>
+        
+          <li class="md-select__item">
             <a href="/router/nl/4/tutorials/how_to_enable_openvpn_tap_s2s_mode_on_glinet_routers/" hreflang="nl" class="md-select__link">
               Nederlands
             </a>
@@ -3566,27 +3572,54 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#usage-scenarios" class="md-nav__link">
-    <span class="md-ellipsis">
-      Scenari di utilizzo
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#tap-s2s-vs-tun-mode" class="md-nav__link">
     <span class="md-ellipsis">
-      Modalità TAP-S2S vs TUN
+      Modalità TAP-S2S e TUN
     </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#tutorials" class="md-nav__link">
+  <a href="#prerequisites" class="md-nav__link">
     <span class="md-ellipsis">
-      Tutorial
+      Prerequisiti
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#set-up-openvpn-server" class="md-nav__link">
+    <span class="md-ellipsis">
+      Configurare il server OpenVPN
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#set-up-openvpn-client" class="md-nav__link">
+    <span class="md-ellipsis">
+      Configurare il client OpenVPN
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#verify-the-connection" class="md-nav__link">
+    <span class="md-ellipsis">
+      Verificare la connessione
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#limitations" class="md-nav__link">
+    <span class="md-ellipsis">
+      Limitazioni
     </span>
   </a>
   
@@ -7411,27 +7444,54 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#usage-scenarios" class="md-nav__link">
-    <span class="md-ellipsis">
-      Scenari di utilizzo
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#tap-s2s-vs-tun-mode" class="md-nav__link">
     <span class="md-ellipsis">
-      Modalità TAP-S2S vs TUN
+      Modalità TAP-S2S e TUN
     </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#tutorials" class="md-nav__link">
+  <a href="#prerequisites" class="md-nav__link">
     <span class="md-ellipsis">
-      Tutorial
+      Prerequisiti
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#set-up-openvpn-server" class="md-nav__link">
+    <span class="md-ellipsis">
+      Configurare il server OpenVPN
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#set-up-openvpn-client" class="md-nav__link">
+    <span class="md-ellipsis">
+      Configurare il client OpenVPN
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#verify-the-connection" class="md-nav__link">
+    <span class="md-ellipsis">
+      Verificare la connessione
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#limitations" class="md-nav__link">
+    <span class="md-ellipsis">
+      Limitazioni
     </span>
   </a>
   
@@ -7462,34 +7522,172 @@
 
   <!-- Markdown content -->
   <h1 id="how-to-enable-openvpn-tap-s2s-mode-on-glinet-routers">Come abilitare la modalità OpenVPN TAP-S2S sui router GL.iNet?<a class="headerlink" href="#how-to-enable-openvpn-tap-s2s-mode-on-glinet-routers" title="Permanent link">&para;</a></h1>
-<h2 id="usage-scenarios">Scenari di utilizzo<a class="headerlink" href="#usage-scenarios" title="Permanent link">&para;</a></h2>
-<p>Dopo aver abilitato la modalità TAP-S2S, il dispositivo client OpenVPN può accedere da remoto al dispositivo server OpenVPN e anche il dispositivo server OpenVPN può accedere da remoto al dispositivo client OpenVPN. Lo svantaggio è che, dopo aver abilitato TAP-S2S, le regole VPN impostate sul client OpenVPN non avranno effetto.</p>
-<h2 id="tap-s2s-vs-tun-mode">Modalità TAP-S2S vs TUN<a class="headerlink" href="#tap-s2s-vs-tun-mode" title="Permanent link">&para;</a></h2>
-<p>Topologia di rete</p>
-<p><img alt="tap_s2s_topology" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/tap_s2s_vs_tun/tap_s2s_topology.png" /></p>
-<p><img alt="tun_topology" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/tap_s2s_vs_tun/tun_topology.png" /></p>
-<p>Le modalità TAP-S2S e TUN hanno lo stesso metodo di connessione fisica, ma il loro metodo di connessione logica è diverso. Ecco le differenze:</p>
-<ol>
-<li>Quando i dispositivi sul lato LAN del GL-X3000 accedono al backend di gestione del GL-MT6000, la modalità TAP-S2S non usa un IP virtuale, mentre la modalità TUN sì.</li>
-<li>Quando i dispositivi sul lato LAN del GL-X3000 accedono al backend di gestione del GL-X3000, la modalità TAP-S2S usa un IP virtuale, mentre la modalità TUN no.</li>
-<li>Quando un dispositivo sul lato LAN del GL-X3000 conosce l'indirizzo IP di un dispositivo sul lato LAN del GL-MT6000, la modalità TAP-S2S consente l'accesso remoto diretto, mentre la modalità TUN non consente l'accesso diretto senza abilitare impostazioni aggiuntive.</li>
-<li>In modalità TAP-S2S, il GL-X3000 deve passare attraverso il GL-MT6000 per accedere a Internet, mentre in modalità TUN il GL-X3000 può accedere direttamente a Internet. Pertanto, in modalità TAP-S2S le regole VPN impostate sul GL-X3000 non hanno effetto e devono essere seguite le regole VPN impostate sul GL-MT6000.</li>
-</ol>
-<h2 id="tutorials">Tutorial<a class="headerlink" href="#tutorials" title="Permanent link">&para;</a></h2>
-<p>Per prima cosa, usa un router, supponiamo GL-MT6000, con un IP pubblico per avviare OpenVPN Server, imposta la modalità del dispositivo su <strong>TAP-S2S</strong>, fai clic su Apply e poi su <strong>Export Client Configuration</strong>.</p>
-<p><img alt="tutorials_select_mode" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/tap_s2s_vs_tun/tutorials_select_mode.png" /></p>
-<p><img alt="tutorials_export" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/tap_s2s_vs_tun/tutorials_export.png" /></p>
-<p>Inoltre, usa un router, supponiamo GL-X3000, per aprire OpenVPN Client, importa il file di configurazione scaricato nei passaggi precedenti, fai clic su <strong>Apply</strong> e poi abilita la funzione.</p>
-<p><img alt="tutorials_select_file" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/tap_s2s_vs_tun/tutorials_select_file.png" /></p>
-<p><img alt="tutorials_start" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/tap_s2s_vs_tun/tutorials_start.png" /></p>
-<p>A questo punto, l'indirizzo IP del router GL-X3000 cambierà. Puoi accedere alla dashboard di gestione del GL-MT6000, aprire <strong>Clients</strong> e trovare il nuovo indirizzo IP del GL-X3000.</p>
-<p><img alt="tutorials_new_IP_address" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/tap_s2s_vs_tun/tutorials_new_IP_address.png" /></p>
-<p>Se il GL-MT6000 perde la connessione di rete oppure spegne il server OpenVPN, o se il GL-X3000 spegne il client OpenVPN, l'indirizzo IP del GL-X3000 verrà ripristinato.</p>
-<p>Punti da notare:</p>
+<p>La modalità OpenVPN TAP-S2S (site-to-site) collega le LAN di due router GL.iNet tramite un tunnel OpenVPN.</p>
+<p>TAP-S2S è utile quando devi:</p>
 <ul>
-<li>Entrambi i dispositivi devono essere aggiornati alla versione v4.5, altrimenti non potranno connettersi;</li>
-<li>TAP-S2S funziona solo con Global Proxy Mode e si regolerà automaticamente quando OpenVPN è attivo;</li>
-<li>Dopo aver abilitato questa funzione sul client OpenVPN, non possono essere usate le seguenti funzioni: VPN server, Adguard Home, Parental Control, ZeroTier, Tailscale, Tor, Firewall, Multi-WAN, LAN, DNS, Network Mode, IPv6, MAC Address, Drop-in Gateway, IGMP Snooping e così via.</li>
+<li>Collegare due LAN separate affinché i dispositivi di entrambe possano comunicare tra loro.</li>
+<li>Instradare il traffico Internet dalla LAN del client attraverso il router server.</li>
+</ul>
+<p>In questo tutorial, il <strong>GL-MT6000</strong> funge da router server OpenVPN e il <strong>GL-X3000</strong> da router client OpenVPN.</p>
+<h2 id="tap-s2s-vs-tun-mode">Modalità TAP-S2S e TUN<a class="headerlink" href="#tap-s2s-vs-tun-mode" title="Permanent link">&para;</a></h2>
+<p>In OpenVPN, TAP utilizza un bridge Ethernet di livello 2, mentre TUN utilizza il routing IP di livello 3.</p>
+<p>Le rispettive topologie di rete sono le seguenti:</p>
+<p><img alt="Topologia di rete TAP-S2S" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/tap_s2s_vs_tun/tap_s2s_topology.png" /><br />
+<small>(Topologia di rete TAP-S2S)</small></p>
+<p><img alt="Topologia di rete TUN" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/tap_s2s_vs_tun/tun_topology.png" /><br />
+<small>(Topologia di rete TUN)</small></p>
+<p>La tabella seguente mostra le principali differenze.</p>
+<table>
+<thead>
+<tr>
+<th>Comportamento</th>
+<th>Modalità TAP-S2S</th>
+<th>Modalità TUN</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Accesso al pannello di amministrazione del GL-MT6000 dalla LAN del GL-X3000</td>
+<td>Non utilizza un indirizzo IP virtuale</td>
+<td>Utilizza un indirizzo IP virtuale</td>
+</tr>
+<tr>
+<td>Accesso al pannello di amministrazione del GL-X3000 dalla LAN del GL-X3000</td>
+<td>Utilizza un indirizzo IP virtuale</td>
+<td>Non utilizza un indirizzo IP virtuale</td>
+</tr>
+<tr>
+<td>Accesso dalla LAN del GL-X3000 a un dispositivo nella LAN del GL-MT6000 tramite l'IP del dispositivo di destinazione</td>
+<td>Accesso diretto</td>
+<td>Sono necessari routing o configurazioni aggiuntivi</td>
+</tr>
+<tr>
+<td>Accesso a Internet dalla rete del GL-X3000</td>
+<td>Il traffico passa attraverso il GL-MT6000</td>
+<td>Il traffico utilizza direttamente la connessione Internet del GL-X3000</td>
+</tr>
+<tr>
+<td>Criteri VPN applicati alla rete del client</td>
+<td>Si applicano i criteri del GL-MT6000</td>
+<td>Possono applicarsi i criteri del GL-X3000</td>
+</tr>
+</tbody>
+</table>
+<p>Scegli TAP-S2S se hai bisogno di comunicazione diretta tra le due LAN. Scegli la modalità TUN se hai bisogno di accesso VPN con routing e criteri di rete indipendenti sul lato client.</p>
+<h2 id="prerequisites">Prerequisiti<a class="headerlink" href="#prerequisites" title="Permanent link">&para;</a></h2>
+<p>Prima di iniziare:</p>
+<ul>
+<li>Entrambi i router devono utilizzare il firmware v4.5 o successivo. Per la migliore compatibilità e le correzioni più recenti, aggiorna entrambi i router all'ultimo firmware.</li>
+<li>Il router server deve avere un indirizzo IP pubblico.</li>
+<li>Il router server deve eseguire il server OpenVPN.</li>
+<li>Il router client deve eseguire il client OpenVPN.</li>
+<li>Assicurati che entrambi i router siano connessi a Internet.</li>
+</ul>
+<h2 id="set-up-openvpn-server">Configurare il server OpenVPN<a class="headerlink" href="#set-up-openvpn-server" title="Permanent link">&para;</a></h2>
+<ol>
+<li>
+<p>Accedi al pannello di amministrazione web del GL-MT6000 e vai su <strong>VPN</strong> -&gt; <strong>OpenVPN Server</strong>.</p>
+</li>
+<li>
+<p>Seleziona <strong>TAP-S2S</strong> come modalità del dispositivo, quindi fai clic su <strong>Apply</strong>.</p>
+<p><img alt="Selezione della modalità TAP-S2S" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/tap_s2s_vs_tun/select_mode.png" /></p>
+</li>
+<li>
+<p>Fai clic su <strong>Export Client Configuration</strong> in fondo alla pagina OpenVPN Server.</p>
+<p><img alt="Esportazione della configurazione del client" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/tap_s2s_vs_tun/export_config1.jpg" /></p>
+<p>Nella finestra popup, fai clic su <strong>Export</strong> per scaricare un file di configurazione del client da utilizzare in seguito.</p>
+<p><img alt="Download della configurazione del client" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/tap_s2s_vs_tun/export_config2.jpg" /></p>
+<div class="admonition tip">
+<p class="admonition-title">Suggerimento</p>
+<ol>
+<li>
+<p>L'indirizzo mostrato sopra è l'indirizzo del server utilizzato nella configurazione VPN. Può essere l'indirizzo IP pubblico del server, un dominio DDNS o l'IP WAN attuale.</p>
+</li>
+<li>
+<p>Se l'IP pubblico del server cambia spesso, puoi abilitare DDNS per utilizzare un dominio DDNS come indirizzo del server.</p>
+</li>
+<li>
+<p>Dal firmware v4.8, puoi scegliere l'indirizzo del server tra IP pubblico, dominio DDNS e IP WAN attuale. Quando lo modifichi, l'indirizzo del server nel file di configurazione viene aggiornato contemporaneamente.</p>
+</li>
+</ol>
+</div>
+</li>
+<li>
+<p>Fai clic su <strong>Start</strong> nell'angolo in alto a destra per avviare il server.</p>
+<p><img alt="Avvio del server" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/tap_s2s_vs_tun/server_start.png" /></p>
+</li>
+</ol>
+<h2 id="set-up-openvpn-client">Configurare il client OpenVPN<a class="headerlink" href="#set-up-openvpn-client" title="Permanent link">&para;</a></h2>
+<ol>
+<li>
+<p>Accedi al pannello di amministrazione web del GL-X3000, vai su <strong>VPN</strong> -&gt; <strong>VPN Client Profile</strong> e seleziona la scheda <strong>OpenVPN</strong> nell'angolo in alto a destra. Con il firmware v4.8 e precedenti, vai su <strong>VPN</strong> -&gt; <strong>OpenVPN Client</strong>.</p>
+</li>
+<li>
+<p>Fai clic su <strong>Add Manually</strong>.</p>
+<p><img alt="Aggiunta manuale del client" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/tap_s2s_vs_tun/client_add_manually.png" /></p>
+</li>
+<li>
+<p>Viene creato automaticamente un gruppo nella barra laterale sinistra. Assegna un nome descrittivo al gruppo e fai clic sull'icona con il segno di spunta.</p>
+<p>Carica il file di configurazione nell'area di caricamento a destra.</p>
+<p><img alt="Caricamento della configurazione" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/tap_s2s_vs_tun/upload_config.png" /></p>
+<p>Attendi che il file di configurazione superi la verifica, quindi fai clic su <strong>Apply</strong>.</p>
+<p><img alt="Applicazione della configurazione caricata" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/tap_s2s_vs_tun/upload_config_apply.png" /></p>
+</li>
+<li>
+<p>Il file di configurazione viene caricato su questo router client. Fai clic sull'icona con i tre punti a destra, quindi su <strong>Start</strong> per avviare una connessione.</p>
+<p><img alt="Avvio della connessione" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/tap_s2s_vs_tun/client_start.png" /></p>
+</li>
+</ol>
+<h2 id="verify-the-connection">Verificare la connessione<a class="headerlink" href="#verify-the-connection" title="Permanent link">&para;</a></h2>
+<p>Una volta stabilita la connessione TAP-S2S, la LAN principale del router client viene collegata tramite bridge alla LAN del router server. I dispositivi configurati per ottenere automaticamente un indirizzo IP dovrebbero riceverlo dal server DHCP del router server.</p>
+<p>Puoi verificare la connessione con i seguenti metodi.</p>
+<details class="note">
+<summary>Controllare lo stato della VPN</summary>
+<p>Sul router client, vai su <strong>VPN</strong> -&gt; <strong>VPN Dashboard</strong> e verifica che la connessione OpenVPN sia attiva.</p>
+</details>
+<details class="note">
+<summary>Controllare l'indirizzo IP del router client</summary>
+<p>L'indirizzo IP del router client cambia quando TAP-S2S è connesso. Per trovare il nuovo indirizzo IP, accedi al pannello di amministrazione web del router server e vai su <strong>Clients</strong>.</p>
+<p>Individua il router client e controlla l'indirizzo IP assegnato, come mostrato di seguito.</p>
+<p><img alt="Nuovo indirizzo IP del client" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/tap_s2s_vs_tun/client_new_ip.png" /></p>
+<p>Se si verifica una delle seguenti situazioni, il router client torna allo stato di rete precedente e viene ripristinato il suo indirizzo IP originale.</p>
+<ul>
+<li>Il router server perde la connessione di rete.</li>
+<li>Il server OpenVPN viene disattivato nel pannello di amministrazione web del router server.</li>
+<li>Il client OpenVPN viene disattivato nel pannello di amministrazione web del router client.</li>
+</ul>
+</details>
+<details class="note">
+<summary>Controllare le impostazioni di rete di un dispositivo connesso</summary>
+<p>Su un computer connesso alla LAN principale del router client, controlla l'indirizzo IP, la maschera di sottorete e il gateway predefinito.</p>
+<p>Il computer dovrebbe avere un indirizzo IP nella sottorete LAN del router server e utilizzare l'indirizzo IP LAN del router server come gateway predefinito.</p>
+<p>Se il computer ha ancora un indirizzo della sottorete originale del router client, riconnettilo alla rete o rinnova il lease DHCP.</p>
+</details>
+<details class="note">
+<summary>Testare l'accesso tra i due siti</summary>
+<p>Da un dispositivo connesso alla LAN del router client, accedi a un dispositivo nella LAN del router server utilizzando l'indirizzo IP del dispositivo di destinazione. Ad esempio, apri l'interfaccia web di un NAS o un altro servizio locale disponibile.</p>
+<p>Ripeti il test nella direzione opposta per verificare l'accesso bidirezionale.</p>
+<p>Puoi anche utilizzare <code>ping</code> se il dispositivo di destinazione consente le richieste echo ICMP. Un ping non riuscito, da solo, non indica necessariamente un problema VPN, perché il firewall del dispositivo di destinazione potrebbe bloccare queste richieste.</p>
+</details>
+<h2 id="limitations">Limitazioni<a class="headerlink" href="#limitations" title="Permanent link">&para;</a></h2>
+<p>TAP-S2S supporta solo la modalità <strong>Global Proxy</strong>. I criteri VPN configurati sul router client non si applicano mentre TAP-S2S è abilitato. Il traffico Internet della rete del client segue i criteri VPN configurati sul router server.</p>
+<p>Quando il tunnel OpenVPN viene stabilito in modalità TAP-S2S, le seguenti funzioni non sono disponibili sul router client:</p>
+<ul>
+<li>VPN server</li>
+<li>AdGuard Home</li>
+<li>Parental Control</li>
+<li>ZeroTier</li>
+<li>Tailscale</li>
+<li>Tor</li>
+<li>Firewall</li>
+<li>Multi-WAN</li>
+<li>LAN</li>
+<li>DNS</li>
+<li>Network Mode</li>
+<li>IPv6</li>
+<li>MAC Address</li>
+<li>Drop-in Gateway</li>
+<li>IGMP Snooping</li>
 </ul>
 <hr />
 <p>Hai ancora domande? Visita il nostro <a href="https://forum.gl-inet.com" target="_blank">Community Forum</a> o <a href="https://www.gl-inet.com/contacts/" target="_blank">contattaci</a>.</p>
@@ -7517,7 +7715,7 @@
     <span class="md-icon" title="Ultimo aggiornamento">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1-2.1-2M12.5 7v5.2l4 2.4-1 1L11 13V7h1.5M11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2v1.8Z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="28 ottobre 2026 06:42:10 UTC">28 ottobre 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="19 dicembre 2026 11:13:18 UTC">19 dicembre 2026</span>
   </span>
 
     

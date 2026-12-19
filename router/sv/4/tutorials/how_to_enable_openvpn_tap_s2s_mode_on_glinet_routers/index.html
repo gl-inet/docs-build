@@ -178,6 +178,12 @@
           </li>
         
           <li class="md-select__item">
+            <a href="/router/ko/4/tutorials/how_to_enable_openvpn_tap_s2s_mode_on_glinet_routers/" hreflang="ko" class="md-select__link">
+              한국어
+            </a>
+          </li>
+        
+          <li class="md-select__item">
             <a href="/router/nl/4/tutorials/how_to_enable_openvpn_tap_s2s_mode_on_glinet_routers/" hreflang="nl" class="md-select__link">
               Nederlands
             </a>
@@ -3546,15 +3552,6 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#usage-scenarios" class="md-nav__link">
-    <span class="md-ellipsis">
-      Användningsscenarier
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#tap-s2s-vs-tun-mode" class="md-nav__link">
     <span class="md-ellipsis">
       TAP-S2S jämfört med TUN-läge
@@ -3564,9 +3561,45 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#tutorials" class="md-nav__link">
+  <a href="#prerequisites" class="md-nav__link">
     <span class="md-ellipsis">
-      Guide
+      Förutsättningar
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#set-up-openvpn-server" class="md-nav__link">
+    <span class="md-ellipsis">
+      Konfigurera OpenVPN-servern
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#set-up-openvpn-client" class="md-nav__link">
+    <span class="md-ellipsis">
+      Konfigurera OpenVPN-klienten
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#verify-the-connection" class="md-nav__link">
+    <span class="md-ellipsis">
+      Verifiera anslutningen
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#limitations" class="md-nav__link">
+    <span class="md-ellipsis">
+      Begränsningar
     </span>
   </a>
   
@@ -7333,15 +7366,6 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#usage-scenarios" class="md-nav__link">
-    <span class="md-ellipsis">
-      Användningsscenarier
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#tap-s2s-vs-tun-mode" class="md-nav__link">
     <span class="md-ellipsis">
       TAP-S2S jämfört med TUN-läge
@@ -7351,9 +7375,45 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#tutorials" class="md-nav__link">
+  <a href="#prerequisites" class="md-nav__link">
     <span class="md-ellipsis">
-      Guide
+      Förutsättningar
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#set-up-openvpn-server" class="md-nav__link">
+    <span class="md-ellipsis">
+      Konfigurera OpenVPN-servern
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#set-up-openvpn-client" class="md-nav__link">
+    <span class="md-ellipsis">
+      Konfigurera OpenVPN-klienten
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#verify-the-connection" class="md-nav__link">
+    <span class="md-ellipsis">
+      Verifiera anslutningen
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#limitations" class="md-nav__link">
+    <span class="md-ellipsis">
+      Begränsningar
     </span>
   </a>
   
@@ -7384,34 +7444,172 @@
 
   <!-- Markdown content -->
   <h1 id="how-to-enable-openvpn-tap-s2s-mode-on-glinet-routers">Aktivera OpenVPN TAP-S2S-läge på GL.iNet-routrar<a class="headerlink" href="#how-to-enable-openvpn-tap-s2s-mode-on-glinet-routers" title="Permanent link">&para;</a></h1>
-<h2 id="usage-scenarios">Användningsscenarier<a class="headerlink" href="#usage-scenarios" title="Permanent link">&para;</a></h2>
-<p>När TAP-S2S-läget har aktiverats kan OpenVPN-klientenheten fjärransluta till OpenVPN-serverenheten, och OpenVPN-serverenheten kan även fjärransluta till OpenVPN-klientenheten. Nackdelen är att VPN-reglerna som har angetts av OpenVPN-klienten inte gäller när TAP-S2S-läget har aktiverats.</p>
-<h2 id="tap-s2s-vs-tun-mode">TAP-S2S jämfört med TUN-läge<a class="headerlink" href="#tap-s2s-vs-tun-mode" title="Permanent link">&para;</a></h2>
-<p>Nätverkstopologi</p>
-<p><img alt="tap_s2s_topology" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/tap_s2s_vs_tun/tap_s2s_topology.png" /></p>
-<p><img alt="tun_topology" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/tap_s2s_vs_tun/tun_topology.png" /></p>
-<p>TAP-S2S- och TUN-läget använder samma fysiska anslutningsmetod men olika logiska anslutningsmetoder. Skillnaderna är följande:</p>
-<ol>
-<li>När enheter på GL-X3000-enhetens LAN-sida öppnar administrationsgränssnittet för GL-MT6000 använder TAP-S2S-läget ingen virtuell IP-adress, men TUN-läget gör det.</li>
-<li>När enheter på GL-X3000-enhetens LAN-sida öppnar administrationsgränssnittet för GL-X3000 använder TAP-S2S-läget en virtuell IP-adress, men TUN-läget gör det inte.</li>
-<li>När en enhet på GL-X3000-enhetens LAN-sida känner till IP-adressen för en enhet på GL-MT6000-enhetens LAN-sida tillåter TAP-S2S-läget direkt fjärråtkomst. TUN-läget kan inte ge direkt åtkomst utan ytterligare inställningar.</li>
-<li>I TAP-S2S-läget måste GL-X3000 gå via GL-MT6000 för att komma åt internet, medan GL-X3000 kan komma åt internet direkt i TUN-läget. Därför gäller inte VPN-reglerna som har angetts på GL-X3000 i TAP-S2S-läget. VPN-reglerna på GL-MT6000 måste följas.</li>
-</ol>
-<h2 id="tutorials">Guide<a class="headerlink" href="#tutorials" title="Permanent link">&para;</a></h2>
-<p>Använd först en router med en offentlig IP-adress (i exemplet GL-MT6000), öppna OpenVPN Server, ställ in enhetsläget på <strong>TAP-S2S</strong>, klicka på Apply och klicka sedan på <strong>Export Client Configuration</strong>.</p>
-<p><img alt="tutorials_select_mode" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/tap_s2s_vs_tun/tutorials_select_mode.png" /></p>
-<p><img alt="tutorials_export" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/tap_s2s_vs_tun/tutorials_export.png" /></p>
-<p>Använd dessutom en router (i exemplet GL-X3000), öppna OpenVPN-klienten, importera konfigurationsfilen som laddades ned i stegen ovan, klicka på <strong>Apply</strong> och aktivera sedan funktionen.</p>
-<p><img alt="tutorials_select_file" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/tap_s2s_vs_tun/tutorials_select_file.png" /></p>
-<p><img alt="tutorials_start" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/tap_s2s_vs_tun/tutorials_start.png" /></p>
-<p>IP-adressen för GL-X3000 ändras nu. Logga in på administrationspanelen för GL-MT6000, öppna <strong>Clients</strong> och leta reda på den nya IP-adressen för GL-X3000.</p>
-<p><img alt="tutorials_new_IP_address" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/tap_s2s_vs_tun/tutorials_new_IP_address.png" /></p>
-<p>Om GL-MT6000 förlorar nätverksanslutningen eller stänger av OpenVPN-servern, eller om GL-X3000 stänger av OpenVPN-klienten, återställs IP-adressen för GL-X3000.</p>
-<p>Observera följande:</p>
+<p>OpenVPN-läget TAP-S2S (plats-till-plats, site-to-site) ansluter LAN-näten på två GL.iNet-routrar via en OpenVPN-tunnel.</p>
+<p>TAP-S2S är användbart när du behöver:</p>
 <ul>
-<li>Båda enheterna måste uppgraderas till version v4.5. Annars kan de inte ansluta.</li>
-<li>TAP-S2S fungerar endast med Global Proxy Mode och justeras automatiskt när OpenVPN aktiveras.</li>
-<li>När funktionen har aktiverats på OpenVPN-klienten kan följande funktioner inte användas: VPN-server, AdGuard Home, Parental Control, ZeroTier, Tailscale, Tor, Firewall, Multi-WAN, LAN, DNS, Network Mode, IPv6, MAC Address, Drop-in Gateway, IGMP Snooping osv.</li>
+<li>Ansluta två separata LAN-nät så att enheter i båda näten kan kommunicera med varandra.</li>
+<li>Routa internettrafik från klientens LAN via serverroutern.</li>
+</ul>
+<p>I den här guiden fungerar <strong>GL-MT6000</strong> som OpenVPN-serverrouter och <strong>GL-X3000</strong> som OpenVPN-klientrouter.</p>
+<h2 id="tap-s2s-vs-tun-mode">TAP-S2S jämfört med TUN-läge<a class="headerlink" href="#tap-s2s-vs-tun-mode" title="Permanent link">&para;</a></h2>
+<p>I OpenVPN använder TAP Ethernet-bryggning på lager 2, medan TUN använder IP-routning på lager 3.</p>
+<p>Nätverkstopologierna ser ut så här:</p>
+<p><img alt="TAP-S2S-topologi" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/tap_s2s_vs_tun/tap_s2s_topology.png" /><br />
+<small>(TAP-S2S-nätverkstopologi)</small></p>
+<p><img alt="TUN-topologi" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/tap_s2s_vs_tun/tun_topology.png" /><br />
+<small>(TUN-nätverkstopologi)</small></p>
+<p>Tabellen nedan visar de viktigaste skillnaderna.</p>
+<table>
+<thead>
+<tr>
+<th>Beteende</th>
+<th>TAP-S2S-läge</th>
+<th>TUN-läge</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Åtkomst till administrationspanelen på GL-MT6000 från GL-X3000:s LAN</td>
+<td>Använder ingen virtuell IP-adress</td>
+<td>Använder en virtuell IP-adress</td>
+</tr>
+<tr>
+<td>Åtkomst till administrationspanelen på GL-X3000 från GL-X3000:s LAN</td>
+<td>Använder en virtuell IP-adress</td>
+<td>Använder ingen virtuell IP-adress</td>
+</tr>
+<tr>
+<td>Åtkomst från GL-X3000:s LAN till en enhet på GL-MT6000:s LAN med målenhetens IP-adress</td>
+<td>Direkt åtkomst</td>
+<td>Ytterligare routning eller konfiguration krävs</td>
+</tr>
+<tr>
+<td>Internetåtkomst från GL-X3000:s nätverk</td>
+<td>Trafiken går via GL-MT6000</td>
+<td>Trafiken använder GL-X3000:s internetanslutning direkt</td>
+</tr>
+<tr>
+<td>VPN-policy som tillämpas på klientnätverket</td>
+<td>GL-MT6000:s policy gäller</td>
+<td>GL-X3000:s policy kan gälla</td>
+</tr>
+</tbody>
+</table>
+<p>Välj TAP-S2S när du behöver direkt kommunikation mellan de två LAN-näten. Välj TUN-läge när du behöver routad VPN-åtkomst och oberoende nätverkspolicyer på klientsidan.</p>
+<h2 id="prerequisites">Förutsättningar<a class="headerlink" href="#prerequisites" title="Permanent link">&para;</a></h2>
+<p>Innan du börjar:</p>
+<ul>
+<li>Båda routrarna måste använda firmware v4.5 eller senare. Uppdatera båda routrarna till den senaste versionen av firmware för bästa kompatibilitet och tillgång till de senaste korrigeringarna.</li>
+<li>Serverroutern måste ha en offentlig IP-adress.</li>
+<li>Serverroutern måste köra OpenVPN-servern.</li>
+<li>Klientroutern måste köra OpenVPN-klienten.</li>
+<li>Kontrollera att båda routrarna är anslutna till internet.</li>
+</ul>
+<h2 id="set-up-openvpn-server">Konfigurera OpenVPN-servern<a class="headerlink" href="#set-up-openvpn-server" title="Permanent link">&para;</a></h2>
+<ol>
+<li>
+<p>Logga in på GL-MT6000:s webbadministrationspanel och gå till <strong>VPN</strong> -&gt; <strong>OpenVPN Server</strong>.</p>
+</li>
+<li>
+<p>Välj <strong>TAP-S2S</strong> som enhetsläge och klicka sedan på <strong>Apply</strong>.</p>
+<p><img alt="Välj TAP-S2S-läge" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/tap_s2s_vs_tun/select_mode.png" /></p>
+</li>
+<li>
+<p>Klicka på <strong>Export Client Configuration</strong> längst ned på sidan OpenVPN Server.</p>
+<p><img alt="Exportera klientkonfiguration" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/tap_s2s_vs_tun/export_config1.jpg" /></p>
+<p>Klicka på <strong>Export</strong> i popupfönstret för att ladda ned en klientkonfigurationsfil för senare användning.</p>
+<p><img alt="Ladda ned klientkonfiguration" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/tap_s2s_vs_tun/export_config2.jpg" /></p>
+<div class="admonition tip">
+<p class="admonition-title">Tips</p>
+<ol>
+<li>
+<p>Adressen som visas ovan är serveradressen som används i VPN-konfigurationen. Den kan vara serverns offentliga IP-adress, en DDNS-domän eller den aktuella WAN-IP-adressen.</p>
+</li>
+<li>
+<p>Om serverns offentliga IP-adress ändras ofta kan du aktivera DDNS för att använda en DDNS-domän som serveradress.</p>
+</li>
+<li>
+<p>Sedan firmware v4.8 kan du välja serveradress bland den offentliga IP-adressen, DDNS-domänen och den aktuella WAN-IP-adressen. När adressen ändras uppdateras serveradressen i konfigurationsfilen samtidigt.</p>
+</li>
+</ol>
+</div>
+</li>
+<li>
+<p>Klicka på <strong>Start</strong> längst upp till höger för att starta servern.</p>
+<p><img alt="Starta servern" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/tap_s2s_vs_tun/server_start.png" /></p>
+</li>
+</ol>
+<h2 id="set-up-openvpn-client">Konfigurera OpenVPN-klienten<a class="headerlink" href="#set-up-openvpn-client" title="Permanent link">&para;</a></h2>
+<ol>
+<li>
+<p>Logga in på GL-X3000:s webbadministrationspanel, gå till <strong>VPN</strong> -&gt; <strong>VPN Client Profile</strong> och välj fliken <strong>OpenVPN</strong> längst upp till höger. Med firmware v4.8 och tidigare går du till <strong>VPN</strong> -&gt; <strong>OpenVPN Client</strong>.</p>
+</li>
+<li>
+<p>Klicka på <strong>Add Manually</strong>.</p>
+<p><img alt="Lägg till klient manuellt" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/tap_s2s_vs_tun/client_add_manually.png" /></p>
+</li>
+<li>
+<p>En grupp skapas automatiskt i det vänstra sidofältet. Ge gruppen ett beskrivande namn och klicka på bockikonen.</p>
+<p>Ladda upp konfigurationsfilen i uppladdningsområdet till höger.</p>
+<p><img alt="Ladda upp konfiguration" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/tap_s2s_vs_tun/upload_config.png" /></p>
+<p>Vänta tills konfigurationsfilen har godkänts vid verifieringen och klicka sedan på <strong>Apply</strong>.</p>
+<p><img alt="Tillämpa uppladdad konfiguration" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/tap_s2s_vs_tun/upload_config_apply.png" /></p>
+</li>
+<li>
+<p>Konfigurationsfilen laddas upp till den här klientroutern. Klicka på ikonen med tre punkter till höger och sedan på <strong>Start</strong> för att starta en anslutning.</p>
+<p><img alt="Starta anslutningen" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/tap_s2s_vs_tun/client_start.png" /></p>
+</li>
+</ol>
+<h2 id="verify-the-connection">Verifiera anslutningen<a class="headerlink" href="#verify-the-connection" title="Permanent link">&para;</a></h2>
+<p>När TAP-S2S-anslutningen har upprättats bryggas klientrouterns huvudsakliga LAN till serverrouterns LAN. Enheter som är inställda på att hämta en IP-adress automatiskt bör få en adress från serverrouterns DHCP-server.</p>
+<p>Du kan verifiera anslutningen med följande metoder.</p>
+<details class="note">
+<summary>Kontrollera VPN-status</summary>
+<p>Gå till <strong>VPN</strong> -&gt; <strong>VPN Dashboard</strong> på klientroutern och kontrollera att OpenVPN-anslutningen är aktiv.</p>
+</details>
+<details class="note">
+<summary>Kontrollera klientrouterns IP-adress</summary>
+<p>Klientrouterns IP-adress ändras när TAP-S2S är anslutet. Logga in på serverrouterns webbadministrationspanel och gå till <strong>Clients</strong> för att hitta den nya IP-adressen.</p>
+<p>Leta upp klientroutern och kontrollera dess tilldelade IP-adress enligt bilden nedan.</p>
+<p><img alt="Klientens nya IP-adress" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/tutorials/tap_s2s_vs_tun/client_new_ip.png" /></p>
+<p>Om något av följande inträffar återgår klientroutern till sitt tidigare nätverkstillstånd och dess ursprungliga IP-adress återställs.</p>
+<ul>
+<li>Serverroutern förlorar sin nätverksanslutning.</li>
+<li>OpenVPN-servern stängs av i serverrouterns webbadministrationspanel.</li>
+<li>OpenVPN-klienten stängs av i klientrouterns webbadministrationspanel.</li>
+</ul>
+</details>
+<details class="note">
+<summary>Kontrollera nätverksinställningarna på en ansluten enhet</summary>
+<p>Kontrollera IP-adressen, nätmasken och standardgatewayen på en dator som är ansluten till klientrouterns huvudsakliga LAN.</p>
+<p>Datorn bör ha en IP-adress i serverrouterns LAN-subnät och använda serverrouterns LAN-IP-adress som standardgateway.</p>
+<p>Om datorn fortfarande har en adress från klientrouterns ursprungliga subnät ansluter du den till nätverket igen eller förnyar dess DHCP-lease.</p>
+</details>
+<details class="note">
+<summary>Testa åtkomst mellan de två platserna</summary>
+<p>Från en enhet som är ansluten till klientrouterns LAN öppnar du en enhet på serverrouterns LAN med målenhetens IP-adress. Öppna till exempel webbgränssnittet för en NAS eller en annan tillgänglig lokal tjänst.</p>
+<p>Upprepa testet i motsatt riktning för att verifiera åtkomst i båda riktningarna.</p>
+<p>Du kan också använda <code>ping</code> om målenheten tillåter ICMP-ekoförfrågningar. En misslyckad ping innebär inte i sig att det finns ett VPN-problem, eftersom målenhetens brandvägg kan blockera dessa förfrågningar.</p>
+</details>
+<h2 id="limitations">Begränsningar<a class="headerlink" href="#limitations" title="Permanent link">&para;</a></h2>
+<p>TAP-S2S stöder endast läget <strong>Global Proxy</strong>. VPN-policyer som konfigurerats på klientroutern gäller inte medan TAP-S2S är aktiverat. Internettrafik från klientnätverket följer den VPN-policy som konfigurerats på serverroutern.</p>
+<p>När OpenVPN-tunneln har upprättats i TAP-S2S-läge är följande funktioner inte tillgängliga på klientroutern:</p>
+<ul>
+<li>VPN server</li>
+<li>AdGuard Home</li>
+<li>Parental Control</li>
+<li>ZeroTier</li>
+<li>Tailscale</li>
+<li>Tor</li>
+<li>Firewall</li>
+<li>Multi-WAN</li>
+<li>LAN</li>
+<li>DNS</li>
+<li>Network Mode</li>
+<li>IPv6</li>
+<li>MAC Address</li>
+<li>Drop-in Gateway</li>
+<li>IGMP Snooping</li>
 </ul>
 <hr />
 <p>Har du fortfarande frågor? Besök vårt <a href="https://forum.gl-inet.com" target="_blank">communityforum</a> eller <a href="https://www.gl-inet.com/contacts/" target="_blank">kontakta oss</a>.</p>
@@ -7439,7 +7637,7 @@
     <span class="md-icon" title="Senast uppdaterad">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1-2.1-2M12.5 7v5.2l4 2.4-1 1L11 13V7h1.5M11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2v1.8Z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="28 oktober 2026 06:42:10 UTC">28 oktober 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="19 december 2026 11:13:18 UTC">19 december 2026</span>
   </span>
 
     
