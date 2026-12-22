@@ -7577,25 +7577,25 @@
   <!-- Markdown content -->
   <h1 id="network-storage">ネットワークストレージ<a class="headerlink" href="#network-storage" title="Permanent link">&para;</a></h1>
 <h2 id="introduction">はじめに<a class="headerlink" href="#introduction" title="Permanent link">&para;</a></h2>
-<p>ネットワークストレージを使うと、USB ドライブや SD カードをルーターに接続して、デバイス間でワイヤレスにファイル共有できます。ルーターがストレージデバイスを共有ネットワークドライブに変換し、Wi-Fi に接続しているすべてのデバイスからアクセスできるようにします。</p>
-<p>GL.iNet の一部モデルには MicroSD(TF) カードスロットがあり、一部のモデルには USB ポートがあり、USB フラッシュドライブやポータブル外付けハードドライブに対応しています。これらのストレージデバイスに対して Samba、WebDAV、DLNA を設定でき、NTFS、FAT32、EXT4 などの一般的なフォーマットに対応しています。</p>
+<p>ネットワークストレージを使うと、ルーターに接続した USB ドライブや microSD カードのファイルを共有できます。ネットワーク上のデバイスは、対応するファイル共有プロトコルを使用し、設定されたアクセス権限に従って共有フォルダーにアクセスできます。</p>
+<p>GL.iNet ルーターには、モデルに応じて microSD (TF) カードスロット、USB フラッシュドライブやポータブル外付けハードドライブ用の USB ポート、またはその両方が搭載されています。モデルが対応するサービスに応じて、Samba、WebDAV、DLNA でファイルを共有できます。対応ファイルシステムには NTFS、FAT32、ext4 があります。</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <ol>
 <li>
-<p>USB ハードドライブは消費電力が高いため、外部電源と一緒に使用してください。そうしないと正常に動作しない場合があります。</p>
+<p>USB ハードドライブは、ルーターの USB ポートが供給できる電力を超える電力を必要とする場合があります。ドライブに必要な場合は外部電源を使用してください。</p>
 </li>
 <li>
-<p>USB ポートまたは MicroSD スロットを搭載していても、ストレージ容量の制限によりネットワークストレージに対応していないモデルがあります。</p>
+<p>USB ポートを搭載していても、内蔵フラッシュストレージの容量が限られているため、ネットワークストレージに対応していないモデルがあります。</p>
 </li>
 <li>
-<p>Web 管理パネルでは共有フォルダーのみ管理できます。ストレージデバイス上のファイルを管理するには、<a href="https://www.gl-inet.com/app/#download-app-glinet" target="_blank">モバイルアプリ</a> を使用してください。</p>
+<p>Web 管理パネルでは共有フォルダーを設定できますが、ファイルの管理はできません。ストレージデバイス上のファイルを管理するには、以下で説明する対応クライアントか、<a href="https://www.gl-inet.com/app/#download-app-glinet" target="_blank">モバイルアプリ</a>を使用してください。</p>
 </li>
 </ol>
 </div>
 <h2 id="supported-models">対応モデル<a class="headerlink" href="#supported-models" title="Permanent link">&para;</a></h2>
-<p>通常、USB ポートまたは MicroSD(TF) スロットを備えたモデルは、ネットワークストレージ、つまりファイル共有に対応しています。</p>
-<p>フラッシュストレージが 32MB 以下のデバイスでは、ネットワークストレージ機能はまだサポートされていません。</p>
+<p>次の表に、ネットワークストレージに対応するモデルと、各モデルで利用できるサービスを示します。</p>
+<p>内蔵フラッシュストレージが 32 MB 以下のモデルは、ネットワークストレージに対応していません。</p>
 <table>
 <thead>
 <tr>
@@ -7795,11 +7795,11 @@
 </tbody>
 </table>
 <h2 id="connect-storage-device">ストレージデバイスを接続する<a class="headerlink" href="#connect-storage-device" title="Permanent link">&para;</a></h2>
-<p>TF カードを使う場合は、まずルーターの電源を切り、TF カードを挿入してから電源を入れてください。</p>
-<p>USB ドライブはそのまま USB ポートに接続できます。ポータブル外付けハードドライブを使う場合は、別電源があるなら電源にも接続してください。</p>
+<p>microSD (TF) カードを挿入するには、ルーターの電源を切り、カードを挿入してから再び電源を入れます。</p>
+<p>USB ドライブをルーターの USB ポートに接続します。ドライブに外部電源が必要な場合は、外部電源も接続してください。</p>
 <p>ルーターの Web 管理パネルにログインし、<strong>APPLICATIONS</strong> -&gt; <strong>Network Storage</strong> に移動します。</p>
 <p><img alt="network storage" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/network_storage_init.png" /></p>
-<p>ストレージデバイスを接続すると、認識後に以下のように表示されます。</p>
+<p>ルーターがストレージデバイスを検出すると、以下のようにデバイスの詳細が表示されます。</p>
 <p><img alt="network storage, disk found" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/disk_found.png" /></p>
 <h2 id="set-up-samba">Samba をセットアップする<a class="headerlink" href="#set-up-samba" title="Permanent link">&para;</a></h2>
 <ol>
@@ -7807,33 +7807,33 @@
 <p><strong>Enable Samba</strong> をオンにし、<strong>Apply</strong> をクリックします。</p>
 <p><img alt="enable samba" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/samba1.png" /></p>
 <ul>
-<li>Allow Access Samba from WAN: 上位ネットワーク側のデバイスから Samba へアクセスさせたい場合は有効にします。</li>
+<li><strong>Allow Access Samba from WAN</strong>: ルーターの WAN 側ネットワーク上のデバイスから Samba サービスへのアクセスを許可する場合は、このオプションを有効にします。</li>
 </ul>
 </li>
 <li>
-<p><strong>Quick Setup Share</strong> をクリックして共有リンクを設定します。</p>
+<p><strong>Quick Setup Share</strong> をクリックして共有フォルダーを設定します。</p>
 <p><img alt="samba quick setup share" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/samba2.png" /></p>
 </li>
 <li>
-<p>ユーザーを追加し、<strong>Next</strong> をクリックします。すでにアカウントがある場合は、この手順はスキップされます。</p>
+<p>ユーザーを追加し、<strong>Next</strong> をクリックします。ファイル共有用のユーザーアカウントがすでに存在する場合、この手順はスキップされます。</p>
 <p><img alt="samba quick setup share, add a user" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/samba3.png" /></p>
 </li>
 <li>
-<p>三角アイコンをクリックしてすべてのフォルダーを表示します。共有するフォルダーを選択し、<strong>Next</strong> をクリックします。ディスク全体を共有したい場合は、ディスク名（例: disk1_part1）をクリックします。</p>
+<p>三角アイコンをクリックしてフォルダー一覧を展開します。共有するフォルダーを選択し、<strong>Next</strong> をクリックします。ストレージ項目内のすべてのフォルダーを共有するには、その項目名（例：<code>disk1_part1</code>）を選択します。</p>
 <p><img alt="samba quick setup share, add shared folder" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/samba4.png" /></p>
 </li>
 <li>
 <p>共有フォルダーを設定します。</p>
-<p>前の手順で作成したユーザーは、デフォルトで <strong>Read-Only User</strong> に追加されます。このユーザーに書き込みや削除を許可したい場合は、<strong>Read-Only User</strong> から削除して <strong>Read-Write User</strong> に追加し、<strong>Apply</strong> をクリックしてください。</p>
-<p>セキュリティ上の理由から、<strong>Anonymous Access</strong> を有効にすることは推奨されません。</p>
+<p>新しいユーザーはデフォルトで <strong>Read-Only User</strong> に追加されます。ファイルの変更や削除を許可するには、ユーザーを <strong>Read-Only User</strong> から削除し、<strong>Read-Write User</strong> に追加します。<strong>Apply</strong> をクリックして設定を保存します。</p>
+<p>セキュリティのため、<strong>Anonymous Access</strong> は無効のままにしてください。</p>
 <p><img alt="samba quick setup share, shared folder settings" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/samba5.png" /></p>
 </li>
 <li>
-<p>フォルダーのアクセスリンクを取得します。</p>
-<p>Windows 用と Unix 系 OS 用のリンクが表示されます。Unix 系 OS には Android、iOS、macOS、Ubuntu などが含まれます。</p>
-<p>これらのリンクを使って Samba 経由で共有フォルダーにアクセスできます。詳細は <a href="#samba-client">こちら</a> をご覧ください。</p>
+<p>フォルダーのアクセスリンクをコピーします。</p>
+<p>Windows と、macOS、Linux、Android、iOS などの Unix 系 OS 用のアクセスリンクが表示されます。</p>
+<p>適切なリンクを使用して共有フォルダーにアクセスします。手順については、<a href="#samba-client">Samba クライアント</a>を参照してください。</p>
 <p><img alt="samba quick setup share, folder access link" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/samba6.png" /></p>
-<p><strong>注意:</strong> <strong>Allow Access Samba from WAN</strong> を有効にして上位ネットワークから共有フォルダーへアクセスする場合は、アクセスリンク内のルーター IP（デフォルトは 192.168.8.1）を、Web 管理パネルの <strong>INTERNET</strong> ページで確認できる WAN IP に置き換えてください。</p>
+<p><strong>注意:</strong> <strong>Allow Access Samba from WAN</strong> が有効で、ルーターの WAN 側ネットワークから共有フォルダーにアクセスする場合は、アクセスリンク内の LAN IP アドレス（デフォルトは 192.168.8.1）をルーターの WAN IP アドレスに置き換えます。WAN IP アドレスは、Web 管理パネルの <strong>INTERNET</strong> ページに表示されます。</p>
 </li>
 </ol>
 <hr />
@@ -7844,40 +7844,40 @@
 <p><img alt="enable webdav" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/webdav1.png" /></p>
 <ul>
 <li>
-<p>Allow Access WebDAV from WAN: 上位ネットワーク側のデバイスから WebDAV へアクセスさせたい場合は有効にします。</p>
+<p><strong>Allow Access WebDAV from WAN</strong>: ルーターの WAN 側ネットワーク上のデバイスから WebDAV サービスへのアクセスを許可する場合は、このオプションを有効にします。</p>
 </li>
 <li>
-<p>WebDAV Protocol: <strong>HTTP</strong> は暗号化されません。使用は自己責任です。<strong>HTTPS</strong> は暗号化され、自己署名証明書を使用します。</p>
+<p><strong>WebDAV Protocol</strong>: <strong>HTTP</strong> は通信を暗号化しません。<strong>HTTPS</strong> は通信を暗号化し、自己署名証明書を使用します。</p>
 </li>
 <li>
-<p>WebDAV Port: ポート番号は競合がない限り変更不要です。推奨ポート範囲は 1024 - 65535 です。</p>
+<p><strong>WebDAV Port</strong>: 他のサービスと競合しない限り、デフォルトのポートを使用してください。変更する場合は、推奨範囲の 1024–65535 内のポートを使用します。</p>
 </li>
 </ul>
 </li>
 <li>
-<p><strong>Quick Setup Share</strong> をクリックして共有リンクを設定します。</p>
+<p><strong>Quick Setup Share</strong> をクリックして共有フォルダーを設定します。</p>
 <p><img alt="WebDAV の共有のクイック設定" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/webdav2.png" /></p>
 </li>
 <li>
-<p>ユーザーを追加し、<strong>Next</strong> をクリックします。すでにアカウントがある場合は、この手順はスキップされます。</p>
+<p>ユーザーを追加し、<strong>Next</strong> をクリックします。ファイル共有用のユーザーアカウントがすでに存在する場合、この手順はスキップされます。</p>
 <p><img alt="webdav quick setup share, add a user" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/webdav3.png" /></p>
 </li>
 <li>
-<p>三角アイコンをクリックしてすべてのフォルダーを表示します。共有するフォルダーを選択し、<strong>Next</strong> をクリックします。ディスク全体を共有したい場合は、ディスク名（例: disk1_part1）をクリックします。</p>
+<p>三角アイコンをクリックしてフォルダー一覧を展開します。共有するフォルダーを選択し、<strong>Next</strong> をクリックします。ストレージ項目内のすべてのフォルダーを共有するには、その項目名（例：<code>disk1_part1</code>）を選択します。</p>
 <p><img alt="webdav quick setup share, add shared folder" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/webdav4.png" /></p>
 </li>
 <li>
 <p>共有フォルダーを設定します。</p>
-<p>前の手順で作成したユーザーは、デフォルトで <strong>Read-Only User</strong> に追加されます。このユーザーに書き込みや削除を許可したい場合は、<strong>Read-Only User</strong> から削除して <strong>Read-Write User</strong> に追加し、<strong>Apply</strong> をクリックしてください。</p>
-<p>セキュリティ上の理由から、<strong>Anonymous Access</strong> を有効にすることは推奨されません。</p>
+<p>新しいユーザーはデフォルトで <strong>Read-Only User</strong> に追加されます。ファイルの変更や削除を許可するには、ユーザーを <strong>Read-Only User</strong> から削除し、<strong>Read-Write User</strong> に追加します。<strong>Apply</strong> をクリックして設定を保存します。</p>
+<p>セキュリティのため、<strong>Anonymous Access</strong> は無効のままにしてください。</p>
 <p><img alt="webdav quick setup share, shared folder settings" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/webdav5.png" /></p>
 </li>
 <li>
-<p>フォルダーのアクセスリンクを取得します。</p>
-<p>Windows 用と Unix 系 OS 用のリンクが表示されます。Unix 系 OS には Android、iOS、macOS、Ubuntu などが含まれます。</p>
-<p>これらのリンクを使って WebDAV 経由で共有フォルダーにアクセスできます。詳細は <a href="#webdav-client">こちら</a> をご覧ください。</p>
+<p>フォルダーのアクセスリンクをコピーします。</p>
+<p>Windows と、macOS、Linux、Android、iOS などの Unix 系 OS 用のアクセスリンクが表示されます。</p>
+<p>適切なリンクを使用して共有フォルダーにアクセスします。手順については、<a href="#webdav-client">WebDAV クライアント</a>を参照してください。</p>
 <p><img alt="webdav quick setup share, folder access link" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/webdav6.png" /></p>
-<p><strong>注意:</strong> <strong>Allow Access WebDAV from WAN</strong> を有効にして上位ネットワークから共有フォルダーへアクセスする場合は、アクセスリンク内のルーター IP（デフォルトは 192.168.8.1）を、Web 管理パネルの <strong>INTERNET</strong> ページで確認できる WAN IP に置き換えてください。</p>
+<p><strong>注意:</strong> <strong>Allow Access WebDAV from WAN</strong> が有効で、ルーターの WAN 側ネットワークから共有フォルダーにアクセスする場合は、アクセスリンク内の LAN IP アドレス（デフォルトは 192.168.8.1）をルーターの WAN IP アドレスに置き換えます。WAN IP アドレスは、Web 管理パネルの <strong>INTERNET</strong> ページに表示されます。</p>
 </li>
 </ol>
 <hr />
@@ -7888,11 +7888,11 @@
 <p><img alt="enable dlna" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/dlna1.png" /></p>
 </li>
 <li>
-<p>必要に応じて右側の <strong>Share Path</strong> を変更します。</p>
+<p>必要に応じて <strong>Share Path</strong> を変更します。</p>
 <p><img alt="dlna share path" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/dlna2.png" /></p>
 </li>
 <li>
-<p>スマートテレビをルーターに接続すると、DLNA サーバーが自動的に検出されます。</p>
+<p>DLNA 対応のスマートテレビをルーターのネットワークに接続し、テレビのメディアプレーヤーで DLNA サーバーを検索します。</p>
 </li>
 </ol>
 <hr />
@@ -7900,32 +7900,32 @@
 <div class="tabbed-set tabbed-alternate" data-tabs="1:4"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><input id="__tabbed_1_3" name="__tabbed_1" type="radio" /><input id="__tabbed_1_4" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Windows</label><label for="__tabbed_1_2">macOS</label><label for="__tabbed_1_3">Android</label><label for="__tabbed_1_4">iOS</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<p>ここでは Windows 11 を例に説明します。Windows 10 でも同様です。</p>
+<p>以下では Windows 11 を例に説明します。Windows 10 でも手順は同様ですが、メニュー項目が異なる場合があります。</p>
 <p>File Explorer を開き、左ペインの <strong>This PC</strong> を右クリックします。表示されたコンテキストメニューから <strong>Show more options</strong> -&gt; <strong>Add a network location</strong> を選択します。</p>
 <p><img alt="windows 11 add network location" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/samba_client/windows11_add_network_location.png" /></p>
 <p><strong>Choose a custom network location</strong> をクリックして、<strong>Next</strong> をクリックします。</p>
 <p><img alt="windows 11 add network location" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/samba_client/windows11_add_network_location_2.png" /></p>
-<p>Samba のアクセスリンクを入力し、<strong>Next</strong> をクリックします。</p>
+<p>Samba の設定に表示された Windows 用のアクセスリンクを入力し、<strong>Next</strong> をクリックします。</p>
 <p><img alt="windows 11 add network location" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/samba_client/windows11_add_network_location_3.png" /></p>
-<p>この場所の名前を入力し、<strong>Next</strong> をクリックします。</p>
+<p>このネットワークの場所の名前を入力し、<strong>Next</strong> をクリックします。</p>
 <p><img alt="windows 11 add network location" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/samba_client/windows11_add_network_location_4.png" /></p>
 <p><strong>Finish</strong> をクリックします。</p>
 <p><img alt="windows 11 add network location" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/samba_client/windows11_add_network_location_5.png" /></p>
-<p>ユーザー名とパスワードが必要な場合は、認証情報の入力を求められます。入力後、<strong>OK</strong> をクリックします。</p>
+<p>入力を求められたら、ファイル共有用のユーザー名とパスワードを入力し、<strong>OK</strong> をクリックします。</p>
 <p><img alt="windows 11 add network location" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/samba_client/windows11_add_network_location_6.png" /></p>
 </div>
 <div class="tabbed-block">
-<p>Samba には Finder からアクセスできます。</p>
-<p>Finder を開き、メニューの Go -&gt; Connect to Server をクリックして、Samba のアクセスリンクを貼り付けます。</p>
+<p>Finder を使用して、SMB 経由で共有フォルダーにアクセスします。</p>
+<p>Finder を開き、メニューバーで <strong>Go</strong> -&gt; <strong>Connect to Server</strong> を選択します。Samba の設定に表示された Unix 系 OS 用のアクセスリンクを貼り付けます。</p>
 <p><img alt="network storage, mac os finder connect to server" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/samba_client/finder_connect_to_server.png" /></p>
-<p>ユーザー名とパスワードの入力を求められます。ユーザー名は <strong>Shared Folder Settings</strong> の設定時に指定したものです。</p>
-<p>匿名アクセスを設定している場合は、下の画面で <strong>Guest</strong> を選択してください。</p>
+<p>入力を求められたら、共有フォルダーの設定時に作成したユーザー名とパスワードを入力します。</p>
+<p><strong>Anonymous Access</strong> が有効な場合は、代わりに <strong>Guest</strong> を選択します。</p>
 <p><img alt="network storage, mac os finder connect to server username password" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/samba_client/finder_username_password.png" /></p>
-<p><strong>Continue</strong> をクリックすると、Finder のサイドバーに Samba が表示されます。</p>
+<p><strong>Continue</strong> をクリックします。接続したサーバーが Finder のサイドバーに表示されます。</p>
 <p><img alt="network storage, mac os finder samba connected" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/samba_client/finder_samba_connected.png" /></p>
 </div>
 <div class="tabbed-block">
-<p>Samba に対応した Android アプリは多数あります。ここでは <a href="https://play.google.com/store/apps/details?id=com.cxinventor.file.explorer&amp;hl=en&amp;gl=US" target="_blank">Cx File Explorer</a> を例に説明します。</p>
+<p>SMB ファイル共有に対応した Android アプリは多数あります。以下では <a href="https://play.google.com/store/apps/details?id=com.cxinventor.file.explorer&amp;hl=en&amp;gl=US" target="_blank">Cx File Explorer</a> を例に説明します。</p>
 <p>ホーム画面で <strong>NETWORK</strong> をタップします。</p>
 <p><img alt="cx file explorer home page" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/samba_client/cx_file_explorer_home.png" width="400" /></p>
 <p><strong>New Location</strong> をタップします。</p>
@@ -7936,22 +7936,22 @@
 <p><img alt="Cx File Explorer の SMB 接続設定" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/samba_client/cx_file_explorer_smb.png" width="350" /></p>
 </div>
 <div class="tabbed-block">
-<p>iOS の <a href="https://apps.apple.com/us/app/files/id1232058109" target="_blank">Files</a> アプリは Samba に対応しています。ほかにも、たとえば <a href="https://apps.apple.com/us/app/documents-file-reader-browser/id364901807" target="_blank">Documents</a> を利用できます。</p>
-<p>以下では、<strong>Files</strong> アプリと <strong>Documents</strong> アプリで Samba サーバーに接続する方法を説明します。</p>
+<p>iOS の <a href="https://apps.apple.com/us/app/files/id1232058109" target="_blank">Files</a> アプリは SMB ファイル共有に対応しています。<a href="https://apps.apple.com/us/app/documents-file-reader-browser/id364901807" target="_blank">Documents</a> など、ほかのアプリも使用できます。</p>
+<p>以下では、それぞれのアプリで共有フォルダーにアクセスする方法を説明します。</p>
 <ul>
 <li>
 <p><a href="https://apps.apple.com/us/app/files/id1232058109" target="_blank">Files</a> アプリで Samba サーバーに接続する方法。</p>
-<p><strong>Files</strong> アプリを開きます。標準でインストールされていますが、<strong>Files</strong> は削除可能なアプリのため、表示されない場合は App Store から再インストールしてください。</p>
+<p><strong>Files</strong> アプリを開きます。削除している場合は、App Store から再インストールしてください。</p>
 <p><img alt="search files on iphone" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/samba_client/ios15-iphone-12-pro-home-screen-search-files.jpg" width="300" /></p>
-<p>画面下部の <strong>Browse</strong> タブを開いていることを確認し、右上の「...」（3 点）アイコンをタップしてメニューを表示します。</p>
+<p>画面下部の <strong>Browse</strong> タブをタップし、右上の <strong>More</strong>（3 点）ボタンをタップします。</p>
 <p><img alt="ios files set up SMB" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/samba_client/ios_files_smb_1.png" width="560" /></p>
-<p>メニュー上部の <strong>Connect to Server</strong> をタップします。次の画面でサーバーの接続 URL を入力します。URL は<a href="#set-up-samba">共有リンク</a>で確認できます。右上の <strong>Next</strong> をタップします。</p>
+<p><strong>Connect to Server</strong> をタップします。<a href="#set-up-samba">Samba をセットアップする</a>で取得した Unix 系 OS 用のアクセスリンクを入力し、<strong>Connect</strong> をタップします。</p>
 <p><img alt="ios files set up SMB" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/samba_client/ios_files_smb_2.png" width="560" /></p>
-<p>保護されたネットワーク共有へ接続する場合は、認証情報を入力します。<strong>Registered User</strong> をタップし、Samba のユーザー名とパスワードを入力してください。<strong>Anonymous Access</strong> を有効にしている場合は <strong>Guest</strong> を選択できます。</p>
+<p><strong>Registered User</strong> を選択し、<strong>Name</strong> と <strong>Password</strong> にファイル共有用のユーザー名とパスワードを入力します。<strong>Anonymous Access</strong> が有効な場合は、代わりに <strong>Guest</strong> を選択します。</p>
 <p><img alt="ios files set up SMB" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/samba_client/ios_files_smb_3.png" width="560" /></p>
-<p>右上の <strong>Next</strong> をタップすると接続が完了します。iOS デバイスがサーバーに接続され、利用可能な共有の一覧が表示されます。</p>
+<p><strong>Next</strong> をタップしてサーバーに接続し、利用可能な共有フォルダーを表示します。</p>
 <p><img alt="ios files set up SMB" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/samba_client/ios_files_smb_4.png" width="560" /></p>
-<p>Samba 共有は、メニュー下部の <strong>Shared</strong> の下に表示されます。</p>
+<p>接続したサーバーは、<strong>Browse</strong> タブの <strong>Shared</strong> の下に表示されます。</p>
 <p><img alt="ios files set up SMB" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/samba_client/ios_files_smb_5.png" width="560" /></p>
 </li>
 <li>
@@ -7962,8 +7962,8 @@
 <p><img alt="documents samba" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/webdav_client/documents_2.png" width="560" /></p>
 <p><strong>Windows SMB</strong> をタップします。</p>
 <p><img alt="documents samba" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/webdav_client/documents_3.png" width="560" /></p>
-<p><strong>Title</strong> は接続名、<strong>URL</strong> はアクセスリンク、<strong>Login</strong> はユーザー名です。匿名アクセスの場合は <strong>Login</strong> と <strong>Password</strong> を空欄のままにしてください。</p>
-<p><strong>Done</strong> をタップして設定を完了します。</p>
+<p><strong>Title</strong> に接続名、<strong>URL</strong> にアクセスリンク、<strong>Login</strong> と <strong>Password</strong> にファイル共有用のユーザー名とパスワードを入力します。 <strong>Anonymous Access</strong> が有効な場合は、<strong>Login</strong> と <strong>Password</strong> を空欄のままにします。</p>
+<p><strong>Done</strong> をタップして接続を保存します。</p>
 <p><img alt="documents samba" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/samba_client/documents_4_samba.png" width="560" /></p>
 </li>
 </ul>
@@ -7979,9 +7979,9 @@
 <p>上部の <strong>Add</strong> ボタンをクリックします。</p>
 <p><img alt="RaiDrive WebDAV" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/webdav_client/raidrive_add.png" /></p>
 <p><strong>Storage</strong> エリアで <strong>NAS</strong> -&gt; <strong>WebDAV</strong> を選択します。</p>
-<p><strong>Address</strong> エリアでは、Address の横にあるチェックボックスで https/http を切り替えて、アドレスを入力します。</p>
-<p><strong>Account</strong> エリアでは、ユーザー名とパスワードを入力するか、<strong>Anonymous</strong> をチェックします。</p>
-<p>最後に <strong>Connect</strong> をクリックすると、File Explorer に X ドライブが追加されます。</p>
+<p><strong>Address</strong> エリアで、<strong>Address</strong> の横にあるチェックボックスをオンまたはオフにして HTTPS または HTTP を選択し、アドレスを入力します。ルーターの WebDAV 設定で指定したプロトコルを使用してください。</p>
+<p><strong>Account</strong> エリアでファイル共有用のユーザー名とパスワードを入力します。ルーターで <strong>Anonymous Access</strong> が有効な場合は、代わりに <strong>Anonymous</strong> を選択します。</p>
+<p><strong>Connect</strong> をクリックします。共有フォルダーが、選択したドライブ文字でエクスプローラーに表示されます。</p>
 <p><img alt="RaiDrive WebDAV" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/webdav_client/raidrive_new_drive_webdav.png" /></p>
 </div>
 <div class="tabbed-block">
@@ -7991,13 +7991,13 @@
 <p><img alt="FE File Explorer WebDAV" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/webdav_client/fe_file_explorer_add.png" /></p>
 <p><strong>WebDAV</strong> を選択します。</p>
 <p><img alt="FE File Explorer WebDAV" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/webdav_client/fe_file_explorer_webdav.png" /></p>
-<p>接続設定を入力します。匿名アクセスの場合は <strong>User Name</strong> と <strong>Password</strong> を空欄のままにして、<strong>Save &amp; Connect</strong> をクリックします。</p>
+<p>接続設定を入力します。ルーターで <strong>Anonymous Access</strong> が有効な場合は、<strong>User Name</strong> と <strong>Password</strong> を空欄のままにします。<strong>Save &amp; Connect</strong> をクリックします。</p>
 <p><img alt="FE File Explorer WebDAV" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/webdav_client/fe_file_explorer_webdav_connection_setting.png" /></p>
-<p><em>The following secure server (null) uses an untrusted certificate. Trust this server?</em> という警告が表示される場合があります。これはルーターが自己署名証明書を使用しているためです。信頼して続行してください。</p>
+<p>HTTPS で接続すると、ルーターが自己署名証明書を使用しているため、証明書の警告が表示される場合があります。証明書を受け入れる前に、サーバーのアドレスがルーターのアドレスと一致することを確認してください。</p>
 </div>
 <div class="tabbed-block">
 <p>WebDAV に対応した Android アプリは多数あります。ここでは <a href="https://play.google.com/store/apps/details?id=com.cxinventor.file.explorer&amp;hl=en&amp;gl=US" target="_blank">Cx File Explorer</a> を例に説明します。</p>
-<p><strong>注意</strong>: Cx File Explorer は匿名アクセスに対応していません。</p>
+<p><strong>注意:</strong> Cx File Explorer は WebDAV 接続での匿名アクセスに対応していません。</p>
 <p>ホーム画面で <strong>NETWORK</strong> をタップします。</p>
 <p><img alt="cx file explorer home page" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/samba_client/cx_file_explorer_home.png" width="380" /></p>
 <p><strong>New Location</strong> をタップします。</p>
@@ -8015,23 +8015,28 @@
 <p><img alt="documents WebDAV" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/webdav_client/documents_2.png" width="380" /></p>
 <p><strong>WebDAV Server</strong> をタップします。</p>
 <p><img alt="documents WebDAV" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/webdav_client/documents_3.png" width="380" /></p>
-<p><strong>Title</strong> は接続名、<strong>URL</strong> はアクセスリンク、<strong>Login</strong> はユーザー名です。</p>
-<p><strong>Done</strong> をタップして設定を完了します。</p>
+<p><strong>Title</strong> に接続名、<strong>URL</strong> にアクセスリンク、<strong>Login</strong> と <strong>Password</strong> にファイル共有用のユーザー名とパスワードを入力します。</p>
+<p><strong>Done</strong> をタップして接続を保存します。</p>
 <p><img alt="documents WebDAV" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/webdav_client/documents_4_webdav.png" width="380" /></p>
 </div>
 </div>
 </div>
 <h2 id="using-mobile-app">モバイルアプリを使う<a class="headerlink" href="#using-mobile-app" title="Permanent link">&para;</a></h2>
-<p>Web 管理パネルでは共有フォルダーのみ管理できます。ストレージデバイス上のファイルを管理するには、<a href="https://www.gl-inet.com/app/#download-app-glinet" target="_blank">モバイルアプリ</a> を使用してください。</p>
+<p>Web 管理パネルでは共有フォルダーを設定できますが、ファイルの管理はできません。ローカルネットワーク経由でルーターに接続している場合は、<a href="https://www.gl-inet.com/app/#download-app-glinet" target="_blank">モバイルアプリ</a>でファイルを管理できます。</p>
 <ul>
 <li>
-<p><strong>ローカルネットワーク</strong> 経由でアプリにアクセスすると、ストレージデバイスとその容量が表示され、読み書きに対応します。</p>
+<p>アプリから<strong>ローカルネットワーク</strong>経由でルーターに接続すると、ストレージデバイスとその容量を確認でき、ファイルの読み書きができます。</p>
 </li>
 <li>
-<p><strong>クラウド</strong> 経由でアプリにアクセスすると、ストレージデバイスとその容量は表示されますが、読み書きには対応しません。</p>
+<p>アプリから<strong>クラウド</strong>経由でルーターに接続すると、ストレージデバイスとその容量を確認できますが、ファイルの読み書きはできません。</p>
 </li>
 </ul>
 <hr />
+<p>関連記事：</p>
+<ul>
+<li><a href="../../faq/macos_cannot_write_samba/">macOS で Samba 共有に書き込めない</a></li>
+<li><a href="../../tutorials/winscp_share_file/">WinSCPを使って共有ファイルにアクセスする</a></li>
+</ul>
 <p>ご不明な点がある場合は、<a href="https://forum.gl-inet.com" target="_blank">コミュニティフォーラム</a> または <a href="https://www.gl-inet.com/contacts/" target="_blank">お問い合わせ</a> をご利用ください。</p>
 
   <!-- Last update of source file -->
@@ -8057,7 +8062,7 @@
     <span class="md-icon" title="最終更新日">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1-2.1-2M12.5 7v5.2l4 2.4-1 1L11 13V7h1.5M11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2v1.8Z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年12月20日 03:13:20 UTC">2026年12月20日</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年12月21日 23:49:47 UTC">2026年12月21日</span>
   </span>
 
     

@@ -7499,25 +7499,25 @@
   <!-- Markdown content -->
   <h1 id="network-storage">Network Storage<a class="headerlink" href="#network-storage" title="Permanent link">&para;</a></h1>
 <h2 id="introduction">Inleiding<a class="headerlink" href="#introduction" title="Permanent link">&para;</a></h2>
-<p>Met netwerkopslag kun je bestanden draadloos tussen apparaten delen door een USB-station of SD-kaart op de router aan te sluiten. De router maakt er een gedeeld netwerkstation van voor alle apparaten op Wi-Fi.</p>
-<p>Sommige GL.iNet-modellen hebben een MicroSD(TF)-sleuf en andere USB-poorten voor flashstations en draagbare externe schijven. Je kunt Samba, WebDAV en DLNA configureren. Gangbare indelingen zoals NTFS, FAT32 en EXT4 worden ondersteund.</p>
+<p>Met netwerkopslag kun je bestanden delen vanaf een USB-station of microSD-kaart die op je router is aangesloten. Apparaten op het netwerk kunnen gedeelde mappen openen via een ondersteund protocol voor bestandsdeling en volgens de ingestelde toegangsrechten.</p>
+<p>Afhankelijk van het model hebben GL.iNet-routers een microSD (TF)-kaartsleuf, een USB-poort voor USB-flashstations en draagbare externe harde schijven, of beide. Je kunt bestanden delen via Samba, WebDAV of DLNA, afhankelijk van de diensten die je model ondersteunt. Ondersteunde bestandssystemen zijn onder andere NTFS, FAT32 en ext4.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <ol>
 <li>
-<p>Een USB-schijf verbruikt veel stroom. Gebruik een externe voeding om storingen te voorkomen.</p>
+<p>USB-harde schijven kunnen meer stroom nodig hebben dan de USB-poort van de router kan leveren. Gebruik een externe voeding als de schijf dit vereist.</p>
 </li>
 <li>
-<p>Sommige modellen hebben een USB-poort of MicroSD-sleuf, maar onvoldoende opslagruimte en ondersteunen geen netwerkopslag.</p>
+<p>Sommige modellen hebben een USB-poort, maar ondersteunen geen netwerkopslag vanwege de beperkte interne flashopslag.</p>
 </li>
 <li>
-<p>Via het webbeheerpaneel kun je alleen gedeelde mappen beheren. Gebruik de <a href="https://www.gl-inet.com/app/#download-app-glinet" target="_blank">mobiele app</a> om bestanden te beheren.</p>
+<p>Via het webbeheerpaneel kun je gedeelde mappen instellen, maar geen bestanden beheren. Gebruik hiervoor een geschikte client zoals hieronder beschreven of de <a href="https://www.gl-inet.com/app/#download-app-glinet" target="_blank">mobiele app</a>.</p>
 </li>
 </ol>
 </div>
 <h2 id="supported-models">Ondersteunde modellen<a class="headerlink" href="#supported-models" title="Permanent link">&para;</a></h2>
-<p>Modellen met USB-poorten of MicroSD(TF)-sleuven ondersteunen gewoonlijk netwerkopslag.</p>
-<p>Apparaten met maximaal 32MB flashopslag ondersteunen Network Storage nog niet.</p>
+<p>De volgende tabel toont de modellen die netwerkopslag ondersteunen en de beschikbare diensten per model.</p>
+<p>Netwerkopslag wordt niet ondersteund op modellen met 32 MB of minder interne flashopslag.</p>
 <table>
 <thead>
 <tr>
@@ -7717,11 +7717,11 @@
 </tbody>
 </table>
 <h2 id="connect-storage-device">Opslagapparaat aansluiten<a class="headerlink" href="#connect-storage-device" title="Permanent link">&para;</a></h2>
-<p>Schakel voor een TF-kaart de router uit, plaats de kaart en schakel de router in.</p>
-<p>Sluit een USB-station rechtstreeks aan. Verbind een draagbare externe schijf zo mogelijk met een afzonderlijke voeding.</p>
+<p>Schakel de router uit voordat je een microSD (TF)-kaart plaatst. Plaats de kaart en schakel de router weer in.</p>
+<p>Sluit een USB-station aan op de USB-poort van de router. Sluit ook een externe voeding aan als het station die vereist.</p>
 <p>Meld je aan bij het webbeheerpaneel en ga naar <strong>APPLICATIONS</strong> -&gt; <strong>Network Storage</strong>.</p>
 <p><img alt="network storage" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/network_storage_init.png" /></p>
-<p>Sluit het opslagapparaat aan. Na detectie ziet de pagina er als volgt uit.</p>
+<p>Zodra de router het opslagapparaat detecteert, toont de pagina de details ervan, zoals hieronder weergegeven.</p>
 <p><img alt="network storage, disk found" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/disk_found.png" /></p>
 <h2 id="set-up-samba">Samba instellen<a class="headerlink" href="#set-up-samba" title="Permanent link">&para;</a></h2>
 <ol>
@@ -7729,33 +7729,33 @@
 <p>Schakel <strong>Enable Samba</strong> in en klik op <strong>Apply</strong>.</p>
 <p><img alt="enable samba" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/samba1.png" /></p>
 <ul>
-<li>Allow Access Samba from WAN: schakel dit in als upstream apparaten toegang tot Samba moeten hebben.</li>
+<li><strong>Allow Access Samba from WAN</strong>: schakel deze optie in om apparaten op het netwerk aan de WAN-zijde van de router toegang tot de Samba-dienst te geven.</li>
 </ul>
 </li>
 <li>
-<p>Klik op <strong>Quick Setup Share</strong> om de gedeelde link in te stellen.</p>
+<p>Klik op <strong>Quick Setup Share</strong> om een gedeelde map in te stellen.</p>
 <p><img alt="samba quick setup share" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/samba2.png" /></p>
 </li>
 <li>
-<p>Voeg een gebruiker toe en klik op <strong>Next</strong>. Deze stap wordt overgeslagen als je al een account hebt.</p>
+<p>Voeg een gebruiker toe en klik op <strong>Next</strong>. Deze stap wordt overgeslagen als er al een gebruikersaccount voor bestandsdeling bestaat.</p>
 <p><img alt="samba add a user" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/samba3.png" /></p>
 </li>
 <li>
-<p>Klik op het driehoekpictogram voor alle mappen. Selecteer een map en klik op <strong>Next</strong>. Klik op de schijfnaam, bijvoorbeeld disk1_part1, om de hele schijf te delen.</p>
+<p>Klik op het driehoekpictogram om de mappenlijst uit te vouwen. Selecteer een map om te delen en klik op <strong>Next</strong>. Selecteer de naam van een opslagitem (bijvoorbeeld <code>disk1_part1</code>) om alle onderliggende mappen te delen.</p>
 <p><img alt="samba add shared folder" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/samba4.png" /></p>
 </li>
 <li>
 <p>Stel de gedeelde map in.</p>
-<p>De gebruiker wordt standaard aan <strong>Read-Only User</strong> toegevoegd. Verplaats deze naar <strong>Read-Write User</strong> om schrijven of verwijderen toe te staan en klik op <strong>Apply</strong>.</p>
-<p>Om veiligheidsredenen raden we <strong>Anonymous Access</strong> af.</p>
+<p>De nieuwe gebruiker wordt standaard toegevoegd aan <strong>Read-Only User</strong>. Verwijder de gebruiker uit <strong>Read-Only User</strong> en voeg deze toe aan <strong>Read-Write User</strong> om het wijzigen of verwijderen van bestanden toe te staan. Klik op <strong>Apply</strong> om de instellingen op te slaan.</p>
+<p>Laat <strong>Anonymous Access</strong> om veiligheidsredenen uitgeschakeld.</p>
 <p><img alt="samba shared folder settings" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/samba5.png" /></p>
 </li>
 <li>
-<p>Verkrijg de toegangslink voor de map.</p>
-<p>De pagina toont links voor Windows en Unix-achtige systemen, waaronder Android, iOS, macOS en Ubuntu.</p>
-<p>Je kunt de gedeelde map nu via Samba openen. Klik <a href="#samba-client">hier</a> voor meer informatie.</p>
+<p>Kopieer de toegangslink voor de map.</p>
+<p>De pagina toont toegangslinks voor Windows en Unix-achtige besturingssystemen, waaronder macOS, Linux, Android en iOS.</p>
+<p>Gebruik de juiste link om de gedeelde map te openen. Zie <a href="#samba-client">Samba-client</a> voor instructies.</p>
 <p><img alt="samba folder access link" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/samba6.png" /></p>
-<p><strong>Opmerking:</strong> als <strong>Allow Access Samba from WAN</strong> is ingeschakeld, vervang je voor toegang vanaf het upstream netwerk het standaardrouter-IP 192.168.8.1 in de link door het WAN-IP op de pagina INTERNET.</p>
+<p><strong>Opmerking:</strong> als <strong>Allow Access Samba from WAN</strong> is ingeschakeld en je de gedeelde map opent vanaf het netwerk aan de WAN-zijde van de router, vervang je het LAN-IP-adres in de toegangslink (standaard 192.168.8.1) door het WAN-IP-adres van de router. Dit staat op de pagina <strong>INTERNET</strong> van het webbeheerpaneel.</p>
 </li>
 </ol>
 <hr />
@@ -7766,40 +7766,40 @@
 <p><img alt="enable webdav" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/webdav1.png" /></p>
 <ul>
 <li>
-<p>Allow Access WebDAV from WAN: schakel dit in als upstream apparaten toegang tot WebDAV moeten hebben.</p>
+<p><strong>Allow Access WebDAV from WAN</strong>: schakel deze optie in om apparaten op het netwerk aan de WAN-zijde van de router toegang tot de WebDAV-dienst te geven.</p>
 </li>
 <li>
-<p>WebDAV Protocol: <strong>HTTP</strong> is niet versleuteld; gebruik op eigen risico. <strong>HTTPS</strong> is versleuteld en gebruikt een zelfondertekend certificaat.</p>
+<p><strong>WebDAV Protocol</strong>: <strong>HTTP</strong> versleutelt het verkeer niet. <strong>HTTPS</strong> versleutelt het verkeer en gebruikt een zelfondertekend certificaat.</p>
 </li>
 <li>
-<p>WebDAV Port: wijzig de poort alleen bij een conflict. Het aanbevolen bereik is 1024-65535.</p>
+<p><strong>WebDAV Port</strong>: behoud de standaardpoort tenzij deze conflicteert met een andere dienst. Gebruik bij een wijziging een poort binnen het aanbevolen bereik van 1024–65535.</p>
 </li>
 </ul>
 </li>
 <li>
-<p>Klik op <strong>Quick Setup Share</strong> om de gedeelde link in te stellen.</p>
+<p>Klik op <strong>Quick Setup Share</strong> om een gedeelde map in te stellen.</p>
 <p><img alt="Snel delen via WebDAV instellen" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/webdav2.png" /></p>
 </li>
 <li>
-<p>Voeg een gebruiker toe en klik op <strong>Next</strong>. Deze stap wordt overgeslagen als je al een account hebt.</p>
+<p>Voeg een gebruiker toe en klik op <strong>Next</strong>. Deze stap wordt overgeslagen als er al een gebruikersaccount voor bestandsdeling bestaat.</p>
 <p><img alt="webdav add a user" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/webdav3.png" /></p>
 </li>
 <li>
-<p>Klik op het driehoekpictogram voor alle mappen. Selecteer een map en klik op <strong>Next</strong>. Klik op de schijfnaam, bijvoorbeeld disk1_part1, om de hele schijf te delen.</p>
+<p>Klik op het driehoekpictogram om de mappenlijst uit te vouwen. Selecteer een map om te delen en klik op <strong>Next</strong>. Selecteer de naam van een opslagitem (bijvoorbeeld <code>disk1_part1</code>) om alle onderliggende mappen te delen.</p>
 <p><img alt="webdav add shared folder" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/webdav4.png" /></p>
 </li>
 <li>
 <p>Stel de gedeelde map in.</p>
-<p>De gebruiker wordt standaard aan <strong>Read-Only User</strong> toegevoegd. Verplaats deze naar <strong>Read-Write User</strong> om schrijven of verwijderen toe te staan en klik op <strong>Apply</strong>.</p>
-<p>Om veiligheidsredenen raden we <strong>Anonymous Access</strong> af.</p>
+<p>De nieuwe gebruiker wordt standaard toegevoegd aan <strong>Read-Only User</strong>. Verwijder de gebruiker uit <strong>Read-Only User</strong> en voeg deze toe aan <strong>Read-Write User</strong> om het wijzigen of verwijderen van bestanden toe te staan. Klik op <strong>Apply</strong> om de instellingen op te slaan.</p>
+<p>Laat <strong>Anonymous Access</strong> om veiligheidsredenen uitgeschakeld.</p>
 <p><img alt="webdav shared folder settings" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/webdav5.png" /></p>
 </li>
 <li>
-<p>Verkrijg de toegangslink voor de map.</p>
-<p>De pagina toont links voor Windows en Unix-achtige systemen, waaronder Android, iOS, macOS en Ubuntu.</p>
-<p>Je kunt de gedeelde map nu via WebDAV openen. Klik <a href="#webdav-client">hier</a> voor meer informatie.</p>
+<p>Kopieer de toegangslink voor de map.</p>
+<p>De pagina toont toegangslinks voor Windows en Unix-achtige besturingssystemen, waaronder macOS, Linux, Android en iOS.</p>
+<p>Gebruik de juiste link om de gedeelde map te openen. Zie <a href="#webdav-client">WebDAV-client</a> voor instructies.</p>
 <p><img alt="webdav folder access link" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/webdav6.png" /></p>
-<p><strong>Opmerking:</strong> als <strong>Allow Access WebDAV from WAN</strong> is ingeschakeld, vervang je voor toegang vanaf het upstream netwerk het standaardrouter-IP 192.168.8.1 in de link door het WAN-IP op de pagina INTERNET.</p>
+<p><strong>Opmerking:</strong> als <strong>Allow Access WebDAV from WAN</strong> is ingeschakeld en je de gedeelde map opent vanaf het netwerk aan de WAN-zijde van de router, vervang je het LAN-IP-adres in de toegangslink (standaard 192.168.8.1) door het WAN-IP-adres van de router. Dit staat op de pagina <strong>INTERNET</strong> van het webbeheerpaneel.</p>
 </li>
 </ol>
 <hr />
@@ -7810,11 +7810,11 @@
 <p><img alt="enable dlna" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/dlna1.png" /></p>
 </li>
 <li>
-<p>Wijzig zo nodig rechts Share Path.</p>
+<p>Wijzig <strong>Share Path</strong> indien nodig.</p>
 <p><img alt="dlna share path" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/dlna2.png" /></p>
 </li>
 <li>
-<p>Verbind je smart-tv met de router. De DLNA-server wordt automatisch gevonden.</p>
+<p>Verbind een DLNA-compatibele smart-tv met het netwerk van de router en gebruik vervolgens de mediaspeler van de tv om de DLNA-server te zoeken.</p>
 </li>
 </ol>
 <hr />
@@ -7822,70 +7822,70 @@
 <div class="tabbed-set tabbed-alternate" data-tabs="1:4"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><input id="__tabbed_1_3" name="__tabbed_1" type="radio" /><input id="__tabbed_1_4" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Windows</label><label for="__tabbed_1_2">macOS</label><label for="__tabbed_1_3">Android</label><label for="__tabbed_1_4">iOS</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<p>Windows 11 wordt als voorbeeld gebruikt; dit geldt ook voor Windows 10.</p>
+<p>In het volgende voorbeeld wordt Windows 11 gebruikt. De stappen zijn vergelijkbaar in Windows 10, maar menuopties kunnen verschillen.</p>
 <p>Open File Explorer, klik links met de rechtermuisknop op <strong>This PC</strong> en kies <strong>Show more options</strong> -&gt; <strong>Add a network location</strong>.</p>
 <p><img alt="windows 11 add network location" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/samba_client/windows11_add_network_location.png" /></p>
 <p>Klik op <strong>Choose a custom network location</strong> en vervolgens op <strong>Next</strong>.</p>
 <p><img alt="windows 11 add network location" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/samba_client/windows11_add_network_location_2.png" /></p>
-<p>Voer de Samba-toegangslink in en klik op <strong>Next</strong>.</p>
+<p>Voer de Windows-toegangslink uit de Samba-instellingen in en klik op <strong>Next</strong>.</p>
 <p><img alt="windows 11 add network location" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/samba_client/windows11_add_network_location_3.png" /></p>
-<p>Geef de locatie een naam en klik op <strong>Next</strong>.</p>
+<p>Voer een naam in voor deze netwerklocatie en klik op <strong>Next</strong>.</p>
 <p><img alt="windows 11 add network location" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/samba_client/windows11_add_network_location_4.png" /></p>
 <p>Klik op <strong>Finish</strong>.</p>
 <p><img alt="windows 11 add network location" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/samba_client/windows11_add_network_location_5.png" /></p>
-<p>Voer zo nodig de gebruikersnaam en het wachtwoord in en klik op <strong>OK</strong>.</p>
+<p>Voer desgevraagd je gebruikersnaam en wachtwoord voor bestandsdeling in en klik op <strong>OK</strong>.</p>
 <p><img alt="windows 11 add network location" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/samba_client/windows11_add_network_location_6.png" /></p>
 </div>
 <div class="tabbed-block">
-<p>Je kunt Samba via Finder openen.</p>
-<p>Open Finder en klik op Go -&gt; Connect to Server. Plak de Samba-toegangslink.</p>
+<p>Gebruik Finder om de gedeelde map via SMB te openen.</p>
+<p>Open Finder en selecteer <strong>Go</strong> -&gt; <strong>Connect to Server</strong> in de menubalk. Plak de Unix-achtige toegangslink uit de Samba-instellingen.</p>
 <p><img alt="network storage, mac os finder connect to server" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/samba_client/finder_connect_to_server.png" /></p>
-<p>Voer de gebruikersnaam en het wachtwoord uit <strong>Shared Folder Settings</strong> in.</p>
-<p>Kies <strong>Guest</strong> als Anonymous Access is ingesteld.</p>
+<p>Voer desgevraagd de gebruikersnaam en het wachtwoord in die je tijdens het instellen van de gedeelde map hebt aangemaakt.</p>
+<p>Selecteer in plaats daarvan <strong>Guest</strong> als <strong>Anonymous Access</strong> is ingeschakeld.</p>
 <p><img alt="network storage, mac os finder connect to server username password" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/samba_client/finder_username_password.png" /></p>
-<p>Klik op <strong>Continue</strong>. Samba verschijnt in de zijbalk van Finder.</p>
+<p>Klik op <strong>Continue</strong>. De verbonden server verschijnt in de zijbalk van Finder.</p>
 <p><img alt="network storage, mac os finder samba connected" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/samba_client/finder_samba_connected.png" /></p>
 </div>
 <div class="tabbed-block">
-<p>Veel Android-apps ondersteunen Samba. <a href="https://play.google.com/store/apps/details?id=com.cxinventor.file.explorer&amp;hl=en&amp;gl=US" target="_blank">Cx File Explorer</a> wordt als voorbeeld gebruikt.</p>
-<p>Klik op de startpagina op <strong>NETWORK</strong>.</p>
+<p>Veel Android-apps ondersteunen bestandsdeling via SMB. In het volgende voorbeeld wordt <a href="https://play.google.com/store/apps/details?id=com.cxinventor.file.explorer&amp;hl=en&amp;gl=US" target="_blank">Cx File Explorer</a> gebruikt.</p>
+<p>Tik op het beginscherm op <strong>NETWORK</strong>.</p>
 <p><img alt="cx file explorer home page" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/samba_client/cx_file_explorer_home.png" width="400" /></p>
-<p>Klik op <strong>New Location</strong>.</p>
+<p>Tik op <strong>New Location</strong>.</p>
 <p><img alt="Nieuwe locatie in Cx File Explorer" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/samba_client/cx_file_explorer_new_location.png" width="400" /></p>
-<p>Klik op <strong>SMB</strong>.</p>
+<p>Tik op <strong>SMB</strong>.</p>
 <p><img alt="SMB kiezen in Cx File Explorer" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/samba_client/cx_file_explorer_remote.png" width="350" /></p>
 <p>Voer <strong>Host</strong>, <strong>Username</strong> en <strong>Password</strong> in. Selecteer bij anonieme toegang het selectievakje <strong>Anonymous</strong>.</p>
 <p><img alt="SMB-verbindingsinstellingen in Cx File Explorer" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/samba_client/cx_file_explorer_smb.png" width="350" /></p>
 </div>
 <div class="tabbed-block">
-<p>De iOS-app <a href="https://apps.apple.com/us/app/files/id1232058109" target="_blank">Files</a> ondersteunt Samba. Je kunt ook <a href="https://apps.apple.com/us/app/documents-file-reader-browser/id364901807" target="_blank">Documents</a> gebruiken.</p>
-<p>Hieronder staat hoe je via <strong>Files</strong> en <strong>Documents</strong> verbinding maakt.</p>
+<p>De iOS-app <a href="https://apps.apple.com/us/app/files/id1232058109" target="_blank">Files</a> ondersteunt bestandsdeling via SMB. Je kunt ook andere apps gebruiken, zoals <a href="https://apps.apple.com/us/app/documents-file-reader-browser/id364901807" target="_blank">Documents</a>.</p>
+<p>De volgende voorbeelden laten zien hoe je de gedeelde map met elke app opent.</p>
 <ul>
 <li>
 <p>Via de app <a href="https://apps.apple.com/us/app/files/id1232058109" target="_blank">Files</a> met Samba verbinden.</p>
-<p>Open <strong>Files</strong>. De app is standaard geïnstalleerd maar kan worden verwijderd; installeer deze zo nodig opnieuw via de App Store.</p>
+<p>Open de app <strong>Files</strong>. Als je deze eerder hebt verwijderd, installeer je de app opnieuw via de App Store.</p>
 <p><img alt="search files on iphone" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/samba_client/ios15-iphone-12-pro-home-screen-search-files.jpg" width="300" /></p>
-<p>Open onderaan <strong>Browse</strong> en tik rechtsboven op "…" voor het contextmenu.</p>
+<p>Tik op het tabblad <strong>Browse</strong> onderaan het scherm en vervolgens op de knop <strong>More</strong> (drie puntjes) rechtsboven.</p>
 <p><img alt="ios files set up SMB" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/samba_client/ios_files_smb_1.png" width="560" /></p>
-<p>Tik op <strong>Connect to Server</strong>, voer de URL uit <a href="#set-up-samba">Shared Link</a> in en tik rechtsboven op <strong>Next</strong>.</p>
+<p>Tik op <strong>Connect to Server</strong>. Voer de Unix-achtige toegangslink uit <a href="#set-up-samba">Samba instellen</a> in en tik op <strong>Connect</strong>.</p>
 <p><img alt="ios files set up SMB" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/samba_client/ios_files_smb_2.png" width="560" /></p>
-<p>Voer voor een beveiligde share de gegevens in. Tik op <strong>Registered User</strong> en vul <strong>Name</strong> en <strong>Password</strong> in. Kies "Guest" bij <strong>Anonymous Access</strong>.</p>
+<p>Selecteer <strong>Registered User</strong> en voer je gebruikersnaam en wachtwoord voor bestandsdeling in bij <strong>Name</strong> en <strong>Password</strong>. Selecteer in plaats daarvan <strong>Guest</strong> als <strong>Anonymous Access</strong> is ingeschakeld.</p>
 <p><img alt="ios files set up SMB" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/samba_client/ios_files_smb_3.png" width="560" /></p>
-<p>Tik rechtsboven op <strong>Next</strong> om verbinding te maken. Het iOS-apparaat toont de beschikbare shares.</p>
+<p>Tik op <strong>Next</strong> om verbinding te maken met de server en de beschikbare gedeelde mappen te bekijken.</p>
 <p><img alt="ios files set up SMB" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/samba_client/ios_files_smb_4.png" width="560" /></p>
-<p>De Samba-share staat onderaan onder <strong>Shared</strong>.</p>
+<p>De verbonden server verschijnt onder <strong>Shared</strong> op het tabblad <strong>Browse</strong>.</p>
 <p><img alt="ios files set up SMB" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/samba_client/ios_files_smb_5.png" width="560" /></p>
 </li>
 <li>
 <p>Via de app <a href="https://apps.apple.com/us/app/documents-file-reader-browser/id364901807" target="_blank">Documents</a> met Samba verbinden.</p>
-<p>Klik rechtsonder op de plusknop.</p>
+<p>Tik rechtsonder op de plusknop.</p>
 <p><img alt="documents samba" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/webdav_client/documents_1.png" width="560" /></p>
-<p>Klik op <strong>Add Connection</strong>.</p>
+<p>Tik op <strong>Add Connection</strong>.</p>
 <p><img alt="documents samba" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/webdav_client/documents_2.png" width="560" /></p>
-<p>Klik op <strong>Windows SMB</strong>.</p>
+<p>Tik op <strong>Windows SMB</strong>.</p>
 <p><img alt="documents samba" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/webdav_client/documents_3.png" width="560" /></p>
-<p><strong>Title</strong> is de verbindingsnaam, <strong>URL</strong> de toegangslink en <strong>Login</strong> de gebruikersnaam. Laat bij anonieme toegang <strong>Login</strong> en <strong>Password</strong> leeg.</p>
-<p>Klik op <strong>Done</strong> om de installatie te voltooien.</p>
+<p>Voer een naam voor de verbinding in bij <strong>Title</strong>, de toegangslink bij <strong>URL</strong> en je gebruikersnaam en wachtwoord voor bestandsdeling bij <strong>Login</strong> en <strong>Password</strong>. Laat <strong>Login</strong> en <strong>Password</strong> leeg als <strong>Anonymous Access</strong> is ingeschakeld.</p>
+<p>Tik op <strong>Done</strong> om de verbinding op te slaan.</p>
 <p><img alt="documents samba" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/samba_client/documents_4_samba.png" width="560" /></p>
 </li>
 </ul>
@@ -7896,64 +7896,69 @@
 <div class="tabbed-set tabbed-alternate" data-tabs="2:4"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><input id="__tabbed_2_2" name="__tabbed_2" type="radio" /><input id="__tabbed_2_3" name="__tabbed_2" type="radio" /><input id="__tabbed_2_4" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1">Windows</label><label for="__tabbed_2_2">macOS</label><label for="__tabbed_2_3">Android</label><label for="__tabbed_2_4">iOS</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<p>Veel software ondersteunt WebDAV, zoals <a href="https://www.raidrive.com/" target="_blank">RaiDrive</a>, <a href="https://cyberduck.io/download/" target="_blank">Cyberduck</a> en <a href="https://winscp.net/eng/index.php" target="_blank">WinSCP</a>.</p>
-<p>RaiDrive wordt als voorbeeld gebruikt.</p>
+<p>Veel Windows-toepassingen ondersteunen WebDAV, waaronder <a href="https://www.raidrive.com/" target="_blank">RaiDrive</a>, <a href="https://cyberduck.io/download/" target="_blank">Cyberduck</a> en <a href="https://winscp.net/eng/index.php" target="_blank">WinSCP</a>.</p>
+<p>In het volgende voorbeeld wordt RaiDrive gebruikt.</p>
 <p>Klik bovenaan op de knop <strong>Add</strong>.</p>
 <p><img alt="RaiDrive WebDAV" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/webdav_client/raidrive_add.png" /></p>
 <p>Klik onder <strong>Storage</strong> op <strong>NAS</strong> -&gt; <strong>WebDAV</strong>.</p>
-<p>Schakel onder <strong>Address</strong> het selectievakje in of uit voor HTTPS/HTTP en voer het adres in.</p>
-<p>Voer onder <strong>Account</strong> de gebruikersnaam en het wachtwoord in of selecteer <strong>Anonymous</strong>.</p>
-<p>Klik op <strong>Connect</strong>. Er wordt een X-station aan File Explorer toegevoegd.</p>
+<p>Schakel onder <strong>Address</strong> het selectievakje naast <strong>Address</strong> in of uit om HTTPS of HTTP te kiezen en voer vervolgens het adres in. Gebruik het protocol dat is ingesteld in de WebDAV-instellingen van de router.</p>
+<p>Voer onder <strong>Account</strong> je gebruikersnaam en wachtwoord voor bestandsdeling in. Selecteer in plaats daarvan <strong>Anonymous</strong> als <strong>Anonymous Access</strong> op de router is ingeschakeld.</p>
+<p>Klik op <strong>Connect</strong>. De gedeelde map verschijnt in File Explorer onder de geselecteerde stationsletter.</p>
 <p><img alt="RaiDrive WebDAV" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/webdav_client/raidrive_new_drive_webdav.png" /></p>
 </div>
 <div class="tabbed-block">
 <p>Veel apps ondersteunen WebDAV, zoals <a href="https://apps.apple.com/hk/app/fe-file-explorer/id1444382558?l=en&amp;mt=12" target="_blank">FE File Explorer</a> en <a href="https://cyberduck.io/download/" target="_blank">Cyberduck</a>.</p>
-<p>FE File Explorer wordt als voorbeeld gebruikt.</p>
+<p>In het volgende voorbeeld wordt FE File Explorer gebruikt.</p>
 <p>Klik bovenaan op de knop <strong>Add</strong>.</p>
 <p><img alt="FE File Explorer WebDAV" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/webdav_client/fe_file_explorer_add.png" /></p>
 <p>Selecteer <strong>WebDAV</strong>.</p>
 <p><img alt="FE File Explorer WebDAV" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/webdav_client/fe_file_explorer_webdav.png" /></p>
-<p>Voer de verbindingsinstellingen in. Laat bij anonieme toegang <strong>User Name</strong> en <strong>Password</strong> leeg. Klik op <strong>Save &amp; Connect</strong>.</p>
+<p>Voer de verbindingsinstellingen in. Laat <strong>User Name</strong> en <strong>Password</strong> leeg als <strong>Anonymous Access</strong> op de router is ingeschakeld. Klik op <strong>Save &amp; Connect</strong>.</p>
 <p><img alt="FE File Explorer WebDAV" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/webdav_client/fe_file_explorer_webdav_connection_setting.png" /></p>
-<p>Er kan een waarschuwing verschijnen: "The following secure server (null) uses an untrusted certificate. Trust this server?" Dit komt doordat de router een zelfondertekend certificaat gebruikt; vertrouw het om door te gaan.</p>
+<p>Bij verbinding via HTTPS kan een certificaatwaarschuwing verschijnen omdat de router een zelfondertekend certificaat gebruikt. Controleer of het serveradres overeenkomt met je router voordat je het certificaat accepteert.</p>
 </div>
 <div class="tabbed-block">
-<p>Veel Android-apps ondersteunen WebDAV. <a href="https://play.google.com/store/apps/details?id=com.cxinventor.file.explorer&amp;hl=en&amp;gl=US" target="_blank">Cx File Explorer</a> wordt als voorbeeld gebruikt.</p>
-<p><strong>Opmerking</strong>: Cx File Explorer ondersteunt geen anonieme toegang.</p>
-<p>Klik op de startpagina op <strong>NETWORK</strong>.</p>
+<p>Veel Android-apps ondersteunen WebDAV. In het volgende voorbeeld wordt <a href="https://play.google.com/store/apps/details?id=com.cxinventor.file.explorer&amp;hl=en&amp;gl=US" target="_blank">Cx File Explorer</a> gebruikt.</p>
+<p><strong>Opmerking:</strong> Cx File Explorer ondersteunt geen anonieme toegang voor WebDAV-verbindingen.</p>
+<p>Tik op het beginscherm op <strong>NETWORK</strong>.</p>
 <p><img alt="cx file explorer home page" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/samba_client/cx_file_explorer_home.png" width="380" /></p>
-<p>Klik op <strong>New Location</strong>.</p>
+<p>Tik op <strong>New Location</strong>.</p>
 <p><img alt="Nieuwe locatie in Cx File Explorer" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/samba_client/cx_file_explorer_new_location.png" width="380" /></p>
-<p>Klik op <strong>WebDAV</strong>.</p>
+<p>Tik op <strong>WebDAV</strong>.</p>
 <p><img alt="WebDAV kiezen in Cx File Explorer" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/samba_client/cx_file_explorer_remote.png" width="380" /></p>
 <p>Voer <strong>Host</strong>, <strong>Port</strong>, <strong>Username</strong> en <strong>Password</strong> in.</p>
 <p><img alt="WebDAV-verbindingsinstellingen in Cx File Explorer" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/webdav_client/cx_file_explorer_webdav.png" width="380" /></p>
 </div>
 <div class="tabbed-block">
-<p>Veel iOS-apps ondersteunen WebDAV. <a href="https://apps.apple.com/us/app/documents-file-reader-browser/id364901807" target="_blank">Documents</a> wordt als voorbeeld gebruikt.</p>
-<p>Klik rechtsonder op de plusknop.</p>
+<p>Veel iOS-apps ondersteunen WebDAV. In het volgende voorbeeld wordt <a href="https://apps.apple.com/us/app/documents-file-reader-browser/id364901807" target="_blank">Documents</a> gebruikt.</p>
+<p>Tik rechtsonder op de plusknop.</p>
 <p><img alt="documents WebDAV" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/webdav_client/documents_1.png" width="380" /></p>
-<p>Klik op <strong>Add Connection</strong>.</p>
+<p>Tik op <strong>Add Connection</strong>.</p>
 <p><img alt="documents WebDAV" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/webdav_client/documents_2.png" width="380" /></p>
-<p>Klik op <strong>WebDAV Server</strong>.</p>
+<p>Tik op <strong>WebDAV Server</strong>.</p>
 <p><img alt="documents WebDAV" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/webdav_client/documents_3.png" width="380" /></p>
-<p><strong>Title</strong> is de verbindingsnaam, <strong>URL</strong> de toegangslink en <strong>Login</strong> de gebruikersnaam.</p>
-<p>Klik op <strong>Done</strong> om de installatie te voltooien.</p>
+<p>Voer een naam voor de verbinding in bij <strong>Title</strong>, de toegangslink bij <strong>URL</strong> en je gebruikersnaam en wachtwoord voor bestandsdeling bij <strong>Login</strong> en <strong>Password</strong>.</p>
+<p>Tik op <strong>Done</strong> om de verbinding op te slaan.</p>
 <p><img alt="documents WebDAV" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/webdav_client/documents_4_webdav.png" width="380" /></p>
 </div>
 </div>
 </div>
 <h2 id="using-mobile-app">Mobiele app gebruiken<a class="headerlink" href="#using-mobile-app" title="Permanent link">&para;</a></h2>
-<p>Via het webbeheerpaneel kun je alleen gedeelde mappen beheren. Gebruik de <a href="https://www.gl-inet.com/app/#download-app-glinet" target="_blank">mobiele app</a> om bestanden te beheren.</p>
+<p>Via het webbeheerpaneel kun je gedeelde mappen instellen, maar geen bestanden beheren. Met de <a href="https://www.gl-inet.com/app/#download-app-glinet" target="_blank">mobiele app</a> kun je bestanden beheren wanneer je via het lokale netwerk met de router bent verbonden.</p>
 <ul>
 <li>
-<p>Via het <strong>lokale netwerk</strong> toont de app het opslagapparaat en de capaciteit en ondersteunt lezen en schrijven.</p>
+<p>Wanneer je via het <strong>lokale netwerk</strong> met de app verbinding maakt met de router, kun je het opslagapparaat en de capaciteit bekijken en bestanden lezen en schrijven.</p>
 </li>
 <li>
-<p>Via de <strong>cloud</strong> toont de app het opslagapparaat en de capaciteit, maar ondersteunt geen lezen of schrijven.</p>
+<p>Wanneer je via de <strong>cloud</strong> met de app verbinding maakt met de router, kun je het opslagapparaat en de capaciteit bekijken, maar geen bestanden lezen of schrijven.</p>
 </li>
 </ul>
 <hr />
+<p>Gerelateerde artikelen:</p>
+<ul>
+<li><a href="../../faq/macos_cannot_write_samba/">macOS kan niet schrijven naar een Samba-share</a></li>
+<li><a href="../../tutorials/winscp_share_file/">Gedeelde bestanden openen met WinSCP</a></li>
+</ul>
 <p>Heb je nog vragen? Bezoek ons <a href="https://forum.gl-inet.com" target="_blank">Community Forum</a> of <a href="https://www.gl-inet.com/contacts/" target="_blank">neem contact met ons op</a>.</p>
 
   <!-- Last update of source file -->
@@ -7979,7 +7984,7 @@
     <span class="md-icon" title="Laatst geüpdatet">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1-2.1-2M12.5 7v5.2l4 2.4-1 1L11 13V7h1.5M11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2v1.8Z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="20 december 2026 03:13:20 UTC">20 december 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="21 december 2026 23:49:47 UTC">21 december 2026</span>
   </span>
 
     

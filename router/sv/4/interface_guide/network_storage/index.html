@@ -7499,25 +7499,25 @@
   <!-- Markdown content -->
   <h1 id="network-storage">Network Storage<a class="headerlink" href="#network-storage" title="Permanent link">&para;</a></h1>
 <h2 id="introduction">Introduction<a class="headerlink" href="#introduction" title="Permanent link">&para;</a></h2>
-<p>Nätverkslagring delar filer trådlöst genom att ansluta en USB-enhet eller ett SD-kort till routern. Lagringen blir en delad nätverksenhet för Wi-Fi-anslutna enheter.</p>
-<p>Vissa GL.iNet-modeller har MicroSD(TF)-kortplats och andra USB-port för flashenheter och externa hårddiskar. Samba, WebDAV och DLNA stöder format som NTFS, FAT32 och EXT4.</p>
+<p>Med nätverkslagring kan du dela filer från en USB-enhet eller ett microSD-kort som är anslutet till routern. Enheter i nätverket kan öppna delade mappar med ett kompatibelt fildelningsprotokoll och enligt de konfigurerade åtkomstbehörigheterna.</p>
+<p>Beroende på modell har GL.iNet-routrar en microSD (TF)-kortplats, en USB-port för USB-minnen och bärbara externa hårddiskar eller båda. Du kan dela filer via Samba, WebDAV eller DLNA, beroende på vilka tjänster modellen stöder. Filsystem som stöds är bland annat NTFS, FAT32 och ext4.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <ol>
 <li>
-<p>USB-hårddiskar förbrukar mycket ström. Använd extern strömförsörjning för att undvika fel.</p>
+<p>USB-hårddiskar kan behöva mer ström än routerns USB-port kan leverera. Använd extern strömförsörjning om hårddisken kräver det.</p>
 </li>
 <li>
-<p>Vissa modeller har USB- eller MicroSD-port men stöder inte nätverkslagring på grund av begränsat utrymme.</p>
+<p>Vissa modeller har en USB-port men stöder inte nätverkslagring på grund av begränsat internt flashminne.</p>
 </li>
 <li>
-<p>Webbadministrationspanelen hanterar endast delade mappar. Använd <a href="https://www.gl-inet.com/app/#download-app-glinet" target="_blank">mobilappen</a> för filer.</p>
+<p>I webbadministrationspanelen kan du konfigurera delade mappar, men inte hantera filer. Använd en kompatibel klient enligt beskrivningen nedan eller <a href="https://www.gl-inet.com/app/#download-app-glinet" target="_blank">mobilappen</a> för att hantera filer på lagringsenheten.</p>
 </li>
 </ol>
 </div>
 <h2 id="supported-models">Supported Models<a class="headerlink" href="#supported-models" title="Permanent link">&para;</a></h2>
-<p>Usually, models with USB ports or MicroSD(TF) slots support network storage (i.e. file sharing).</p>
-<p>Network Storage stöds inte på enheter med högst 32MB flashlagring.</p>
+<p>Följande tabell visar vilka modeller som stöder nätverkslagring och vilka tjänster som är tillgängliga för varje modell.</p>
+<p>Nätverkslagring stöds inte på modeller med 32 MB eller mindre internt flashminne.</p>
 <table>
 <thead>
 <tr>
@@ -7717,11 +7717,11 @@
 </tbody>
 </table>
 <h2 id="connect-storage-device">Connect Storage Device<a class="headerlink" href="#connect-storage-device" title="Permanent link">&para;</a></h2>
-<p>Stäng av routern, sätt in TF-kortet och slå på routern.</p>
-<p>Anslut en USB-enhet direkt. Anslut en extern hårddisk till separat strömförsörjning om sådan finns.</p>
+<p>Stäng av routern, sätt i microSD (TF)-kortet och slå sedan på routern igen.</p>
+<p>Anslut en USB-enhet till routerns USB-port. Anslut även extern strömförsörjning om enheten kräver det.</p>
 <p>Logga in och öppna <strong>APPLICATIONS</strong> -&gt; <strong>Network Storage</strong>.</p>
 <p><img alt="network storage" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/network_storage_init.png" /></p>
-<p>Anslut lagringsenheten. När den identifieras visas sidan nedan.</p>
+<p>När routern har identifierat lagringsenheten visar sidan dess information, som i bilden nedan.</p>
 <p><img alt="network storage, disk found" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/disk_found.png" /></p>
 <h2 id="set-up-samba">Set Up Samba<a class="headerlink" href="#set-up-samba" title="Permanent link">&para;</a></h2>
 <ol>
@@ -7729,33 +7729,33 @@
 <p>Aktivera <strong>Enable Samba</strong> och klicka på <strong>Apply</strong>.</p>
 <p><img alt="enable samba" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/samba1.png" /></p>
 <ul>
-<li>Allow Access Samba from WAN: Aktivera om uppströms enheter ska nå Samba.</li>
+<li><strong>Allow Access Samba from WAN</strong>: Aktivera alternativet för att tillåta enheter i nätverket på routerns WAN-sida att komma åt Samba-tjänsten.</li>
 </ul>
 </li>
 <li>
-<p>Klicka på <strong>Quick Setup Share</strong> för delningslänken.</p>
+<p>Klicka på <strong>Quick Setup Share</strong> för att konfigurera en delad mapp.</p>
 <p><img alt="samba quick setup share" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/samba2.png" /></p>
 </li>
 <li>
-<p>Lägg till en användare och klicka på <strong>Next</strong>. Steget hoppas över om ett konto redan finns.</p>
+<p>Lägg till en användare och klicka på <strong>Next</strong>. Steget hoppas över om ett användarkonto för fildelning redan finns.</p>
 <p><img alt="samba add a user" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/samba3.png" /></p>
 </li>
 <li>
-<p>Klicka på triangeln, välj en mapp och klicka på <strong>Next</strong>. Klicka på disknamnet, till exempel disk1_part1, för hela disken.</p>
+<p>Klicka på triangelikonen för att visa mapplistan. Välj en mapp att dela och klicka på <strong>Next</strong>. Välj namnet på en lagringspost (till exempel <code>disk1_part1</code>) för att dela alla underliggande mappar.</p>
 <p><img alt="samba add shared folder" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/samba4.png" /></p>
 </li>
 <li>
 <p>Set up the shared folder.</p>
-<p>Användaren läggs som standard till i <strong>Read-Only User</strong>. Flytta den till <strong>Read-Write User</strong> för skrivning och radering och klicka på <strong>Apply</strong>.</p>
-<p>For security reasons, it is not recommended to enable <strong>Anonymous Access</strong>.</p>
+<p>Den nya användaren läggs som standard till i <strong>Read-Only User</strong>. Ta bort användaren från <strong>Read-Only User</strong> och lägg till användaren i <strong>Read-Write User</strong> för att tillåta ändring eller borttagning av filer. Klicka på <strong>Apply</strong> för att spara inställningarna.</p>
+<p>Låt <strong>Anonymous Access</strong> vara inaktiverat av säkerhetsskäl.</p>
 <p><img alt="samba shared folder settings" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/samba5.png" /></p>
 </li>
 <li>
-<p>Obtain the folder access link.</p>
-<p>Sidan visar länkar för Windows och Unix-liknande system som Android, iOS, macOS och Ubuntu.</p>
-<p>Öppna den delade mappen via Samba med länkarna. Klicka <a href="#samba-client">här</a> för mer information.</p>
+<p>Kopiera mappens åtkomstlänk.</p>
+<p>Sidan visar åtkomstlänkar för Windows och Unix-liknande operativsystem, inklusive macOS, Linux, Android och iOS.</p>
+<p>Använd rätt länk för att öppna den delade mappen. Se <a href="#samba-client">Samba-klient</a> för instruktioner.</p>
 <p><img alt="samba folder access link" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/samba6.png" /></p>
-<p><strong>Obs!</strong> Med <strong>Allow Access Samba from WAN</strong> ersätter du routerns IP (standard 192.168.8.1) i länken med WAN-IP från sidan INTERNET.</p>
+<p><strong>Obs!</strong> Om <strong>Allow Access Samba from WAN</strong> är aktiverat och du öppnar den delade mappen från nätverket på routerns WAN-sida ska du ersätta LAN-IP-adressen i åtkomstlänken (192.168.8.1 som standard) med routerns WAN-IP-adress. Den visas på sidan <strong>INTERNET</strong> i webbadministrationspanelen.</p>
 </li>
 </ol>
 <hr />
@@ -7766,40 +7766,40 @@
 <p><img alt="enable webdav" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/webdav1.png" /></p>
 <ul>
 <li>
-<p>Allow Access WebDAV from WAN: Aktivera om uppströms enheter ska nå WebDAV.</p>
+<p><strong>Allow Access WebDAV from WAN</strong>: Aktivera alternativet för att tillåta enheter i nätverket på routerns WAN-sida att komma åt WebDAV-tjänsten.</p>
 </li>
 <li>
-<p>WebDAV Protocol: <strong>HTTP</strong> är okrypterat och används på egen risk. <strong>HTTPS</strong> är krypterat och använder självsignerat certifikat.</p>
+<p><strong>WebDAV Protocol</strong>: <strong>HTTP</strong> krypterar inte trafiken. <strong>HTTPS</strong> krypterar trafiken och använder ett självsignerat certifikat.</p>
 </li>
 <li>
-<p>WebDAV Port: No need to modify the port number unless there's a conflict. The recommended port number range is 1024 - 65535.</p>
+<p><strong>WebDAV Port</strong>: Behåll standardporten om den inte står i konflikt med en annan tjänst. Om du ändrar den ska du använda en port inom det rekommenderade intervallet 1024–65535.</p>
 </li>
 </ul>
 </li>
 <li>
-<p>Klicka på <strong>Quick Setup Share</strong> för delningslänken.</p>
+<p>Klicka på <strong>Quick Setup Share</strong> för att konfigurera en delad mapp.</p>
 <p><img alt="Snabbinställning av WebDAV-delning" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/webdav2.png" /></p>
 </li>
 <li>
-<p>Lägg till en användare och klicka på <strong>Next</strong>. Steget hoppas över om ett konto redan finns.</p>
+<p>Lägg till en användare och klicka på <strong>Next</strong>. Steget hoppas över om ett användarkonto för fildelning redan finns.</p>
 <p><img alt="webdav add a user" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/webdav3.png" /></p>
 </li>
 <li>
-<p>Klicka på triangeln, välj en mapp och klicka på <strong>Next</strong>. Klicka på disknamnet, till exempel disk1_part1, för hela disken.</p>
+<p>Klicka på triangelikonen för att visa mapplistan. Välj en mapp att dela och klicka på <strong>Next</strong>. Välj namnet på en lagringspost (till exempel <code>disk1_part1</code>) för att dela alla underliggande mappar.</p>
 <p><img alt="webdav add shared folder" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/webdav4.png" /></p>
 </li>
 <li>
 <p>Set up the shared folder.</p>
-<p>Användaren läggs som standard till i <strong>Read-Only User</strong>. Flytta den till <strong>Read-Write User</strong> för skrivning och radering och klicka på <strong>Apply</strong>.</p>
-<p>For security reasons, it is not recommended to enable <strong>Anonymous Access</strong>.</p>
+<p>Den nya användaren läggs som standard till i <strong>Read-Only User</strong>. Ta bort användaren från <strong>Read-Only User</strong> och lägg till användaren i <strong>Read-Write User</strong> för att tillåta ändring eller borttagning av filer. Klicka på <strong>Apply</strong> för att spara inställningarna.</p>
+<p>Låt <strong>Anonymous Access</strong> vara inaktiverat av säkerhetsskäl.</p>
 <p><img alt="webdav shared folder settings" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/webdav5.png" /></p>
 </li>
 <li>
-<p>Obtain folder access link.</p>
-<p>Sidan visar länkar för Windows och Unix-liknande system som Android, iOS, macOS och Ubuntu.</p>
-<p>Öppna den delade mappen via WebDAV med länkarna. Klicka <a href="#webdav-client">här</a> för mer information.</p>
+<p>Kopiera mappens åtkomstlänk.</p>
+<p>Sidan visar åtkomstlänkar för Windows och Unix-liknande operativsystem, inklusive macOS, Linux, Android och iOS.</p>
+<p>Använd rätt länk för att öppna den delade mappen. Se <a href="#webdav-client">WebDAV-klient</a> för instruktioner.</p>
 <p><img alt="webdav folder access link" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/webdav6.png" /></p>
-<p><strong>Obs!</strong> Med <strong>Allow Access WebDAV from WAN</strong> ersätter du routerns IP (standard 192.168.8.1) i länken med WAN-IP från sidan INTERNET.</p>
+<p><strong>Obs!</strong> Om <strong>Allow Access WebDAV from WAN</strong> är aktiverat och du öppnar den delade mappen från nätverket på routerns WAN-sida ska du ersätta LAN-IP-adressen i åtkomstlänken (192.168.8.1 som standard) med routerns WAN-IP-adress. Den visas på sidan <strong>INTERNET</strong> i webbadministrationspanelen.</p>
 </li>
 </ol>
 <hr />
@@ -7810,11 +7810,11 @@
 <p><img alt="enable dlna" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/dlna1.png" /></p>
 </li>
 <li>
-<p>Ändra Share Path till höger vid behov.</p>
+<p>Ändra <strong>Share Path</strong> vid behov.</p>
 <p><img alt="dlna share path" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/dlna2.png" /></p>
 </li>
 <li>
-<p>Anslut smart-TV:n till routern. DLNA-servern hittas automatiskt.</p>
+<p>Anslut en DLNA-kompatibel smart-tv till routerns nätverk och använd sedan tv:ns mediaspelare för att hitta DLNA-servern.</p>
 </li>
 </ol>
 <hr />
@@ -7822,70 +7822,70 @@
 <div class="tabbed-set tabbed-alternate" data-tabs="1:4"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><input id="__tabbed_1_3" name="__tabbed_1" type="radio" /><input id="__tabbed_1_4" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Windows</label><label for="__tabbed_1_2">macOS</label><label for="__tabbed_1_3">Android</label><label for="__tabbed_1_4">iOS</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<p>Windows 11 används som exempel och gäller även Windows 10.</p>
+<p>Följande exempel använder Windows 11. Stegen är liknande i Windows 10, men menyalternativen kan skilja sig åt.</p>
 <p>Öppna Utforskaren, högerklicka på <strong>This PC</strong> och välj <strong>Show more options</strong> -&gt; <strong>Add a network location</strong>.</p>
 <p><img alt="windows 11 add network location" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/samba_client/windows11_add_network_location.png" /></p>
 <p>Klicka på <strong>Choose a custom network location</strong> och <strong>Next</strong>.</p>
 <p><img alt="windows 11 add network location" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/samba_client/windows11_add_network_location_2.png" /></p>
-<p>Ange Samba-länken och klicka på <strong>Next</strong>.</p>
+<p>Ange åtkomstlänken för Windows som visas i Samba-inställningarna och klicka på <strong>Next</strong>.</p>
 <p><img alt="windows 11 add network location" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/samba_client/windows11_add_network_location_3.png" /></p>
-<p>Namnge platsen och klicka på <strong>Next</strong>.</p>
+<p>Ange ett namn för nätverksplatsen och klicka på <strong>Next</strong>.</p>
 <p><img alt="windows 11 add network location" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/samba_client/windows11_add_network_location_4.png" /></p>
 <p>Click <strong>Finish</strong>.</p>
 <p><img alt="windows 11 add network location" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/samba_client/windows11_add_network_location_5.png" /></p>
-<p>Ange användarnamn och lösenord om det efterfrågas och klicka på <strong>OK</strong>.</p>
+<p>Ange användarnamn och lösenord för fildelning om du uppmanas till det och klicka på <strong>OK</strong>.</p>
 <p><img alt="windows 11 add network location" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/samba_client/windows11_add_network_location_6.png" /></p>
 </div>
 <div class="tabbed-block">
-<p>Samba kan öppnas via Finder.</p>
-<p>Öppna Finder och välj Go -&gt; Connect to Server. Klistra in Samba-länken.</p>
+<p>Använd Finder för att öppna den delade mappen via SMB.</p>
+<p>Öppna Finder och välj <strong>Go</strong> -&gt; <strong>Connect to Server</strong> i menyraden. Klistra in åtkomstlänken för Unix-liknande system som visas i Samba-inställningarna.</p>
 <p><img alt="network storage, mac os finder connect to server" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/samba_client/finder_connect_to_server.png" /></p>
-<p>Ange användarnamnet och lösenordet från <strong>Shared Folder Settings</strong>.</p>
-<p>Välj <strong>Guest</strong> för anonym åtkomst.</p>
+<p>Ange användarnamnet och lösenordet som du skapade när du konfigurerade den delade mappen när du uppmanas till det.</p>
+<p>Om <strong>Anonymous Access</strong> är aktiverat väljer du <strong>Guest</strong> i stället.</p>
 <p><img alt="network storage, mac os finder connect to server username password" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/samba_client/finder_username_password.png" /></p>
-<p>Klicka på <strong>Continue</strong>. Samba visas i Finders sidofält.</p>
+<p>Klicka på <strong>Continue</strong>. Den anslutna servern visas i Finders sidofält.</p>
 <p><img alt="network storage, mac os finder samba connected" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/samba_client/finder_samba_connected.png" /></p>
 </div>
 <div class="tabbed-block">
-<p>Flera Android-appar stöder Samba, till exempel <a href="https://play.google.com/store/apps/details?id=com.cxinventor.file.explorer&amp;hl=en&amp;gl=US" target="_blank">Cx File Explorer</a>.</p>
-<p>Klicka på <strong>NETWORK</strong> på startsidan.</p>
+<p>Många Android-appar stöder fildelning via SMB. Följande exempel använder <a href="https://play.google.com/store/apps/details?id=com.cxinventor.file.explorer&amp;hl=en&amp;gl=US" target="_blank">Cx File Explorer</a>.</p>
+<p>Tryck på <strong>NETWORK</strong> på startskärmen.</p>
 <p><img alt="cx file explorer home page" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/samba_client/cx_file_explorer_home.png" width="400" /></p>
-<p>Click <strong>New Location</strong>.</p>
+<p>Tryck på <strong>New Location</strong>.</p>
 <p><img alt="Ny plats i Cx File Explorer" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/samba_client/cx_file_explorer_new_location.png" width="400" /></p>
-<p>Click <strong>SMB</strong>.</p>
+<p>Tryck på <strong>SMB</strong>.</p>
 <p><img alt="Val av SMB i Cx File Explorer" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/samba_client/cx_file_explorer_remote.png" width="350" /></p>
 <p>Ange <strong>Host</strong>, <strong>Username</strong> och <strong>Password</strong>. Markera <strong>Anonymous</strong> för anonym åtkomst.</p>
 <p><img alt="Anslutningsinställningar för SMB i Cx File Explorer" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/samba_client/cx_file_explorer_smb.png" width="350" /></p>
 </div>
 <div class="tabbed-block">
-<p>iOS-appen <a href="https://apps.apple.com/us/app/files/id1232058109" target="_blank">Files</a> och exempelvis <a href="https://apps.apple.com/us/app/documents-file-reader-browser/id364901807" target="_blank">Documents</a> stöder Samba.</p>
-<p>Följande avsnitt beskriver anslutning med <strong>Files</strong> respektive <strong>Documents</strong>.</p>
+<p>iOS-appen <a href="https://apps.apple.com/us/app/files/id1232058109" target="_blank">Files</a> stöder fildelning via SMB. Du kan också använda andra appar, till exempel <a href="https://apps.apple.com/us/app/documents-file-reader-browser/id364901807" target="_blank">Documents</a>.</p>
+<p>Följande exempel visar hur du öppnar den delade mappen med respektive app.</p>
 <ul>
 <li>
-<p>Guide of connect to Samba server by <a href="https://apps.apple.com/us/app/files/id1232058109" target="_blank">Files</a> app.</p>
-<p>Öppna <strong>Files</strong>. Den är normalt installerad men kan behöva installeras om från App Store.</p>
+<p>Ansluta till en Samba-server med appen <a href="https://apps.apple.com/us/app/files/id1232058109" target="_blank">Files</a>.</p>
+<p>Öppna appen <strong>Files</strong>. Om du tidigare har tagit bort den installerar du den igen från App Store.</p>
 <p><img alt="search files on iphone" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/samba_client/ios15-iphone-12-pro-home-screen-search-files.jpg" width="300" /></p>
-<p>Öppna fliken <strong>Browse</strong> och tryck på ikonen "…" uppe till höger.</p>
+<p>Tryck på fliken <strong>Browse</strong> längst ned på skärmen och sedan på knappen <strong>More</strong> (tre punkter) i det övre högra hörnet.</p>
 <p><img alt="ios files set up SMB" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/samba_client/ios_files_smb_1.png" width="560" /></p>
-<p>Tryck på <strong>Connect to Server</strong>, ange serverns URL från <a href="#set-up-samba">Shared Link</a> och tryck på <strong>Next</strong>.</p>
+<p>Tryck på <strong>Connect to Server</strong>. Ange åtkomstlänken för Unix-liknande system från <a href="#set-up-samba">Konfigurera Samba</a> och tryck på <strong>Connect</strong>.</p>
 <p><img alt="ios files set up SMB" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/samba_client/ios_files_smb_2.png" width="560" /></p>
-<p>För en skyddad resurs väljer du <strong>Registered User</strong> och anger <strong>Name</strong> och <strong>Password</strong>. Välj Guest för <strong>Anonymous Access</strong>.</p>
+<p>Välj <strong>Registered User</strong> och ange användarnamn och lösenord för fildelning i fälten <strong>Name</strong> och <strong>Password</strong>. Om <strong>Anonymous Access</strong> är aktiverat väljer du <strong>Guest</strong> i stället.</p>
 <p><img alt="ios files set up SMB" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/samba_client/ios_files_smb_3.png" width="560" /></p>
-<p>Tryck på <strong>Next</strong> för att ansluta och visa tillgängliga resurser.</p>
+<p>Tryck på <strong>Next</strong> för att ansluta till servern och visa de tillgängliga delade mapparna.</p>
 <p><img alt="ios files set up SMB" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/samba_client/ios_files_smb_4.png" width="560" /></p>
-<p>Samba-resursen visas längst ned under <strong>Shared</strong>.</p>
+<p>Den anslutna servern visas under <strong>Shared</strong> på fliken <strong>Browse</strong>.</p>
 <p><img alt="ios files set up SMB" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/samba_client/ios_files_smb_5.png" width="560" /></p>
 </li>
 <li>
-<p>Guide of connect to Samba server by <a href="https://apps.apple.com/us/app/documents-file-reader-browser/id364901807" target="_blank">Documents</a> app.</p>
-<p>Klicka på plusknappen nere till höger.</p>
+<p>Ansluta till en Samba-server med appen <a href="https://apps.apple.com/us/app/documents-file-reader-browser/id364901807" target="_blank">Documents</a>.</p>
+<p>Tryck på plusknappen i det nedre högra hörnet.</p>
 <p><img alt="documents samba" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/webdav_client/documents_1.png" width="560" /></p>
-<p>Click <strong>Add Connection</strong>.</p>
+<p>Tryck på <strong>Add Connection</strong>.</p>
 <p><img alt="documents samba" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/webdav_client/documents_2.png" width="560" /></p>
-<p>Click <strong>Windows SMB</strong>.</p>
+<p>Tryck på <strong>Windows SMB</strong>.</p>
 <p><img alt="documents samba" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/webdav_client/documents_3.png" width="560" /></p>
-<p><strong>Title</strong> är anslutningsnamn, <strong>URL</strong> åtkomstlänk och <strong>Login</strong> användarnamn. Lämna Login och Password tomma för anonym åtkomst.</p>
-<p>Klicka på <strong>Done</strong>.</p>
+<p>Ange ett namn för anslutningen i <strong>Title</strong>, åtkomstlänken i <strong>URL</strong> och användarnamn och lösenord för fildelning i <strong>Login</strong> och <strong>Password</strong>. Om <strong>Anonymous Access</strong> är aktiverat lämnar du <strong>Login</strong> och <strong>Password</strong> tomma.</p>
+<p>Tryck på <strong>Done</strong> för att spara anslutningen.</p>
 <p><img alt="documents samba" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/samba_client/documents_4_samba.png" width="560" /></p>
 </li>
 </ul>
@@ -7896,64 +7896,69 @@
 <div class="tabbed-set tabbed-alternate" data-tabs="2:4"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><input id="__tabbed_2_2" name="__tabbed_2" type="radio" /><input id="__tabbed_2_3" name="__tabbed_2" type="radio" /><input id="__tabbed_2_4" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1">Windows</label><label for="__tabbed_2_2">macOS</label><label for="__tabbed_2_3">Android</label><label for="__tabbed_2_4">iOS</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<p>WebDAV stöds av bland annat <a href="https://www.raidrive.com/" target="_blank">RaiDrive</a>, <a href="https://cyberduck.io/download/" target="_blank">Cyberduck</a> och <a href="https://winscp.net/eng/index.php" target="_blank">WinSCP</a>.</p>
-<p>Here is an example of RaiDrive.</p>
+<p>Många Windows-program stöder WebDAV, bland annat <a href="https://www.raidrive.com/" target="_blank">RaiDrive</a>, <a href="https://cyberduck.io/download/" target="_blank">Cyberduck</a> och <a href="https://winscp.net/eng/index.php" target="_blank">WinSCP</a>.</p>
+<p>Följande exempel använder RaiDrive.</p>
 <p>Klicka på knappen <strong>Add</strong> högst upp.</p>
 <p><img alt="RaiDrive WebDAV" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/webdav_client/raidrive_add.png" /></p>
 <p>Klicka på <strong>NAS</strong> -&gt; <strong>WebDAV</strong> under <strong>Storage</strong>.</p>
-<p>In the <strong>Address</strong> area, check/uncheck the checkbox near Address to switch https/http, enter the address.</p>
-<p>Ange användarnamn och lösenord under <strong>Account</strong> eller markera <strong>Anonymous</strong>.</p>
-<p>Klicka på <strong>Connect</strong> för att lägga till en X-enhet i Utforskaren.</p>
+<p>Markera eller avmarkera kryssrutan bredvid <strong>Address</strong> under <strong>Address</strong> för att välja HTTPS eller HTTP och ange sedan adressen. Använd protokollet som är konfigurerat i routerns WebDAV-inställningar.</p>
+<p>Ange användarnamn och lösenord för fildelning under <strong>Account</strong>. Om <strong>Anonymous Access</strong> är aktiverat på routern väljer du <strong>Anonymous</strong> i stället.</p>
+<p>Klicka på <strong>Connect</strong>. Den delade mappen visas i Utforskaren under den valda enhetsbeteckningen.</p>
 <p><img alt="RaiDrive WebDAV" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/webdav_client/raidrive_new_drive_webdav.png" /></p>
 </div>
 <div class="tabbed-block">
 <p>WebDAV stöds av appar som <a href="https://apps.apple.com/hk/app/fe-file-explorer/id1444382558?l=en&amp;mt=12" target="_blank">FE File Explorer</a> och <a href="https://cyberduck.io/download/" target="_blank">Cyberduck</a>.</p>
-<p>Here is an example of FE File Explorer.</p>
+<p>Följande exempel använder FE File Explorer.</p>
 <p>Klicka på knappen <strong>Add</strong> högst upp.</p>
 <p><img alt="FE File Explorer WebDAV" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/webdav_client/fe_file_explorer_add.png" /></p>
 <p>Select <strong>WebDAV</strong>.</p>
 <p><img alt="FE File Explorer WebDAV" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/webdav_client/fe_file_explorer_webdav.png" /></p>
-<p>Ange anslutningsinställningar. Lämna <strong>User Name</strong> och <strong>Password</strong> tomma för anonym åtkomst. Klicka på <strong>Save &amp; Connect</strong>.</p>
+<p>Ange anslutningsinställningarna. Om <strong>Anonymous Access</strong> är aktiverat på routern lämnar du <strong>User Name</strong> och <strong>Password</strong> tomma. Klicka på <strong>Save &amp; Connect</strong>.</p>
 <p><img alt="FE File Explorer WebDAV" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/webdav_client/fe_file_explorer_webdav_connection_setting.png" /></p>
-<p>Varningen <em>The following secure server (null) uses an untrusted certificate. Trust this server?</em> kan visas eftersom routern använder ett självsignerat certifikat. Godkänn servern.</p>
+<p>När du ansluter via HTTPS kan en certifikatvarning visas eftersom routern använder ett självsignerat certifikat. Kontrollera att serveradressen stämmer överens med din router innan du accepterar certifikatet.</p>
 </div>
 <div class="tabbed-block">
-<p>Flera Android-appar stöder WebDAV, till exempel <a href="https://play.google.com/store/apps/details?id=com.cxinventor.file.explorer&amp;hl=en&amp;gl=US" target="_blank">Cx File Explorer</a>.</p>
-<p><strong>Obs!</strong> Cx File Explorer stöder inte anonym åtkomst.</p>
-<p>Klicka på <strong>NETWORK</strong> på startsidan.</p>
+<p>Många Android-appar stöder WebDAV. Följande exempel använder <a href="https://play.google.com/store/apps/details?id=com.cxinventor.file.explorer&amp;hl=en&amp;gl=US" target="_blank">Cx File Explorer</a>.</p>
+<p><strong>Obs!</strong> Cx File Explorer stöder inte anonym åtkomst för WebDAV-anslutningar.</p>
+<p>Tryck på <strong>NETWORK</strong> på startskärmen.</p>
 <p><img alt="cx file explorer home page" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/samba_client/cx_file_explorer_home.png" width="380" /></p>
-<p>Click <strong>New Location</strong>.</p>
+<p>Tryck på <strong>New Location</strong>.</p>
 <p><img alt="Ny plats i Cx File Explorer" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/samba_client/cx_file_explorer_new_location.png" width="380" /></p>
-<p>Click <strong>WebDAV</strong>.</p>
+<p>Tryck på <strong>WebDAV</strong>.</p>
 <p><img alt="Val av WebDAV i Cx File Explorer" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/samba_client/cx_file_explorer_remote.png" width="380" /></p>
-<p>Input the <strong>Host</strong>, <strong>Port</strong>, <strong>Username</strong>, <strong>Password</strong>.</p>
+<p>Ange <strong>Host</strong>, <strong>Port</strong>, <strong>Username</strong> och <strong>Password</strong>.</p>
 <p><img alt="Anslutningsinställningar för WebDAV i Cx File Explorer" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/webdav_client/cx_file_explorer_webdav.png" width="380" /></p>
 </div>
 <div class="tabbed-block">
-<p>Flera iOS-appar stöder WebDAV, till exempel <a href="https://apps.apple.com/us/app/documents-file-reader-browser/id364901807" target="_blank">Documents</a>.</p>
-<p>Klicka på plusknappen nere till höger.</p>
+<p>Många iOS-appar stöder WebDAV. Följande exempel använder <a href="https://apps.apple.com/us/app/documents-file-reader-browser/id364901807" target="_blank">Documents</a>.</p>
+<p>Tryck på plusknappen i det nedre högra hörnet.</p>
 <p><img alt="documents WebDAV" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/webdav_client/documents_1.png" width="380" /></p>
-<p>Click <strong>Add Connection</strong>.</p>
+<p>Tryck på <strong>Add Connection</strong>.</p>
 <p><img alt="documents WebDAV" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/webdav_client/documents_2.png" width="380" /></p>
-<p>Click <strong>WebDAV Server</strong>.</p>
+<p>Tryck på <strong>WebDAV Server</strong>.</p>
 <p><img alt="documents WebDAV" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/webdav_client/documents_3.png" width="380" /></p>
-<p><strong>Title</strong> är anslutningsnamn, <strong>URL</strong> åtkomstlänk och <strong>Login</strong> användarnamn.</p>
-<p>Klicka på <strong>Done</strong>.</p>
+<p>Ange ett namn för anslutningen i <strong>Title</strong>, åtkomstlänken i <strong>URL</strong> och användarnamn och lösenord för fildelning i <strong>Login</strong> och <strong>Password</strong>.</p>
+<p>Tryck på <strong>Done</strong> för att spara anslutningen.</p>
 <p><img alt="documents WebDAV" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/webdav_client/documents_4_webdav.png" width="380" /></p>
 </div>
 </div>
 </div>
 <h2 id="using-mobile-app">Using Mobile App<a class="headerlink" href="#using-mobile-app" title="Permanent link">&para;</a></h2>
-<p>Webbadministrationspanelen hanterar endast delade mappar. Använd <a href="https://www.gl-inet.com/app/#download-app-glinet" target="_blank">mobilappen</a> för filer.</p>
+<p>I webbadministrationspanelen kan du konfigurera delade mappar, men inte hantera filer. Du kan använda <a href="https://www.gl-inet.com/app/#download-app-glinet" target="_blank">mobilappen</a> för att hantera filer när du är ansluten till routern via det lokala nätverket.</p>
 <ul>
 <li>
-<p>Via <strong>lokalt nätverk</strong> visar appen lagringsenheten och kapaciteten och stöder läsning/skrivning.</p>
+<p>När du ansluter till routern med appen via det <strong>lokala nätverket</strong> kan du visa lagringsenheten och dess kapacitet samt läsa och skriva filer.</p>
 </li>
 <li>
-<p>Via <strong>molnet</strong> visas lagringsenheten och kapaciteten utan läs-/skrivåtkomst.</p>
+<p>När du ansluter till routern med appen via <strong>molnet</strong> kan du visa lagringsenheten och dess kapacitet, men inte läsa eller skriva filer.</p>
 </li>
 </ul>
 <hr />
+<p>Relaterade artiklar:</p>
+<ul>
+<li><a href="../../faq/macos_cannot_write_samba/">macOS kan inte skriva till en Samba-resurs</a></li>
+<li><a href="../../tutorials/winscp_share_file/">Använd WinSCP för att komma åt delade filer</a></li>
+</ul>
 <p>Har du fortfarande frågor? Besök vårt <a href="https://forum.gl-inet.com" target="_blank">communityforum</a> eller <a href="https://www.gl-inet.com/contacts/" target="_blank">kontakta oss</a>.</p>
 
   <!-- Last update of source file -->
@@ -7979,7 +7984,7 @@
     <span class="md-icon" title="Senast uppdaterad">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1-2.1-2M12.5 7v5.2l4 2.4-1 1L11 13V7h1.5M11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2v1.8Z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="20 december 2026 03:13:20 UTC">20 december 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="21 december 2026 23:49:47 UTC">21 december 2026</span>
   </span>
 
     

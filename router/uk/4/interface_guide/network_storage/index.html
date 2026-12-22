@@ -7499,25 +7499,25 @@
   <!-- Markdown content -->
   <h1 id="network-storage">Мережеве сховище<a class="headerlink" href="#network-storage" title="Permanent link">&para;</a></h1>
 <h2 id="introduction">Вступ<a class="headerlink" href="#introduction" title="Permanent link">&para;</a></h2>
-<p>Мережеве сховище дає змогу бездротово обмінюватися файлами між пристроями, підключивши USB-накопичувач або SD-карту до маршрутизатора. Маршрутизатор перетворює накопичувач на спільний мережевий диск, доступний усім пристроям, підключеним через Wi-Fi.</p>
-<p>Деякі моделі GL.iNet мають слоти для карт MicroSD(TF), інші — порти USB для флешнакопичувачів і портативних зовнішніх жорстких дисків. Для цих накопичувачів можна налаштувати Samba, WebDAV і DLNA. Підтримуються поширені формати, зокрема NTFS, FAT32 та EXT4.</p>
+<p>Мережеве сховище дає змогу ділитися файлами з USB-накопичувача або карти microSD, підключених до маршрутизатора. Пристрої в мережі можуть отримувати доступ до спільних папок за допомогою підтримуваного протоколу спільного доступу до файлів відповідно до налаштованих дозволів доступу.</p>
+<p>Залежно від моделі маршрутизатори GL.iNet мають слот для карти microSD (TF), порт USB для флешнакопичувачів і портативних зовнішніх жорстких дисків або обидва роз’єми. Можна ділитися файлами через Samba, WebDAV або DLNA залежно від служб, які підтримує ваша модель. Підтримувані файлові системи включають NTFS, FAT32 та ext4.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <ol>
 <li>
-<p>Жорсткий диск USB споживає багато енергії. Використовуйте зовнішнє джерело живлення, інакше можуть виникати збої.</p>
+<p>Жорстким дискам USB може знадобитися більше живлення, ніж здатен забезпечити порт USB маршрутизатора. Використовуйте зовнішнє джерело живлення, якщо воно потрібне накопичувачу.</p>
 </li>
 <li>
-<p>Деякі моделі мають порт USB або слот MicroSD, але через обмежений обсяг пам’яті не підтримують мережеве сховище.</p>
+<p>Деякі моделі мають порт USB, але не підтримують мережеве сховище через обмежений обсяг внутрішньої флешпам’яті.</p>
 </li>
 <li>
-<p>Вебпанель адміністрування дозволяє керувати лише спільними папками. Для керування файлами на накопичувачі використовуйте <a href="https://www.gl-inet.com/app/#download-app-glinet" target="_blank">мобільний застосунок</a>.</p>
+<p>Вебпанель адміністрування дає змогу налаштовувати спільні папки, але не керувати файлами. Для керування файлами на накопичувачі використовуйте сумісний клієнт, як описано нижче, або <a href="https://www.gl-inet.com/app/#download-app-glinet" target="_blank">мобільний застосунок</a>.</p>
 </li>
 </ol>
 </div>
 <h2 id="supported-models">Підтримувані моделі<a class="headerlink" href="#supported-models" title="Permanent link">&para;</a></h2>
-<p>Зазвичай моделі з портами USB або слотами MicroSD(TF) підтримують мережеве сховище, тобто спільний доступ до файлів.</p>
-<p>Пристрої з обсягом флешпам’яті 32MB або менше поки не підтримують мережеве сховище.</p>
+<p>У таблиці нижче наведено моделі, які підтримують мережеве сховище, та служби, доступні для кожної моделі.</p>
+<p>Моделі з обсягом внутрішньої флешпам’яті 32 MB або менше не підтримують мережеве сховище.</p>
 <table>
 <thead>
 <tr>
@@ -7717,11 +7717,11 @@
 </tbody>
 </table>
 <h2 id="connect-storage-device">Підключення накопичувача<a class="headerlink" href="#connect-storage-device" title="Permanent link">&para;</a></h2>
-<p>Щоб вставити карту TF, спочатку вимкніть маршрутизатор, вставте карту й увімкніть маршрутизатор знову.</p>
-<p>USB-накопичувач можна підключити безпосередньо до порту USB. Якщо портативний зовнішній жорсткий диск має окреме джерело живлення, підключіть його.</p>
+<p>Щоб вставити карту microSD (TF), вимкніть маршрутизатор, вставте карту та знову ввімкніть маршрутизатор.</p>
+<p>Підключіть USB-накопичувач до порту USB маршрутизатора. Якщо накопичувачу потрібне зовнішнє джерело живлення, підключіть і його.</p>
 <p>Увійдіть у вебпанель адміністрування маршрутизатора та відкрийте <strong>APPLICATIONS</strong> -&gt; <strong>Network Storage</strong>.</p>
 <p><img alt="Мережеве сховище" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/network_storage_init.png" /></p>
-<p>Підключіть накопичувач. Коли його буде виявлено, сторінка матиме вигляд, показаний нижче.</p>
+<p>Коли маршрутизатор виявить накопичувач, на сторінці з’являться відомості про нього, як показано нижче.</p>
 <p><img alt="Накопичувач виявлено" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/disk_found.png" /></p>
 <h2 id="set-up-samba">Налаштування Samba<a class="headerlink" href="#set-up-samba" title="Permanent link">&para;</a></h2>
 <ol>
@@ -7729,33 +7729,33 @@
 <p>Увімкніть <strong>Enable Samba</strong> та натисніть <strong>Apply</strong>.</p>
 <p><img alt="Увімкнення Samba" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/samba1.png" /></p>
 <ul>
-<li>Allow Access Samba from WAN: увімкніть, щоб пристрої мережі вищого рівня могли отримувати доступ до сервісу Samba.</li>
+<li><strong>Allow Access Samba from WAN</strong>: увімкніть цю опцію, щоб дозволити пристроям у мережі з боку WAN маршрутизатора отримувати доступ до служби Samba.</li>
 </ul>
 </li>
 <li>
-<p>Натисніть <strong>Quick Setup Share</strong>, щоб налаштувати посилання для спільного доступу.</p>
+<p>Натисніть <strong>Quick Setup Share</strong>, щоб налаштувати спільну папку.</p>
 <p><img alt="Швидке налаштування спільного доступу Samba" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/samba2.png" /></p>
 </li>
 <li>
-<p>Додайте користувача та натисніть <strong>Next</strong>. Якщо обліковий запис уже є, цей крок буде пропущено.</p>
+<p>Додайте користувача та натисніть <strong>Next</strong>. Цей крок пропускається, якщо обліковий запис користувача для спільного доступу до файлів уже існує.</p>
 <p><img alt="Додавання користувача Samba" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/samba3.png" /></p>
 </li>
 <li>
-<p>Натисніть піктограму трикутника, щоб показати всі папки. Виберіть папку для спільного доступу та натисніть <strong>Next</strong>. Щоб надати доступ до всього диска, натисніть його назву, наприклад disk1_part1.</p>
+<p>Натисніть піктограму трикутника, щоб розгорнути список папок. Виберіть папку для спільного доступу та натисніть <strong>Next</strong>. Щоб надати доступ до всіх папок у певному записі сховища, виберіть його назву (наприклад, <code>disk1_part1</code>).</p>
 <p><img alt="Вибір спільної папки Samba" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/samba4.png" /></p>
 </li>
 <li>
 <p>Налаштуйте спільну папку.</p>
-<p>Користувача, створеного на попередньому кроці, за замовчуванням буде додано до <strong>Read-Only User</strong>. Щоб дозволити йому записувати або видаляти файли, вилучіть його з Read-Only User, додайте до <strong>Read-Write User</strong> та натисніть <strong>Apply</strong>.</p>
-<p>З міркувань безпеки не рекомендовано вмикати <strong>Anonymous Access</strong>.</p>
+<p>Нового користувача за замовчуванням додано до <strong>Read-Only User</strong>. Щоб дозволити йому змінювати або видаляти файли, вилучіть його з <strong>Read-Only User</strong> і додайте до <strong>Read-Write User</strong>. Натисніть <strong>Apply</strong>, щоб зберегти налаштування.</p>
+<p>З міркувань безпеки залиште <strong>Anonymous Access</strong> вимкненим.</p>
 <p><img alt="Права доступу до спільної папки Samba" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/samba5.png" /></p>
 </li>
 <li>
-<p>Отримайте посилання для доступу до папки.</p>
-<p>На сторінці відобразяться посилання для Windows і Unix-подібних ОС, зокрема Android, iOS, macOS, Ubuntu тощо.</p>
-<p>Відкрийте спільну папку через сервіс Samba за цими посиланнями. Докладні інструкції наведено <a href="#samba-client">тут</a>.</p>
+<p>Скопіюйте посилання для доступу до папки.</p>
+<p>На сторінці відображаються посилання для доступу з Windows і Unix-подібних операційних систем, зокрема macOS, Linux, Android та iOS.</p>
+<p>Використовуйте відповідне посилання для доступу до спільної папки. Інструкції наведено в розділі <a href="#samba-client">Клієнт Samba</a>.</p>
 <p><img alt="Посилання для доступу до папки Samba" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/samba6.png" /></p>
-<p><strong>Примітка:</strong> якщо увімкнено <strong>Allow Access Samba from WAN</strong> і ви відкриваєте спільну папку з мережі вищого рівня, замініть у посиланні IP-адресу маршрутизатора (за замовчуванням 192.168.8.1) на його IP-адресу WAN. Її можна знайти на сторінці INTERNET у вебпанелі адміністрування.</p>
+<p><strong>Примітка:</strong> якщо увімкнено <strong>Allow Access Samba from WAN</strong> і ви отримуєте доступ до спільної папки з мережі з боку WAN маршрутизатора, замініть у посиланні IP-адресу LAN (за замовчуванням 192.168.8.1) на IP-адресу WAN маршрутизатора, наведену на сторінці <strong>INTERNET</strong> у вебпанелі адміністрування.</p>
 </li>
 </ol>
 <hr />
@@ -7766,40 +7766,40 @@
 <p><img alt="Увімкнення WebDAV" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/webdav1.png" /></p>
 <ul>
 <li>
-<p>Allow Access WebDAV from WAN: увімкніть, щоб пристрої мережі вищого рівня могли отримувати доступ до сервісу WebDAV.</p>
+<p><strong>Allow Access WebDAV from WAN</strong>: увімкніть цю опцію, щоб дозволити пристроям у мережі з боку WAN маршрутизатора отримувати доступ до служби WebDAV.</p>
 </li>
 <li>
-<p>WebDAV Protocol: <strong>HTTP</strong> не використовує шифрування; користуйтеся ним на власний ризик. <strong>HTTPS</strong> використовує шифрування та самопідписаний сертифікат.</p>
+<p><strong>WebDAV Protocol</strong>: <strong>HTTP</strong> не шифрує трафік. <strong>HTTPS</strong> шифрує трафік і використовує самопідписаний сертифікат.</p>
 </li>
 <li>
-<p>WebDAV Port: змінюйте номер порту лише за наявності конфлікту. Рекомендований діапазон портів — 1024 - 65535.</p>
+<p><strong>WebDAV Port</strong>: залиште порт за замовчуванням, якщо він не конфліктує з іншою службою. Якщо змінюєте його, використовуйте порт із рекомендованого діапазону 1024–65535.</p>
 </li>
 </ul>
 </li>
 <li>
-<p>Натисніть <strong>Quick Setup Share</strong>, щоб налаштувати посилання для спільного доступу.</p>
+<p>Натисніть <strong>Quick Setup Share</strong>, щоб налаштувати спільну папку.</p>
 <p><img alt="Швидке налаштування спільного доступу через WebDAV" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/webdav2.png" /></p>
 </li>
 <li>
-<p>Додайте користувача та натисніть <strong>Next</strong>. Якщо обліковий запис уже є, цей крок буде пропущено.</p>
+<p>Додайте користувача та натисніть <strong>Next</strong>. Цей крок пропускається, якщо обліковий запис користувача для спільного доступу до файлів уже існує.</p>
 <p><img alt="Додавання користувача WebDAV" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/webdav3.png" /></p>
 </li>
 <li>
-<p>Натисніть піктограму трикутника, щоб показати всі папки. Виберіть папку для спільного доступу та натисніть <strong>Next</strong>. Щоб надати доступ до всього диска, натисніть його назву, наприклад disk1_part1.</p>
+<p>Натисніть піктограму трикутника, щоб розгорнути список папок. Виберіть папку для спільного доступу та натисніть <strong>Next</strong>. Щоб надати доступ до всіх папок у певному записі сховища, виберіть його назву (наприклад, <code>disk1_part1</code>).</p>
 <p><img alt="Вибір спільної папки WebDAV" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/webdav4.png" /></p>
 </li>
 <li>
 <p>Налаштуйте спільну папку.</p>
-<p>Користувача, створеного на попередньому кроці, за замовчуванням буде додано до <strong>Read-Only User</strong>. Щоб дозволити йому записувати або видаляти файли, вилучіть його з Read-Only User, додайте до <strong>Read-Write User</strong> та натисніть <strong>Apply</strong>.</p>
-<p>З міркувань безпеки не рекомендовано вмикати <strong>Anonymous Access</strong>.</p>
+<p>Нового користувача за замовчуванням додано до <strong>Read-Only User</strong>. Щоб дозволити йому змінювати або видаляти файли, вилучіть його з <strong>Read-Only User</strong> і додайте до <strong>Read-Write User</strong>. Натисніть <strong>Apply</strong>, щоб зберегти налаштування.</p>
+<p>З міркувань безпеки залиште <strong>Anonymous Access</strong> вимкненим.</p>
 <p><img alt="Права доступу до спільної папки WebDAV" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/webdav5.png" /></p>
 </li>
 <li>
-<p>Отримайте посилання для доступу до папки.</p>
-<p>На сторінці відобразяться посилання для Windows і Unix-подібних ОС, зокрема Android, iOS, macOS, Ubuntu тощо.</p>
-<p>Відкрийте спільну папку через сервіс WebDAV за цими посиланнями. Докладні інструкції наведено <a href="#webdav-client">тут</a>.</p>
+<p>Скопіюйте посилання для доступу до папки.</p>
+<p>На сторінці відображаються посилання для доступу з Windows і Unix-подібних операційних систем, зокрема macOS, Linux, Android та iOS.</p>
+<p>Використовуйте відповідне посилання для доступу до спільної папки. Інструкції наведено в розділі <a href="#webdav-client">Клієнт WebDAV</a>.</p>
 <p><img alt="Посилання для доступу до папки WebDAV" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/webdav6.png" /></p>
-<p><strong>Примітка:</strong> якщо увімкнено <strong>Allow Access WebDAV from WAN</strong> і ви відкриваєте спільну папку з мережі вищого рівня, замініть у посиланні IP-адресу маршрутизатора (за замовчуванням 192.168.8.1) на його IP-адресу WAN. Її можна знайти на сторінці INTERNET у вебпанелі адміністрування.</p>
+<p><strong>Примітка:</strong> якщо увімкнено <strong>Allow Access WebDAV from WAN</strong> і ви отримуєте доступ до спільної папки з мережі з боку WAN маршрутизатора, замініть у посиланні IP-адресу LAN (за замовчуванням 192.168.8.1) на IP-адресу WAN маршрутизатора, наведену на сторінці <strong>INTERNET</strong> у вебпанелі адміністрування.</p>
 </li>
 </ol>
 <hr />
@@ -7810,11 +7810,11 @@
 <p><img alt="Увімкнення DLNA" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/dlna1.png" /></p>
 </li>
 <li>
-<p>За потреби змініть Share Path праворуч.</p>
+<p>За потреби змініть <strong>Share Path</strong>.</p>
 <p><img alt="Шлях спільного ресурсу DLNA" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/dlna2.png" /></p>
 </li>
 <li>
-<p>Підключіть Smart TV до маршрутизатора. Телевізор автоматично знайде сервер DLNA.</p>
+<p>Підключіть телевізор Smart TV із підтримкою DLNA до мережі маршрутизатора, а потім знайдіть сервер DLNA за допомогою медіаплеєра телевізора.</p>
 </li>
 </ol>
 <hr />
@@ -7822,32 +7822,32 @@
 <div class="tabbed-set tabbed-alternate" data-tabs="1:4"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><input id="__tabbed_1_3" name="__tabbed_1" type="radio" /><input id="__tabbed_1_4" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Windows</label><label for="__tabbed_1_2">macOS</label><label for="__tabbed_1_3">Android</label><label for="__tabbed_1_4">iOS</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<p>У цьому прикладі використано Windows 11. Інструкція також підходить для Windows 10.</p>
+<p>У цьому прикладі використано Windows 11. У Windows 10 кроки подібні, хоча пункти меню можуть відрізнятися.</p>
 <p>Відкрийте Провідник і натисніть правою кнопкою миші <strong>This PC</strong> у лівій панелі. У контекстному меню виберіть <strong>Show more options</strong> -&gt; <strong>Add a network location</strong>.</p>
 <p><img alt="Додавання мережевого розташування у Windows 11" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/samba_client/windows11_add_network_location.png" /></p>
 <p>Виберіть <strong>Choose a custom network location</strong> і натисніть <strong>Next</strong>.</p>
 <p><img alt="Додавання мережевого розташування у Windows 11" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/samba_client/windows11_add_network_location_2.png" /></p>
-<p>Введіть посилання для доступу до Samba та натисніть <strong>Next</strong>.</p>
+<p>Введіть посилання для доступу з Windows, наведене в налаштуваннях Samba, і натисніть <strong>Next</strong>.</p>
 <p><img alt="Додавання мережевого розташування у Windows 11" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/samba_client/windows11_add_network_location_3.png" /></p>
-<p>Задайте назву цього розташування й натисніть <strong>Next</strong>.</p>
+<p>Введіть назву цього мережевого розташування та натисніть <strong>Next</strong>.</p>
 <p><img alt="Додавання мережевого розташування у Windows 11" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/samba_client/windows11_add_network_location_4.png" /></p>
 <p>Натисніть <strong>Finish</strong>.</p>
 <p><img alt="Додавання мережевого розташування у Windows 11" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/samba_client/windows11_add_network_location_5.png" /></p>
-<p>Якщо потрібні ім’я користувача та пароль, система попросить ввести облікові дані. Введіть їх і натисніть <strong>OK</strong>.</p>
+<p>Якщо з’явиться запит, введіть ім’я користувача та пароль для спільного доступу до файлів і натисніть <strong>OK</strong>.</p>
 <p><img alt="Додавання мережевого розташування у Windows 11" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/samba_client/windows11_add_network_location_6.png" /></p>
 </div>
 <div class="tabbed-block">
-<p>Доступ до Samba можна отримати через Finder.</p>
-<p>Відкрийте Finder і виберіть у меню Go -&gt; Connect to Server. Скопіюйте та вставте посилання для доступу до Samba.</p>
+<p>Використовуйте Finder, щоб отримати доступ до спільної папки через SMB.</p>
+<p>Відкрийте Finder і виберіть <strong>Go</strong> -&gt; <strong>Connect to Server</strong> у рядку меню. Вставте посилання для доступу з Unix-подібних систем, наведене в налаштуваннях Samba.</p>
 <p><img alt="Підключення до сервера у Finder" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/samba_client/finder_connect_to_server.png" /></p>
-<p>Система попросить ввести ім’я користувача та пароль. Використовуйте ім’я користувача, задане під час налаштування <strong>Shared Folder Settings</strong>.</p>
-<p>Якщо налаштовано анонімний доступ, виберіть <strong>Guest</strong>, як показано нижче.</p>
+<p>Коли з’явиться запит, введіть ім’я користувача та пароль, створені під час налаштування спільної папки.</p>
+<p>Якщо <strong>Anonymous Access</strong> увімкнено, натомість виберіть <strong>Guest</strong>.</p>
 <p><img alt="Облікові дані Samba у Finder" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/samba_client/finder_username_password.png" /></p>
-<p>Натисніть <strong>Continue</strong>. Спільний ресурс Samba з’явиться на бічній панелі Finder.</p>
+<p>Натисніть <strong>Continue</strong>. Підключений сервер з’явиться на бічній панелі Finder.</p>
 <p><img alt="Підключений ресурс Samba у Finder" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/samba_client/finder_samba_connected.png" /></p>
 </div>
 <div class="tabbed-block">
-<p>Багато застосунків Android підтримують Samba. У цьому прикладі використано <a href="https://play.google.com/store/apps/details?id=com.cxinventor.file.explorer&amp;hl=en&amp;gl=US" target="_blank">Cx File Explorer</a>.</p>
+<p>Багато застосунків Android підтримують спільний доступ до файлів через SMB. У цьому прикладі використано <a href="https://play.google.com/store/apps/details?id=com.cxinventor.file.explorer&amp;hl=en&amp;gl=US" target="_blank">Cx File Explorer</a>.</p>
 <p>На головній сторінці натисніть <strong>NETWORK</strong>.</p>
 <p><img alt="Налаштування підключення у Cx File Explorer" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/samba_client/cx_file_explorer_home.png" width="400" /></p>
 <p>Натисніть <strong>New Location</strong>.</p>
@@ -7858,22 +7858,22 @@
 <p><img alt="Параметри підключення через SMB у Cx File Explorer" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/samba_client/cx_file_explorer_smb.png" width="350" /></p>
 </div>
 <div class="tabbed-block">
-<p>Застосунок <a href="https://apps.apple.com/us/app/files/id1232058109" target="_blank">Files</a> для iOS підтримує Samba. Також можна використовувати інші застосунки, наприклад <a href="https://apps.apple.com/us/app/documents-file-reader-browser/id364901807" target="_blank">Documents</a>.</p>
-<p>Нижче описано підключення до Samba за допомогою застосунків <strong>Files</strong> і <strong>Documents</strong>.</p>
+<p>Застосунок <a href="https://apps.apple.com/us/app/files/id1232058109" target="_blank">Files</a> для iOS підтримує спільний доступ до файлів через SMB. Також можна використовувати інші застосунки, наприклад <a href="https://apps.apple.com/us/app/documents-file-reader-browser/id364901807" target="_blank">Documents</a>.</p>
+<p>Нижче наведено приклади доступу до спільної папки за допомогою кожного застосунку.</p>
 <ul>
 <li>
 <p>Підключення до сервера Samba за допомогою застосунку <a href="https://apps.apple.com/us/app/files/id1232058109" target="_blank">Files</a>.</p>
-<p>Відкрийте застосунок <strong>Files</strong>. Він встановлений за замовчуванням і зазвичай доступний на головному екрані. Якщо його немає, можливо, його видалено; тоді встановіть його повторно з App Store.</p>
+<p>Відкрийте застосунок <strong>Files</strong>. Якщо ви раніше видалили його, встановіть його повторно з App Store.</p>
 <p><img alt="Пошук застосунку Files на iPhone" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/samba_client/ios15-iphone-12-pro-home-screen-search-files.jpg" width="300" /></p>
-<p>Відкрийте вкладку <strong>Browse</strong> внизу екрана. Натисніть піктограму «…» (три крапки) у верхньому правому куті, щоб відкрити контекстне меню застосунку.</p>
+<p>Натисніть вкладку <strong>Browse</strong> внизу екрана, а потім кнопку <strong>More</strong> (три крапки) у верхньому правому куті.</p>
 <p><img alt="Налаштування SMB у застосунку Files для iOS" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/samba_client/ios_files_smb_1.png" width="560" /></p>
-<p>Виберіть <strong>Connect to Server</strong> у верхній частині меню. На наступному екрані введіть URL для підключення до сервера. Його наведено в розділі <a href="#set-up-samba">посилання для спільного доступу</a>. Натисніть <strong>Next</strong> у верхньому правому куті, щоб продовжити.</p>
+<p>Натисніть <strong>Connect to Server</strong>. Введіть посилання для доступу з Unix-подібних систем, отримане в розділі <a href="#set-up-samba">Налаштування Samba</a>, і натисніть <strong>Connect</strong>.</p>
 <p><img alt="Налаштування SMB у застосунку Files для iOS" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/samba_client/ios_files_smb_2.png" width="560" /></p>
-<p>На наступному екрані введіть облікові дані, якщо підключаєтеся до захищеного спільного ресурсу. Натисніть <strong>Registered User</strong> і заповніть поля <strong>Name</strong> та <strong>Password</strong> своїм ім’ям користувача й паролем Samba. Якщо увімкнено <strong>Anonymous Access</strong>, натомість виберіть «Guest».</p>
+<p>Виберіть <strong>Registered User</strong> і введіть ім’я користувача та пароль для спільного доступу до файлів у поля <strong>Name</strong> і <strong>Password</strong>. Якщо <strong>Anonymous Access</strong> увімкнено, натомість виберіть <strong>Guest</strong>.</p>
 <p><img alt="Налаштування SMB у застосунку Files для iOS" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/samba_client/ios_files_smb_3.png" width="560" /></p>
-<p>Натисніть <strong>Next</strong> у верхньому правому куті, щоб завершити підключення. Пристрій iOS має підключитися до сервера та показати список доступних спільних ресурсів.</p>
+<p>Натисніть <strong>Next</strong>, щоб підключитися до сервера й переглянути доступні спільні папки.</p>
 <p><img alt="Налаштування SMB у застосунку Files для iOS" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/samba_client/ios_files_smb_4.png" width="560" /></p>
-<p>Спільний ресурс Samba з’явиться внизу меню під заголовком <strong>Shared</strong>.</p>
+<p>Підключений сервер з’явиться під заголовком <strong>Shared</strong> на вкладці <strong>Browse</strong>.</p>
 <p><img alt="Налаштування SMB у застосунку Files для iOS" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/samba_client/ios_files_smb_5.png" width="560" /></p>
 </li>
 <li>
@@ -7884,8 +7884,8 @@
 <p><img alt="Налаштування Samba у Documents" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/webdav_client/documents_2.png" width="560" /></p>
 <p>Натисніть <strong>Windows SMB</strong>.</p>
 <p><img alt="Налаштування Samba у Documents" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/webdav_client/documents_3.png" width="560" /></p>
-<p><strong>Title</strong> — назва з’єднання, <strong>URL</strong> — посилання для доступу, <strong>Login</strong> — ім’я користувача. Для анонімного доступу залиште <strong>Login</strong> і <strong>Password</strong> порожніми.</p>
-<p>Натисніть <strong>Done</strong>, щоб завершити налаштування.</p>
+<p>Введіть назву з’єднання в <strong>Title</strong>, посилання для доступу в <strong>URL</strong>, а ім’я користувача та пароль для спільного доступу до файлів — у <strong>Login</strong> і <strong>Password</strong>. Якщо <strong>Anonymous Access</strong> увімкнено, залиште <strong>Login</strong> і <strong>Password</strong> порожніми.</p>
+<p>Натисніть <strong>Done</strong>, щоб зберегти з’єднання.</p>
 <p><img alt="Налаштування Samba у Documents" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/samba_client/documents_4_samba.png" width="560" /></p>
 </li>
 </ul>
@@ -7901,9 +7901,9 @@
 <p>Натисніть кнопку <strong>Add</strong> угорі.</p>
 <p><img alt="Налаштування WebDAV у RaiDrive" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/webdav_client/raidrive_add.png" /></p>
 <p>У розділі <strong>Storage</strong> виберіть <strong>NAS</strong> -&gt; <strong>WebDAV</strong>.</p>
-<p>У розділі <strong>Address</strong> установіть або зніміть прапорець біля Address, щоб перемикатися між https/http, та введіть адресу.</p>
-<p>У розділі <strong>Account</strong> введіть ім’я користувача та пароль або встановіть прапорець <strong>Anonymous</strong>.</p>
-<p>Натисніть <strong>Connect</strong>. У Провіднику з’явиться диск X.</p>
+<p>У розділі <strong>Address</strong> установіть або зніміть прапорець біля <strong>Address</strong>, щоб вибрати HTTPS або HTTP, а потім введіть адресу. Використовуйте протокол, налаштований у параметрах WebDAV маршрутизатора.</p>
+<p>У розділі <strong>Account</strong> введіть ім’я користувача та пароль для спільного доступу до файлів. Якщо на маршрутизаторі увімкнено <strong>Anonymous Access</strong>, натомість виберіть <strong>Anonymous</strong>.</p>
+<p>Натисніть <strong>Connect</strong>. Спільна папка з’явиться у Провіднику під вибраною літерою диска.</p>
 <p><img alt="Налаштування WebDAV у RaiDrive" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/webdav_client/raidrive_new_drive_webdav.png" /></p>
 </div>
 <div class="tabbed-block">
@@ -7913,13 +7913,13 @@
 <p><img alt="Налаштування WebDAV у FE File Explorer" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/webdav_client/fe_file_explorer_add.png" /></p>
 <p>Виберіть <strong>WebDAV</strong>.</p>
 <p><img alt="Налаштування WebDAV у FE File Explorer" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/webdav_client/fe_file_explorer_webdav.png" /></p>
-<p>Введіть параметри з’єднання. Для анонімного доступу залиште <strong>User Name</strong> і <strong>Password</strong> порожніми. Потім натисніть <strong>Save &amp; Connect</strong>.</p>
+<p>Введіть параметри з’єднання. Якщо на маршрутизаторі увімкнено <strong>Anonymous Access</strong>, залиште <strong>User Name</strong> і <strong>Password</strong> порожніми. Натисніть <strong>Save &amp; Connect</strong>.</p>
 <p><img alt="Налаштування WebDAV у FE File Explorer" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/webdav_client/fe_file_explorer_webdav_connection_setting.png" /></p>
-<p>Може з’явитися попередження <em>The following secure server (null) uses an untrusted certificate. Trust this server?</em>. Воно пов’язане з тим, що маршрутизатор використовує самопідписаний сертифікат. Підтвердьте довіру до сервера.</p>
+<p>Під час підключення через HTTPS може з’явитися попередження про сертифікат, оскільки маршрутизатор використовує самопідписаний сертифікат. Перш ніж прийняти сертифікат, переконайтеся, що адреса сервера відповідає адресі маршрутизатора.</p>
 </div>
 <div class="tabbed-block">
 <p>Багато застосунків Android підтримують WebDAV. У цьому прикладі використано <a href="https://play.google.com/store/apps/details?id=com.cxinventor.file.explorer&amp;hl=en&amp;gl=US" target="_blank">Cx File Explorer</a>.</p>
-<p><strong>Примітка</strong>: Cx File Explorer не підтримує анонімний доступ.</p>
+<p><strong>Примітка:</strong> Cx File Explorer не підтримує анонімний доступ для з’єднань WebDAV.</p>
 <p>На головній сторінці натисніть <strong>NETWORK</strong>.</p>
 <p><img alt="Налаштування підключення у Cx File Explorer" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/samba_client/cx_file_explorer_home.png" width="380" /></p>
 <p>Натисніть <strong>New Location</strong>.</p>
@@ -7937,23 +7937,28 @@
 <p><img alt="Налаштування WebDAV у Documents" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/webdav_client/documents_2.png" width="380" /></p>
 <p>Натисніть <strong>WebDAV Server</strong>.</p>
 <p><img alt="Налаштування WebDAV у Documents" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/webdav_client/documents_3.png" width="380" /></p>
-<p><strong>Title</strong> — назва з’єднання, <strong>URL</strong> — посилання для доступу, <strong>Login</strong> — ім’я користувача.</p>
-<p>Натисніть <strong>Done</strong>, щоб завершити налаштування.</p>
+<p>Введіть назву з’єднання в <strong>Title</strong>, посилання для доступу в <strong>URL</strong>, а ім’я користувача та пароль для спільного доступу до файлів — у <strong>Login</strong> і <strong>Password</strong>.</p>
+<p>Натисніть <strong>Done</strong>, щоб зберегти з’єднання.</p>
 <p><img alt="Налаштування WebDAV у Documents" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/network_storage/webdav_client/documents_4_webdav.png" width="380" /></p>
 </div>
 </div>
 </div>
 <h2 id="using-mobile-app">Використання мобільного застосунку<a class="headerlink" href="#using-mobile-app" title="Permanent link">&para;</a></h2>
-<p>Вебпанель адміністрування дозволяє керувати лише спільними папками. Для керування файлами на накопичувачі використовуйте <a href="https://www.gl-inet.com/app/#download-app-glinet" target="_blank">мобільний застосунок</a>.</p>
+<p>Вебпанель адміністрування дає змогу налаштовувати спільні папки, але не керувати файлами. Для керування файлами можна використовувати <a href="https://www.gl-inet.com/app/#download-app-glinet" target="_blank">мобільний застосунок</a>, коли ви підключені до маршрутизатора через локальну мережу.</p>
 <ul>
 <li>
-<p>Під час доступу до застосунку через <strong>локальну мережу</strong> відображаються накопичувач і його місткість. Доступне читання та запис файлів.</p>
+<p>Коли ви підключаєтеся до маршрутизатора через застосунок у <strong>локальній мережі</strong>, можна переглядати накопичувач і його місткість, а також читати й записувати файли.</p>
 </li>
 <li>
-<p>Під час доступу до застосунку через <strong>хмару</strong> відображаються накопичувач і його місткість, але читання та запис файлів не підтримуються.</p>
+<p>Коли ви підключаєтеся до маршрутизатора через застосунок за допомогою <strong>хмари</strong>, можна переглядати накопичувач і його місткість, але не читати й записувати файли.</p>
 </li>
 </ul>
 <hr />
+<p>Пов’язані статті:</p>
+<ul>
+<li><a href="../../faq/macos_cannot_write_samba/">macOS не може записувати файли в спільний ресурс Samba</a></li>
+<li><a href="../../tutorials/winscp_share_file/">Як отримати доступ до спільних файлів через WinSCP</a></li>
+</ul>
 <p>Маєте запитання? Відвідайте наш <a href="https://forum.gl-inet.com" target="_blank">форум спільноти</a> або <a href="https://www.gl-inet.com/contacts/" target="_blank">зв’яжіться з нами</a>.</p>
 
   <!-- Last update of source file -->
@@ -7979,7 +7984,7 @@
     <span class="md-icon" title="Востаннє оновлено">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1-2.1-2M12.5 7v5.2l4 2.4-1 1L11 13V7h1.5M11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2v1.8Z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="20 грудня 2026 р. 03:13:20 UTC">20 грудня 2026 р.</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="21 грудня 2026 р. 23:49:47 UTC">21 грудня 2026 р.</span>
   </span>
 
     
