@@ -7626,7 +7626,13 @@
 <h3 id="failover">Failover<a class="headerlink" href="#failover" title="Permanent link">&para;</a></h3>
 <p>Failover is the default mode when there are multi-wan connections. If the active link fails, the router will automatically switch to another network interface for Internet access.</p>
 <p><img alt="multi-wan failover" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/multi-wan/failover.png" /></p>
-<p>You can set the priority of each interface: when the currently used interface fails, the router switches to the next available interface with the highest priority. Once a higher-priority connection is restored, the router will automatically switch back to it.</p>
+<p>You can set the priority of each interface. If the active interface fails, the router sends new connections through the next available interface with the highest priority. When a higher-priority interface becomes available again, new connections use that interface.</p>
+<p>For example, if <strong>WAN 1</strong> is the higher-priority interface and <strong>WAN 2</strong> is the backup:</p>
+<ol>
+<li>If WAN 1 fails, new connections use WAN 2.</li>
+<li>When WAN 1 is available again, new connections use WAN 1.</li>
+<li>Connections that were already established through WAN 2 stay on WAN 2 until they end. They are not moved to WAN 1, because moving them would interrupt those connections.</li>
+</ol>
 <h3 id="load-balance">Load Balance<a class="headerlink" href="#load-balance" title="Permanent link">&para;</a></h3>
 <p>Load Balance enables multiple network links to be used simultaneously, increasing bandwidth and improving total throughput.  </p>
 <p>The <strong>Load Ratio</strong> determines traffic distribution among interfaces, with the system distributing new connections to each interface according to the configured ratio.</p>
@@ -7678,7 +7684,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1-2.1-2M12.5 7v5.2l4 2.4-1 1L11 13V7h1.5M11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2v1.8Z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="October 20, 2026 09:53:39 UTC">October 20, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 21, 2026 19:23:02 UTC">December 21, 2026</span>
   </span>
 
     
