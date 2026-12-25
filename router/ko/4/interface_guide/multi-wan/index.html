@@ -675,6 +675,10 @@
           
         
       
+        
+          
+        
+      
     
     
     
@@ -716,6 +720,27 @@
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user_guide/gl-halowlink2/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    HaLowLink 2
+  </span>
+  
+
+      </a>
+    </li>
+  
+
               
             
               
@@ -7640,7 +7665,13 @@
 <h3 id="failover">장애 조치<a class="headerlink" href="#failover" title="Permanent link">&para;</a></h3>
 <p>장애 조치는 여러 WAN 연결이 있을 때의 기본 모드입니다. 활성 링크에 장애가 발생하면 라우터가 인터넷 연결을 위해 다른 네트워크 인터페이스로 자동 전환합니다.</p>
 <p><img alt="Multi-WAN 장애 조치" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/multi-wan/failover.png" /></p>
-<p>각 인터페이스의 우선순위를 설정할 수 있습니다. 현재 사용하는 인터페이스에 장애가 발생하면 라우터는 사용 가능한 다른 인터페이스 중 우선순위가 가장 높은 인터페이스로 전환합니다. 우선순위가 더 높은 연결이 복구되면 라우터는 자동으로 해당 연결로 다시 전환합니다.</p>
+<p>각 인터페이스의 우선순위를 설정할 수 있습니다. 활성 인터페이스에 장애가 발생하면 라우터는 사용 가능한 다음 인터페이스 중 우선순위가 가장 높은 인터페이스를 통해 새 연결을 전송합니다. 우선순위가 더 높은 인터페이스를 다시 사용할 수 있게 되면 새 연결은 해당 인터페이스를 사용합니다.</p>
+<p>예를 들어 <strong>WAN 1</strong>이 우선순위가 더 높은 인터페이스이고 <strong>WAN 2</strong>가 백업인 경우 다음과 같이 작동합니다.</p>
+<ol>
+<li>WAN 1에 장애가 발생하면 새 연결은 WAN 2를 사용합니다.</li>
+<li>WAN 1을 다시 사용할 수 있게 되면 새 연결은 WAN 1을 사용합니다.</li>
+<li>WAN 2를 통해 이미 설정된 연결은 종료될 때까지 WAN 2에 유지됩니다. 연결을 이동하면 중단되므로 WAN 1으로 이동하지 않습니다.</li>
+</ol>
 <h3 id="load-balance">부하 분산<a class="headerlink" href="#load-balance" title="Permanent link">&para;</a></h3>
 <p>부하 분산은 여러 네트워크 링크를 동시에 사용하여 대역폭을 늘리고 전체 처리량을 향상시킵니다.</p>
 <p><strong>Load Ratio</strong>는 인터페이스 간 트래픽 분배 비율을 결정하며, 시스템은 설정된 비율에 따라 새 연결을 각 인터페이스에 분배합니다.</p>
@@ -7692,7 +7723,7 @@
     <span class="md-icon" title="마지막 업데이트">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1-2.1-2M12.5 7v5.2l4 2.4-1 1L11 13V7h1.5M11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2v1.8Z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026년 12월 20일 02:10:01 UTC">2026년 12월 20일</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026년 12월 25일 00:26:59 UTC">2026년 12월 25일</span>
   </span>
 
     

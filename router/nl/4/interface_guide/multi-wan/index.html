@@ -655,6 +655,10 @@
           
         
       
+        
+          
+        
+      
     
     
     
@@ -696,6 +700,27 @@
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user_guide/gl-halowlink2/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    HaLowLink 2
+  </span>
+  
+
+      </a>
+    </li>
+  
+
               
             
               
@@ -7548,7 +7573,13 @@
 <h3 id="failover">Failover<a class="headerlink" href="#failover" title="Permanent link">&para;</a></h3>
 <p>Failover is de standaardmodus bij meerdere WAN-verbindingen. Als de actieve link uitvalt, schakelt de router automatisch naar een andere netwerkinterface.</p>
 <p><img alt="multi-wan failover" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/multi-wan/failover.png" /></p>
-<p>Je kunt de prioriteit van elke interface instellen. Als de gebruikte interface uitvalt, schakelt de router naar de beschikbare interface met de hoogste prioriteit. Zodra een verbinding met hogere prioriteit is hersteld, schakelt de router automatisch terug.</p>
+<p>Je kunt de prioriteit van elke interface instellen. Als de actieve interface uitvalt, verstuurt de router nieuwe verbindingen via de volgende beschikbare interface met de hoogste prioriteit. Wanneer een interface met hogere prioriteit weer beschikbaar is, gebruiken nieuwe verbindingen die interface.</p>
+<p>Bijvoorbeeld als <strong>WAN 1</strong> de interface met hogere prioriteit is en <strong>WAN 2</strong> de back-up:</p>
+<ol>
+<li>Als WAN 1 uitvalt, gebruiken nieuwe verbindingen WAN 2.</li>
+<li>Wanneer WAN 1 weer beschikbaar is, gebruiken nieuwe verbindingen WAN 1.</li>
+<li>Verbindingen die al via WAN 2 tot stand zijn gebracht, blijven WAN 2 gebruiken totdat ze eindigen. Ze worden niet naar WAN 1 verplaatst, omdat dit de verbindingen zou onderbreken.</li>
+</ol>
 <h3 id="load-balance">Load Balance<a class="headerlink" href="#load-balance" title="Permanent link">&para;</a></h3>
 <p>Load Balance gebruikt meerdere netwerklinks tegelijk om de bandbreedte en totale doorvoer te verhogen.</p>
 <p><strong>Load Ratio</strong> bepaalt de verdeling van nieuwe verbindingen over de interfaces volgens de ingestelde verhouding.</p>
@@ -7600,7 +7631,7 @@
     <span class="md-icon" title="Laatst geüpdatet">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1-2.1-2M12.5 7v5.2l4 2.4-1 1L11 13V7h1.5M11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2v1.8Z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="21 oktober 2026 12:05:42 UTC">21 oktober 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="25 december 2026 00:26:59 UTC">25 december 2026</span>
   </span>
 
     
