@@ -6629,18 +6629,18 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#allow-remote-access-wan" class="md-nav__link">
+  <a href="#advertise-wan-subnets" class="md-nav__link">
     <span class="md-ellipsis">
-      Allow Remote Access WAN
+      Anunciar subredes WAN
     </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#allow-remote-access-lan" class="md-nav__link">
+  <a href="#advertise-lan-subnets" class="md-nav__link">
     <span class="md-ellipsis">
-      Allow Remote Access LAN
+      Anunciar subredes LAN
     </span>
   </a>
   
@@ -7496,18 +7496,18 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#allow-remote-access-wan" class="md-nav__link">
+  <a href="#advertise-wan-subnets" class="md-nav__link">
     <span class="md-ellipsis">
-      Allow Remote Access WAN
+      Anunciar subredes WAN
     </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#allow-remote-access-lan" class="md-nav__link">
+  <a href="#advertise-lan-subnets" class="md-nav__link">
     <span class="md-ellipsis">
-      Allow Remote Access LAN
+      Anunciar subredes LAN
     </span>
   </a>
   
@@ -7570,7 +7570,7 @@
 <p><strong>Nota</strong>:</p>
 <ol>
 <li>
-<p>Como Tailscale se basa en WireGuard, no se recomienda usar Tailscale al mismo tiempo que cualquiera de las siguientes funciones o servicios, ya que puede causar conflictos de enrutamiento: OpenVPN Client, WireGuard Client, GoodCloud Site to Site, ZeroTier y AstroWarp.</p>
+<p>Como Tailscale se basa en WireGuard, no se recomienda usar Tailscale al mismo tiempo que cualquiera de las siguientes funciones o servicios, ya que puede causar conflictos de enrutamiento: OpenVPN Client, WireGuard Client, GoodCloud Site to Site, ZeroTier, AstroWarp y GoodPAS.</p>
 </li>
 <li>
 <p>Esta función se encuentra actualmente en fase beta y puede presentar algunos errores.</p>
@@ -7623,7 +7623,7 @@
 </ul>
 </details>
 <h2 id="set-up-tailscale-network">Configurar la red Tailscale<a class="headerlink" href="#set-up-tailscale-network" title="Permanent link">&para;</a></h2>
-<p>A continuación se muestra un ejemplo con el GL-MT2500.</p>
+<p>A continuación se muestra un ejemplo con el GL-MT3000.</p>
 <ol>
 <li>Vincule sus dispositivos.</li>
 </ol>
@@ -7642,10 +7642,10 @@
 </ol>
 <p><img alt="glinet bind link" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/tailscale/tailscale_bind_link_1.png" /></p>
 <p>En la ventana emergente se mostrará un enlace de Tailscale. Haga clic en el enlace para ir al sitio web de Tailscale e iniciar sesión.</p>
-<p><img alt="glinet bind link" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/tailscale/tailscale_bind_link_2.png" /></p>
+<p><img alt="glinet bind link" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/tailscale/tailscale_bind_link_2.png" width="500" /></p>
 <p>Una vez iniciada la sesión, se le pedirá que confirme el dispositivo que desea conectar. Haga clic en <strong>Connect</strong>.</p>
-<p><img alt="tailscale confirm connect device" class="glboxshadow gl-70-desktop" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/tailscale/tailscale_connect_device.png" /></p>
-<p>Cuando la conexión se realice correctamente, será redirigido automáticamente a la consola Tailscale Admin. Podrá ver que la dirección IP del GL-MT2500 es <code>100.88.54.21</code>. Ahora puede usar esta IP para acceder al router.</p>
+<p><img alt="tailscale confirm connect device" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/tailscale/tailscale_connect_device.png" width="600" /></p>
+<p>Cuando la conexión se realice correctamente, será redirigido automáticamente a la consola Tailscale Admin. Podrá ver que la dirección IP del GL-MT3000 es <code>100.91.130.16</code>. Ahora puede usar esta IP para acceder al router.</p>
 <p><img alt="tailscale admin console" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/tailscale/tailscale_admin_console_2.png" /></p>
 <ol>
 <li>Probar la conectividad.</li>
@@ -7661,159 +7661,169 @@
 </li>
 <li>
 <p>Acceder al panel de administración web</p>
-<p><img alt="web admin panel" class="glboxshadow gl-80-desktop" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/tailscale/web_admin_panel.png" /></p>
+<p><img alt="web admin panel" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/tailscale/web_admin_panel.png" /></p>
 </li>
 </ul>
-<h2 id="allow-remote-access-wan">Allow Remote Access WAN<a class="headerlink" href="#allow-remote-access-wan" title="Permanent link">&para;</a></h2>
-<blockquote>
-<p>Esta función pasó a llamarse <strong>Advertise WAN Subnets</strong> en el firmware v4.9 y versiones posteriores.</p>
-</blockquote>
+<h2 id="advertise-wan-subnets">Anunciar subredes WAN<a class="headerlink" href="#advertise-wan-subnets" title="Permanent link">&para;</a></h2>
+<p><strong>Nota</strong>: En el firmware v4.8 y versiones anteriores, esta función se llama <strong>Allow Remote Access WAN</strong>.</p>
 <p>Si esta opción está habilitada, se podrá acceder a los recursos del lado WAN del dispositivo a través de la red virtual de Tailscale. Las rutas solo surtirán efecto después de aprobarse en la consola Tailscale Admin.</p>
-<p>Por ejemplo, como se muestra en la topología siguiente, si esta función está habilitada, puede acceder al <code>GL-AXT1800</code> mediante su dirección IP (<code>192.168.29.1</code>) desde <code>leo-phone</code>. Esto se debe a que el GL-AXT1800 es el dispositivo de nivel superior del <code>GL-MT2500</code>, y este último está conectado a la misma red Tailscale que leo-phone.</p>
-<p><img alt="remote access wan topology" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/tailscale/tailscale_access_wan_topology.png" /></p>
-<p>Los pasos son los siguientes.</p>
+<p>Por ejemplo, como se muestra en la topología siguiente, si esta función está habilitada, puede acceder al <code>GL-BE9300</code> mediante su dirección IP (<code>192.168.8.1</code>) desde el portátil de Holly <code>gl-inet-07</code>. Esto se debe a que el <code>GL-BE9300</code> es el dispositivo de nivel superior del <code>GL-MT3000</code>, y este último está conectado a la misma red Tailscale que <code>gl-inet-07</code>.</p>
+<p><img alt="remote access wan topology" class="glboxshadow gl-70-desktop" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/tailscale/advertise-wan-subnets/tailscale_access_wan_topology.png" /></p>
+<p>Siga estos pasos para configurar <strong>Advertise WAN Subnets</strong>.</p>
 <ol>
-<li>Inicie sesión en el panel de administración web del router y vaya a <strong>APPLICATIONS</strong> -&gt; <strong>Tailscale</strong>.</li>
+<li>
+<p>Inicie sesión en el panel de administración web del router y vaya a <strong>APPLICATIONS</strong> -&gt; <strong>Tailscale</strong>.</p>
+<p>Habilite <strong>Advertise WAN Subnets</strong> y haga clic en <strong>Apply</strong>.</p>
+<p><img alt="enable remote access wan" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/tailscale/advertise-wan-subnets/enable_allow_remote_access_wan.png" /></p>
+</li>
+<li>
+<p>Vaya a la consola Tailscale Admin y verá una alerta indicando que el GL-MT3000 tiene subredes.</p>
+<p>Haga clic en el icono de tres puntos situado a la derecha del GL-MT3000 y seleccione <strong>Edit route settings</strong>.</p>
+<p><img alt="tailscale subnet alert" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/tailscale/advertise-wan-subnets/tailscale_subnet_alert_wan.png" /></p>
+<p>En la ventana emergente, seleccione la subred WAN del router (<code>192.168.8.0/24</code> en este ejemplo) y haga clic en <strong>Save</strong>.</p>
+<p><img alt="tailscale enable subnet route 1" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/tailscale/advertise-wan-subnets/tailscale_enable_subnet_routes_1.png" width="500" /></p>
+<p>A continuación, la etiqueta <strong>Subnets</strong> bajo <strong>GL-MT3000</strong> se volverá azul.</p>
+<p><img alt="tailscale enable subnet route 2" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/tailscale/advertise-wan-subnets/tailscale_enable_subnet_routes_2.png" /></p>
+</li>
+<li>
+<p>Ahora puede acceder al GL-BE9300 mediante su dirección IP (<code>192.168.8.1</code>) desde otros dispositivos. De hecho, puede acceder a todos los dispositivos dentro de la subred <code>192.168.8.0/24</code>.</p>
+<p><img alt="tailscale access be9300" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/tailscale/advertise-wan-subnets/tailscale_access_be9300.png" /></p>
+</li>
 </ol>
-<p>Habilite <strong>Allow Remote Access WAN</strong> y haga clic en <strong>Apply</strong>.</p>
-<p><img alt="enable remote access wan" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/tailscale/enable_allow_remote_access_wan.png" /></p>
-<ol>
-<li>Vaya a la consola Tailscale Admin y verá una alerta indicando que el GL-MT2500 tiene subredes.</li>
-</ol>
-<p>Haga clic en el icono de tres puntos situado a la derecha del GL-MT2500 y seleccione <strong>Edit route settings</strong>.</p>
-<p><img alt="tailscale subnet alert" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/tailscale/tailscale_subnet_alert_wan.png" /></p>
-<ol>
-<li>Habilite las rutas de subred.</li>
-</ol>
-<p><img alt="tailscale enable subnet route" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/tailscale/tailscale_enable_subnet_routes.png" /></p>
-<ol>
-<li>Ahora puede acceder al GL-AXT1800 mediante su dirección IP (<code>192.168.29.1</code>) desde otros dispositivos. En realidad, puede acceder a todos los dispositivos dentro de la subred <code>192.168.29.0/24</code>.</li>
-</ol>
-<p><img alt="tailscale access axt1800" class="glboxshadow gl-50-desktop" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/tailscale/tailscale_access_axt1800.jpg" /></p>
-<h2 id="allow-remote-access-lan">Allow Remote Access LAN<a class="headerlink" href="#allow-remote-access-lan" title="Permanent link">&para;</a></h2>
-<blockquote>
-<p>Esta función pasó a llamarse <strong>Advertise LAN Subnets</strong> en el firmware v4.9 y versiones posteriores.</p>
-</blockquote>
+<h2 id="advertise-lan-subnets">Anunciar subredes LAN<a class="headerlink" href="#advertise-lan-subnets" title="Permanent link">&para;</a></h2>
+<p><strong>Nota</strong>: En el firmware v4.8 y versiones anteriores, esta función se llama <strong>Allow Remote Access LAN</strong>.</p>
 <p>Si esta opción está habilitada, se podrá acceder a los recursos del lado LAN del dispositivo a través de la red virtual de Tailscale. Las rutas solo surtirán efecto después de aprobarse en la consola Tailscale Admin.</p>
-<p>Por ejemplo, como se muestra en la topología siguiente, si esta función está habilitada, puede iniciar sesión por SSH en <code>Ubuntu</code> mediante su dirección IP (<code>192.168.8.110</code>) desde <code>leo-phone</code>. Esto se debe a que <code>Ubuntu</code> es el dispositivo de nivel inferior del <code>GL-MT2500</code>, y este último está conectado a la misma red Tailscale que leo-phone.</p>
-<p><img alt="remote access lan topology" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/tailscale/tailscale_access_lan_topology.png" /></p>
-<p>Los pasos son los siguientes.</p>
+<p>Por ejemplo, como se muestra en la topología siguiente, si esta opción está habilitada, puede acceder al <code>GL-MT3000</code> mediante su dirección IP (<code>192.168.8.165</code>) desde el portátil de Holly <code>gl-inet-07</code>. Esto se debe a que el <code>GL-BE9300</code> y <code>gl-inet-07</code> están conectados a la misma red Tailscale.</p>
+<p><img alt="remote access lan topology" class="glboxshadow gl-70-desktop" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/tailscale/advertise-lan-subnets/tailscale_access_lan_topology.png" /></p>
+<p>Siga estos pasos para configurar <strong>Advertise LAN Subnets</strong>.</p>
 <ol>
-<li>Inicie sesión en el panel de administración web del router y vaya a <strong>APPLICATIONS</strong> -&gt; <strong>Tailscale</strong>.</li>
+<li>
+<p>Inicie sesión en el panel de administración web del router y vaya a <strong>APPLICATIONS</strong> -&gt; <strong>Tailscale</strong>.</p>
+<p>Habilite <strong>Advertise LAN Subnets</strong> y haga clic en <strong>Apply</strong>.</p>
+<p><img alt="enable remote access lan" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/tailscale/advertise-lan-subnets/enable_allow_remote_access_lan.png" /></p>
+</li>
+<li>
+<p>Vaya a la consola Tailscale Admin y verá una alerta indicando que el GL-BE9300 tiene subredes.</p>
+<p>Haga clic en el icono de tres puntos situado a la derecha del GL-BE9300 y seleccione <strong>Edit route settings</strong>.</p>
+<p><img alt="tailscale subnet alert" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/tailscale/advertise-lan-subnets/tailscale_subnet_alert_lan_1.png" /></p>
+<p>En la ventana emergente, seleccione la subred LAN del router (<code>192.168.8.0/24</code> en este ejemplo) y haga clic en <strong>Save</strong>.</p>
+<p><img alt="tailscale enable subnet route 1" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/tailscale/advertise-lan-subnets/tailscale_subnet_alert_lan_2.png" width="500" /></p>
+<p>A continuación, la etiqueta <strong>Subnets</strong> bajo <strong>GL-BE9300</strong> se volverá azul.</p>
+<p><img alt="tailscale enable subnet route 2" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/tailscale/advertise-lan-subnets/tailscale_subnet_alert_lan_3.png" /></p>
+</li>
+<li>
+<p>Una vez aprobada la ruta de subred, puede acceder a los dispositivos de la subred <code>192.168.8.0/24</code> desde otro dispositivo de la misma red Tailscale, siempre que el dispositivo de destino permita el servicio solicitado.</p>
+<p>Por ejemplo, puede conectarse al GL-MT3000 mediante SSH en <code>192.168.8.165</code>, como se muestra a continuación.</p>
+<p><img alt="tailscale access mt3000" class="glboxshadow gl-80-desktop" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/tailscale/advertise-lan-subnets/tailscale_access_mt3000.png" /></p>
+</li>
 </ol>
-<p>Habilite <strong>Allow Remote Access LAN</strong> y haga clic en <strong>Apply</strong>.</p>
-<p><img alt="enable remote access lan" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/tailscale/enable_allow_remote_access_lan.png" /></p>
-<ol>
-<li>Vaya a la consola Tailscale Admin y verá una alerta indicando que el GL-MT2500 tiene subredes.</li>
-</ol>
-<p>Haga clic en el icono de tres puntos situado a la derecha del GL-MT2500 y seleccione <strong>Edit route settings</strong>.</p>
-<p><img alt="tailscale subnet alert" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/tailscale/tailscale_subnet_alert_lan.png" /></p>
-<ol>
-<li>Habilite las rutas de subred.</li>
-</ol>
-<p><img alt="tailscale enable subnet route" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/tailscale/tailscale_enable_subnet_routes_lan.png" /></p>
-<ol>
-<li>Ahora puede hacer ping o iniciar sesión por SSH en Ubuntu mediante su dirección IP (<code>192.168.8.110</code>) desde otros dispositivos. En realidad, puede acceder a todos los dispositivos dentro de la subred <code>192.168.8.0/24</code>.</li>
-</ol>
-<p><img alt="tailscale access ubuntu" class="glboxshadow gl-80-desktop" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/tailscale/tailscale_access_ubuntu.png" /></p>
 <h2 id="custom-exit-nodes">Custom Exit Nodes<a class="headerlink" href="#custom-exit-nodes" title="Permanent link">&para;</a></h2>
 <p>De forma predeterminada, Tailscale actúa como una red superpuesta: solo enruta tráfico entre dispositivos que ejecutan Tailscale y no procesa su tráfico de Internet público, por ejemplo, cuando navega por sitios web como Google.</p>
-<p>Sin embargo, puede haber situaciones en las que quiera que Tailscale enrute también su tráfico de Internet público. Por ejemplo, si está fuera de casa o viajando al extranjero y necesita acceder a servicios en línea, como la banca electrónica, que solo están disponibles en su país de origen, puede configurar su ordenador de sobremesa doméstico con IP pública como Exit Node y hacer que otros dispositivos del mismo Tailnet —como el GL-AXT1800 y el GL-MT3000 que aparecen en la imagen inferior— envíen su tráfico a través de él. Así, todo su tráfico público de Internet se reenviará a través del Exit Node.</p>
-<p><img alt="exitnode" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/tailscale/custom_exit_nodes/exitnode.jpg" /></p>
+<p>Sin embargo, puede haber situaciones en las que quiera que Tailscale enrute también su tráfico de Internet público. Por ejemplo, si está fuera de casa o viajando al extranjero y necesita acceder a servicios en línea, como la banca electrónica, que solo están disponibles en su país de origen, puede configurar su portátil doméstico (<code>gl-inet-07</code>) con IP pública como Exit Node y hacer que otros dispositivos del mismo Tailnet —como el <code>GL-BE9300</code> y el <code>GL-MT3000</code> que aparecen en la imagen inferior— envíen su tráfico a través de él. Así, todo su tráfico público de Internet se reenviará a través del Exit Node.</p>
+<p><img alt="exitnode" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/tailscale/custom_exit_nodes/exitnode.png" /></p>
 <p>Cuando todo el tráfico se enruta a través de un Exit Node, en la práctica se están utilizando las rutas predeterminadas (0.0.0.0/0, ::/0), lo que funciona de forma similar a una conexión VPN tradicional.</p>
 <p>En resumen, un Exit Node enruta el tráfico saliente de Internet de sus dispositivos del Tailnet y actúa, en la práctica, como un servidor VPN. Cuando se conecta a un Exit Node, todo el tráfico de Internet que no es de Tailscale parece originarse desde su ubicación, lo que puede ayudarle a acceder a contenido restringido geográficamente y mejorar su privacidad en línea. El dispositivo que se encarga de reenviar ese tráfico se denomina “exit node”.</p>
 <p><strong>Nota</strong>: Si el servidor DNS del router usa una dirección IP privada accesible solo desde la red local, puede perder la conectividad a Internet al usar un Exit Node. Para solucionarlo, inicie sesión en el router, vaya a <strong>NETWORK</strong> -&gt; <strong>DNS</strong> y configure manualmente un servidor DNS público, como <code>8.8.8.8</code>.</p>
 <hr />
-<p>En el siguiente ejemplo, un router GL.iNet <strong>GL-MT2500</strong> y un <strong>Leo-Desktop</strong> están en el mismo Tailnet. A continuación se indican los pasos para configurar Leo-Desktop como Exit Node. Para consultar un método alternativo de configuración de Exit Nodes personalizados, consulte <a href="#ip-masquerading">Enmascaramiento de IP</a>.</p>
+<p>En el siguiente ejemplo, un router GL.iNet <strong>GL-MT3000</strong> y un portátil doméstico <strong>gl-inet-07</strong> están en el mismo Tailnet.</p>
+<p>A continuación se indican los pasos para configurar gl-inet-07 como Exit Node. Para consultar un método alternativo de configuración de Exit Nodes personalizados, consulte <a href="#ip-masquerading">Enmascaramiento de IP</a>.</p>
 <ol>
-<li>Habilite las rutas de subred del GL-MT2500 en la consola Tailscale Admin.</li>
-</ol>
-<p>Vaya a la consola Tailscale Admin, haga clic en el icono de tres puntos situado a la derecha del GL-MT2500 y seleccione <strong>Edit route settings</strong>.</p>
-<p><img alt="tailscale edit route settings" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/tailscale/tailscale_subnet_alert_wan.png" /></p>
-<p>En la ventana emergente, habilite las rutas de subred.</p>
-<p><img alt="tailscale enable subnet route" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/tailscale/tailscale_enable_subnet_routes.png" /></p>
-<ol>
-<li>En el dispositivo que quiera usar como Exit Node, por ejemplo Leo-Desktop en este ejemplo, seleccione <strong>Run exit node</strong>. A continuación se muestra un ejemplo en Windows.</li>
-</ol>
-<p><img alt="tailscale windows run exit node" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/tailscale/custom_exit_nodes/tailscale_run_exit_node.png" /></p>
+<li>
+<p>Habilite y apruebe las rutas de subred LAN del router.</p>
+<p>En el panel de administración web del GL-MT3000, vaya a <strong>APPLICATIONS</strong> -&gt; <strong>Tailscale</strong>, habilite <strong>Advertise LAN Subnets</strong> y haga clic en <strong>Apply</strong>.</p>
+<p><img alt="enable remote access lan" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/tailscale/custom_exit_nodes/enable_allow_remote_access_lan.png" /></p>
+<p>Abra la consola Tailscale Admin, haga clic en el icono de tres puntos junto al GL-MT3000 y seleccione <strong>Edit route settings</strong>.</p>
+<p><img alt="tailscale edit route settings" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/tailscale/custom_exit_nodes/tailscale_subnet_alert_lan.png" /></p>
+<p>En la ventana emergente, apruebe las rutas de subred LAN del router y haga clic en <strong>Save</strong>.</p>
+<p><img alt="tailscale enable subnet route" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/tailscale/custom_exit_nodes/tailscale_enable_subnet_routes.png" width="500" /></p>
+</li>
+<li>
+<p>En el dispositivo que quiera usar como Exit Node, por ejemplo gl-inet-07 en este caso, seleccione <strong>Run exit node</strong>. A continuación se muestra un ejemplo en Windows.</p>
+<p><img alt="tailscale windows run exit node" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/tailscale/custom_exit_nodes/tailscale_run_exit_node.png" width="600" /></p>
 <p>A continuación, haga clic en <strong>Yes</strong>.</p>
-<p><img alt="tailscale windows run exit node" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/tailscale/custom_exit_nodes/tailscale_run_exit_node_alert.png" /></p>
-<ol>
-<li>En la consola Tailscale Admin, configure Leo-Desktop como Exit Node.</li>
-</ol>
+<p><img alt="tailscale windows run exit node" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/tailscale/custom_exit_nodes/tailscale_run_exit_node_alert.png" width="500" /></p>
+</li>
+<li>
+<p>En la consola Tailscale Admin, haga clic en el icono de tres puntos situado a la derecha de gl-inet-07 y seleccione <strong>Edit exit node</strong>.</p>
 <p><img alt="tailscale edit route settings" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/tailscale/custom_exit_nodes/tailscale_exit_node_alert.png" /></p>
-<p><img alt="tailscale use as exit node" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/tailscale/custom_exit_nodes/tailscale_use_as_exit_node.png" /></p>
-<ol>
-<li>Inicie sesión en el panel de administración web del GL-MT2500, vaya a <strong>APPLICATIONS</strong> -&gt; <strong>Tailscale</strong> y habilite <strong>Custom Exit Nodes</strong>. Haga clic en el botón de actualización y seleccione en el menú desplegable la dirección IP de Leo-Desktop. Después, haga clic en <strong>Apply</strong>.</li>
-</ol>
+<p>En la ventana emergente, seleccione <strong>Allow exit node routing for gl-inet-07</strong> y haga clic en <strong>Save</strong>.</p>
+<p><img alt="tailscale use as exit node" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/tailscale/custom_exit_nodes/tailscale_use_as_exit_node.png" width="500" /></p>
+</li>
+<li>
+<p>Inicie sesión en el panel de administración web del GL-MT3000, vaya a <strong>APPLICATIONS</strong> -&gt; <strong>Tailscale</strong> y habilite <strong>Custom Exit Node</strong>.</p>
+<p>Haga clic en el botón de actualización, seleccione en el menú desplegable la dirección IP de gl-inet-07 y haga clic en <strong>Apply</strong>.</p>
 <p><img alt="glinet tailscale custom exit node" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/tailscale/custom_exit_nodes/custom_exit_node.png" /></p>
 <p>A partir de ese momento, los dispositivos conectados al router enrutarán su tráfico a través del Exit Node para acceder a Internet, y todo el tráfico de Internet parecerá originarse desde la ubicación del Exit Node.</p>
-<ol>
-<li><strong>Solución de problemas</strong>: Después de habilitar <strong>Custom Exit Node</strong>, si los dispositivos conectados al router GL.iNet no pueden acceder a Internet, compruebe si las rutas de subred del router están habilitadas en la consola Tailscale Admin.</li>
-</ol>
+</li>
+<li>
+<p><strong>Solución de problemas</strong>: Después de habilitar <strong>Custom Exit Node</strong>, si los dispositivos conectados al router GL.iNet no pueden acceder a Internet, compruebe si las rutas de subred LAN del router están habilitadas en la consola Tailscale Admin.</p>
 <p>Puede aparecer un aviso correspondiente en el panel de administración web del router, como se muestra a continuación.</p>
-<p><img alt="exit node troubleshooting" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/tailscale/custom_exit_nodes/troubleshooting.jpg" /></p>
+<p><img alt="exit node troubleshooting" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/tailscale/custom_exit_nodes/troubleshooting.png" /></p>
 <p>Para resolverlo, habilite las rutas de subred del router en la consola Tailscale Admin, tal como se indica en el <strong>Paso 1</strong> anterior.</p>
+</li>
+</ol>
 <h2 id="run-exit-node">Run Exit Node<a class="headerlink" href="#run-exit-node" title="Permanent link">&para;</a></h2>
 <blockquote>
 <p>Esta función se introdujo en el firmware v4.9.</p>
 </blockquote>
 <p>Ejecutar un nodo de salida en el router permite que otros dispositivos del tailnet enruten todo su tráfico saliente de Internet a través de la IP pública de este router.</p>
-<p>En la topología siguiente, un portátil está en Boston y el router GL-BE9300 está en Hong Kong. Ambos se han añadido al mismo tailnet de Tailscale. Si configura el GL-BE9300 como nodo de salida, todo el tráfico saliente del portátil saldrá a Internet a través de este router de Hong Kong, y la IP pública externa del portátil se resolverá como una dirección IP de Hong Kong en lugar de una de Boston.</p>
-<p><img alt="topology run exit node" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/tailscale/run_exit_node/topology.png" /></p>
+<p>En la topología siguiente, un portátil está en Boston y el router GL-MT3000 está en Hong Kong. Ambos se han añadido al mismo tailnet de Tailscale. Si configura el GL-MT3000 como nodo de salida, todo el tráfico saliente del portátil saldrá a Internet a través de este router de Hong Kong, y la IP pública externa del portátil se resolverá como una dirección IP de Hong Kong en lugar de una de Boston.</p>
+<p><img alt="topology run exit node" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/tailscale/run_exit_node/topology.png" width="600" /></p>
 <p><em><strong>Consejo</strong>: Recomendamos deshabilitar la caducidad de la clave del nodo de salida para evitar interrupciones cuando expire la clave de autenticación.</em></p>
-<p>Siga estos pasos para configurar el GL-BE9300 como Exit Node.</p>
+<p>Siga estos pasos para configurar el GL-MT3000 como Exit Node.</p>
 <ol>
 <li>
-<p>Añada el GL-BE9300 y el portátil de viaje al mismo tailnet de Tailscale.</p>
+<p>Añada el GL-MT3000 y el portátil de viaje al mismo tailnet de Tailscale.</p>
 <p><img alt="tailnet" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/tailscale/run_exit_node/tailnet.png" /></p>
 </li>
 <li>
-<p>En el Web Admin Panel del GL-BE9300, habilite <strong>Run Exit Node</strong> y haga clic en <strong>Apply</strong>.</p>
+<p>En el panel de administración web del GL-MT3000, habilite <strong>Run Exit Node</strong> y haga clic en <strong>Apply</strong>.</p>
 <p><img alt="run exit node1" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/tailscale/run_exit_node/run_exit_node1.png" /></p>
 </li>
 <li>
-<p>En la consola Tailscale Admin aparecerá la etiqueta "Exit Node" bajo el GL-BE9300.</p>
+<p>En la consola Tailscale Admin aparecerá la etiqueta "Exit Node" bajo el GL-MT3000.</p>
 <p><img alt="run exit node2" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/tailscale/run_exit_node/run_exit_node2.png" /></p>
 </li>
 <li>
-<p>Haga clic en el icono de tres puntos junto al GL-BE9300 y seleccione <strong>Edit route settings</strong>.</p>
+<p>Haga clic en el icono de tres puntos junto al GL-MT3000 y seleccione <strong>Edit exit node</strong>.</p>
 <p><img alt="run exit node3" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/tailscale/run_exit_node/run_exit_node3.png" /></p>
 </li>
 <li>
-<p>Marque <strong>Use as exit node</strong> y haga clic en <strong>Save</strong>.</p>
-<p><img alt="run exit node4" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/tailscale/run_exit_node/run_exit_node4.png" /></p>
+<p>En la ventana emergente, seleccione <strong>Allow exit node routing for gl-mt3000</strong> y haga clic en <strong>Save</strong>.</p>
+<p><img alt="run exit node4" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/tailscale/run_exit_node/run_exit_node4.png" width="600" /></p>
+<p>Una vez aplicados los cambios, la etiqueta Exit Node bajo el GL-MT3000 se volverá azul.</p>
+<p><img alt="run exit node5" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/tailscale/run_exit_node/run_exit_node5.png" /></p>
 </li>
 <li>
 <p>Deshabilite la caducidad de la clave.</p>
 <p>Como función de seguridad, los usuarios deben volver a autenticarse periódicamente en cada uno de sus dispositivos. Para evitar interrupciones de conectividad cuando caduque la clave de autenticación del nodo de salida, recomendamos deshabilitar la caducidad de la clave para el nodo de salida. Haga clic <a href="https://tailscale.com/docs/features/access-control/key-expiry" target="_blank">aquí</a> para obtener más detalles sobre la caducidad de claves.</p>
-<p>Haga clic en el icono de tres puntos situado a la derecha del GL-BE9300 y seleccione <strong>Disable key expiry</strong>.</p>
+<p>Haga clic en el icono de tres puntos situado a la derecha del GL-MT3000 y seleccione <strong>Disable key expiry</strong>.</p>
 <p><img alt="disable key expiry1" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/tailscale/run_exit_node/disable_key_expiry1.png" /></p>
-<p>Después aparecerá la etiqueta "Expiry disabled".</p>
+<p>Una vez aplicados los cambios, aparecerá la etiqueta "Expiry disabled" bajo el GL-MT3000.</p>
 <p><img alt="disable key expiry2" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/tailscale/run_exit_node/disable_key_expiry2.png" /></p>
 </li>
 <li>
-<p>Seleccione GL-BE9300 como nodo de salida para el portátil de viaje.</p>
+<p>Seleccione GL-MT3000 como nodo de salida para el portátil de viaje.</p>
 <p>Ejecute Tailscale en el portátil de viaje. El icono de Tailscale aparecerá en la bandeja del sistema, en la esquina inferior derecha.</p>
-<p>Haga clic con el botón derecho en el icono, haga clic en <strong>Exit nodes</strong> y seleccione <strong>gl-be9300</strong>.</p>
-<p><img alt="run exit node5" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/tailscale/run_exit_node/run_exit_node5.png" /></p>
-<p>A partir de ahora, todo el tráfico saliente de este portátil de viaje saldrá a Internet a través del GL-BE9300.</p>
+<p>Haga clic con el botón derecho en el icono, haga clic en <strong>Exit nodes</strong> y seleccione <strong>gl-mt3000</strong>.</p>
+<p><img alt="run exit node6" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/tailscale/run_exit_node/run_exit_node6.png" width="600" /></p>
+<p>A partir de ahora, todo el tráfico saliente de este portátil de viaje saldrá a Internet a través del GL-MT3000.</p>
 </li>
 <li>
 <p>Pruebe la conectividad.</p>
 <ol>
 <li>
-<p>En el portátil de viaje, abra un navegador web y visite <a href="https://ipcheck.ing/" target="_blank">ipcheck.ing</a> u otro sitio de consulta de IP. La página mostrará la dirección IP pública perteneciente al nodo de salida de Tailscale, confirmando que el portátil accede a Internet mediante ese nodo de salida, en este ejemplo el GL-BE9300 ubicado en Hong Kong.</p>
+<p>En el portátil de viaje, abra un navegador web y visite <a href="https://ipcheck.ing/" target="_blank">ipcheck.ing</a> u otro sitio de consulta de IP. La página mostrará la dirección IP pública perteneciente al nodo de salida de Tailscale, confirmando que el portátil accede a Internet mediante ese nodo de salida, en este ejemplo el GL-MT3000 ubicado en Hong Kong.</p>
 <p><img alt="ip hk" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/tailscale/run_exit_node/ip_hk.png" /></p>
 </li>
 <li>
-<p>Pulse <code>Win+R</code>, escriba <code>cmd</code> para abrir el símbolo del sistema y ejecute <code>tracert google.com</code> para trazar las rutas del tráfico saliente. La salida del comando enumera todos los saltos de enrutamiento del tráfico de Internet. Si está configurado correctamente, el primer salto externo pasará por el nodo de salida, como se muestra a continuación.</p>
+<p>Pulse <code>Win+R</code>, escriba <code>cmd</code> para abrir el símbolo del sistema y ejecute <code>tracert google.com</code> para trazar las rutas del tráfico saliente. La salida del comando enumera todos los saltos de enrutamiento del tráfico de Internet. Si está configurado correctamente, el primer salto debería mostrar <code>100.79.239.16</code> (la dirección IP de Tailscale del MT3000), como se muestra a continuación, lo que indica que el tráfico saliente de Internet se enruta a través de este router.</p>
 <p><img alt="tracert" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/tailscale/run_exit_node/tracert.png" /></p>
 </li>
 <li>
 <p>Desconecte el nodo de salida para una prueba comparativa.</p>
 <p>Haga clic con el botón derecho en el icono de Tailscale en la bandeja del sistema, en la esquina inferior derecha, haga clic en <strong>Exit nodes</strong> y seleccione <strong>None</strong> para dejar de usar el nodo de salida.</p>
-<p><img alt="comparative test" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/tailscale/run_exit_node/comparison_test.png" /></p>
+<p><img alt="comparative test" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/tailscale/run_exit_node/comparison_test.png" width="600" /></p>
 <p>Abra una nueva pestaña del navegador y visite <a href="https://ipcheck.ing/" target="_blank">ipcheck.ing</a> u otro servicio de consulta de IP. Ahora se mostrará la IP pública nativa del portátil, lo que demuestra que el dispositivo está usando la conexión local a Internet, Boston en este ejemplo.</p>
 <p><img alt="ip boston" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/tailscale/run_exit_node/ip_boston.png" /></p>
 </li>
@@ -7833,37 +7843,44 @@
 <p>Cuando sus dispositivos LAN no pueden instalar Tailscale, pero necesitan acceder a redes Tailscale a través del router.</p>
 </li>
 </ul>
-<p>En el siguiente ejemplo, los routers GL.iNet GL-BE9300 y GL-MG1300 están en el mismo Tailnet.</p>
-<p><img alt="tailnet" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/tailscale/tailnet.png" /></p>
+<p>En el siguiente ejemplo, los routers GL.iNet GL-BE9300 y GL-MT3000 están en el mismo Tailnet.</p>
+<p><img alt="tailnet" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/tailscale/ip-masquerading/tailnet.png" /></p>
 <p>Siga estos pasos para configurar un <strong>Exit Node personalizado</strong> en el GL-BE9300.</p>
 <ol>
 <li>
 <p>Inicie sesión en el panel de administración web del GL-BE9300, vaya a <strong>APPLICATIONS</strong> -&gt; <strong>Tailscale</strong>, habilite <strong>IP Masquerading</strong> y haga clic en <strong>Apply</strong>.</p>
-<p><img alt="iP masquerading" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/tailscale/ip_masquerading.png" /></p>
+<p><img alt="iP masquerading" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/tailscale/ip-masquerading/ip_masquerading.png" /></p>
 <p>Cuando el enmascaramiento de IP está habilitado, no es necesario configurar rutas de subred en la consola Tailscale Admin. Los clientes LAN conectados al router pueden acceder directamente a la red Tailscale mediante la IP virtual de Tailscale del router.</p>
-<p>En este ejemplo, el GL-BE9300 (<code>100.115.61.35</code>) y el GL-MG1300 (<code>100.113.50.89</code>) tienen direcciones IP virtuales de Tailscale. Si un PC está conectado al GL-BE9300, puede acceder directamente al panel de administración web del GL-MG1300 usando la IP de la interfaz Tailscale del GL-BE9300 como dirección de origen.</p>
-<p><img alt="test iP masquerading" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/tailscale/test_ip_masquerading.png" /></p>
+<p>En este ejemplo, el GL-BE9300 (<code>100.90.133.4</code>) y el GL-MT3000 (<code>100.79.239.16</code>) tienen direcciones IP virtuales de Tailscale. Si un PC está conectado al GL-BE9300, puede acceder directamente al panel de administración web del GL-MT3000 usando la IP de la interfaz Tailscale del GL-BE9300 como dirección de origen.</p>
+<p><img alt="test iP masquerading" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/tailscale/ip-masquerading/test_ip_masquerading.png" /></p>
 </li>
 <li>
-<p>Seleccione el dispositivo que quiera usar como Exit Node, por ejemplo el GL-MG1300 en este caso, y habilite <strong>Run exit node</strong>.</p>
-<p><img alt="run exit node 1" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/tailscale/run_exit_node_1.png" /></p>
+<p>Seleccione el dispositivo que quiera usar como Exit Node, por ejemplo el GL-MT3000 en este caso, y habilite <strong>Run exit node</strong>.</p>
+<p><img alt="run exit node 1" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/tailscale/ip-masquerading/run_exit_node_1.png" /></p>
 <p>A continuación, haga clic en <strong>Apply</strong>.</p>
-<p><img alt="run exit node 2" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/tailscale/run_exit_node_2.png" /></p>
+<p><img alt="run exit node 2" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/tailscale/ip-masquerading/run_exit_node_2.png" /></p>
 </li>
 <li>
-<p>En la consola Tailscale Admin, configure el GL-MG1300 como Exit Node.</p>
-<p><img alt="tailscale exit node 1" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/tailscale/tailscale_exit_node_1.png" /></p>
-<p><img alt="tailscale exit node 2" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/tailscale/tailscale_exit_node_2.png" width="500" /></p>
+<p>En la consola Tailscale Admin, configure el GL-MT3000 como Exit Node.</p>
+<p>Haga clic en el icono de tres puntos situado a la derecha del GL-MT3000 y seleccione <strong>Edit exit node</strong>.</p>
+<p><img alt="tailscale exit node 1" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/tailscale/ip-masquerading/tailscale_exit_node_1.png" /></p>
+<p>En la ventana emergente, seleccione <strong>Allow exit node routing for gl-mt3000</strong> y haga clic en <strong>Save</strong>.</p>
+<p><img alt="tailscale exit node 2" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/tailscale/ip-masquerading/tailscale_exit_node_2.png" width="600" /></p>
+<p>Una vez aplicados los cambios, la etiqueta Exit Node bajo el GL-MT3000 se volverá azul.</p>
+<p><img alt="tailscale exit node 3" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/tailscale/ip-masquerading/tailscale_exit_node_3.png" /></p>
+</li>
+<li>
 <p>Para evitar interrupciones de la conexión cuando caduque la clave de autenticación del Exit Node, puede habilitar <strong>Disable Key Expiry</strong>.</p>
-<p><img alt="disable key expiry 1" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/tailscale/disable_key_expiry_1.png" /></p>
-<p><img alt="disable key expiry 2" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/tailscale/disable_key_expiry_2.png" /></p>
+<p><img alt="disable key expiry 1" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/tailscale/ip-masquerading/disable_key_expiry_1.png" /></p>
+<p>Una vez aplicados los cambios, aparecerá la etiqueta "Expiry disabled" bajo el GL-MT3000.</p>
+<p><img alt="disable key expiry 2" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/tailscale/ip-masquerading/disable_key_expiry_2.png" /></p>
 </li>
 <li>
-<p>Regrese al panel de administración web del GL-BE9300, vaya a <strong>APPLICATIONS</strong> -&gt; <strong>Tailscale</strong> y habilite <strong>Custom Exit Nodes</strong>. Haga clic en el botón de actualización, seleccione la dirección IP del GL-MG1300 en el menú desplegable y haga clic en <strong>Apply</strong>.</p>
-<p><img alt="custom exit nodes 1" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/tailscale/custom_exit_nodes_1.png" /></p>
+<p>Regrese al panel de administración web del GL-BE9300, vaya a <strong>APPLICATIONS</strong> -&gt; <strong>Tailscale</strong> y habilite <strong>Custom Exit Nodes</strong>. Haga clic en el botón de actualización, seleccione la dirección IP del GL-MT3000 en el menú desplegable y haga clic en <strong>Apply</strong>.</p>
+<p><img alt="custom exit nodes 1" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/tailscale/ip-masquerading/custom_exit_nodes_1.png" /></p>
 </li>
 </ol>
-<p>Una vez completada la configuración, los dispositivos conectados al router GL-BE9300 enrutarán su tráfico a través del Exit Node GL-MG1300 para acceder a Internet, y todo el tráfico de Internet parecerá proceder de la ubicación del Exit Node.</p>
+<p>Una vez completada la configuración, los dispositivos conectados al router GL-BE9300 enrutarán su tráfico a través del Exit Node GL-MT3000 para acceder a Internet, y todo el tráfico de Internet parecerá proceder de la ubicación del Exit Node.</p>
 <hr />
 <p>¿Todavía tiene preguntas? Visite nuestro <a href="https://forum.gl-inet.com" target="_blank">foro de la comunidad</a> o <a href="https://www.gl-inet.com/contacts/" target="_blank">contáctenos</a>.</p>
 
@@ -7890,7 +7907,7 @@
     <span class="md-icon" title="Última actualización">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1-2.1-2M12.5 7v5.2l4 2.4-1 1L11 13V7h1.5M11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2v1.8Z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="5 de noviembre de 2026 23:39:06 UTC">5 de noviembre de 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="28 de diciembre de 2026 00:29:39 UTC">28 de diciembre de 2026</span>
   </span>
 
     

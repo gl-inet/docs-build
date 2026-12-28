@@ -6629,18 +6629,18 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#allow-remote-access-wan" class="md-nav__link">
+  <a href="#advertise-wan-subnets" class="md-nav__link">
     <span class="md-ellipsis">
-      WAN 원격 액세스 허용
+      WAN 서브넷 알림
     </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#allow-remote-access-lan" class="md-nav__link">
+  <a href="#advertise-lan-subnets" class="md-nav__link">
     <span class="md-ellipsis">
-      LAN 원격 액세스 허용
+      LAN 서브넷 알림
     </span>
   </a>
   
@@ -7510,18 +7510,18 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#allow-remote-access-wan" class="md-nav__link">
+  <a href="#advertise-wan-subnets" class="md-nav__link">
     <span class="md-ellipsis">
-      WAN 원격 액세스 허용
+      WAN 서브넷 알림
     </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#allow-remote-access-lan" class="md-nav__link">
+  <a href="#advertise-lan-subnets" class="md-nav__link">
     <span class="md-ellipsis">
-      LAN 원격 액세스 허용
+      LAN 서브넷 알림
     </span>
   </a>
   
@@ -7584,7 +7584,7 @@
 <p><strong>참고</strong>:</p>
 <ol>
 <li>
-<p>Tailscale은 WireGuard를 기반으로 하므로, 라우팅 충돌이 발생할 수 있어 다음 기능이나 서비스와 동시에 사용하지 않는 것이 좋습니다: OpenVPN Client, WireGuard Client, GoodCloud Site to Site, ZeroTier, AstroWarp.</p>
+<p>Tailscale은 WireGuard를 기반으로 하므로, 라우팅 충돌이 발생할 수 있어 다음 기능이나 서비스와 동시에 사용하지 않는 것이 좋습니다: OpenVPN Client, WireGuard Client, GoodCloud Site to Site, ZeroTier, AstroWarp, GoodPAS.</p>
 </li>
 <li>
 <p>이 기능은 현재 베타 버전이며 버그가 있을 수 있습니다.</p>
@@ -7637,7 +7637,7 @@
 </ul>
 </details>
 <h2 id="set-up-tailscale-network">Tailscale 네트워크 설정<a class="headerlink" href="#set-up-tailscale-network" title="Permanent link">&para;</a></h2>
-<p>다음은 GL-MT2500을 사용한 예시입니다.</p>
+<p>다음은 GL-MT3000을 사용한 예시입니다.</p>
 <ol>
 <li>
 <p>장치를 연결하세요.</p>
@@ -7656,10 +7656,10 @@
 <p>잠시 후 화면에 <strong>Device Bind Link</strong>가 표시됩니다. Device Bind Link를 클릭하세요.</p>
 <p><img alt="GL.iNet 장치 연결 링크" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/tailscale/tailscale_bind_link_1.png" /></p>
 <p>팝업 창에 Tailscale 링크가 표시됩니다. 링크를 클릭하여 Tailscale 웹사이트로 이동한 후 로그인하세요.</p>
-<p><img alt="GL.iNet 장치 연결 링크 팝업" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/tailscale/tailscale_bind_link_2.png" /></p>
+<p><img alt="GL.iNet 장치 연결 링크 팝업" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/tailscale/tailscale_bind_link_2.png" width="500" /></p>
 <p>로그인하면 연결할 장치를 확인하는 메시지가 표시됩니다. <strong>Connect</strong>를 클릭하세요.</p>
-<p><img alt="Tailscale 장치 연결 확인" class="glboxshadow gl-70-desktop" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/tailscale/tailscale_connect_device.png" /></p>
-<p>연결에 성공하면 Tailscale 관리 콘솔로 자동 이동합니다. GL-MT2500의 IP 주소가 <code>100.88.54.21</code>인 것을 확인할 수 있습니다. 이제 이 IP 주소로 라우터에 액세스할 수 있습니다.</p>
+<p><img alt="Tailscale 장치 연결 확인" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/tailscale/tailscale_connect_device.png" width="600" /></p>
+<p>연결에 성공하면 Tailscale 관리 콘솔로 자동 이동합니다. GL-MT3000의 IP 주소가 <code>100.91.130.16</code>인 것을 확인할 수 있습니다. 이제 이 IP 주소로 라우터에 액세스할 수 있습니다.</p>
 <p><img alt="Tailscale 관리 콘솔" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/tailscale/tailscale_admin_console_2.png" /></p>
 </li>
 <li>
@@ -7676,162 +7676,169 @@
 </li>
 <li>
 <p>웹 관리 패널에 액세스</p>
-<p><img alt="웹 관리 패널" class="glboxshadow gl-80-desktop" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/tailscale/web_admin_panel.png" /></p>
+<p><img alt="웹 관리 패널" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/tailscale/web_admin_panel.png" /></p>
 </li>
 </ul>
 </li>
 </ol>
-<h2 id="allow-remote-access-wan">WAN 원격 액세스 허용<a class="headerlink" href="#allow-remote-access-wan" title="Permanent link">&para;</a></h2>
-<p><strong>참고</strong>: 펌웨어 v4.9 이상에서는 이 기능의 이름이 <strong>Advertise WAN Subnets</strong>로 변경되었습니다.</p>
+<h2 id="advertise-wan-subnets">WAN 서브넷 알림<a class="headerlink" href="#advertise-wan-subnets" title="Permanent link">&para;</a></h2>
+<p><strong>참고</strong>: 펌웨어 v4.8 이하에서는 이 기능의 이름이 <strong>Allow Remote Access WAN</strong>입니다.</p>
 <p>이 옵션을 활성화하면 Tailscale 가상 네트워크를 통해 장치의 WAN 측 리소스에 액세스할 수 있습니다. 경로는 Tailscale 관리 콘솔에서 승인한 후에만 적용됩니다.</p>
-<p>예를 들어, 아래 네트워크 구성도와 같이 이 옵션을 활성화하면 <code>leo-phone</code>에서 <code>GL-AXT1800</code>의 IP 주소(<code>192.168.29.1</code>)로 해당 장치에 액세스할 수 있습니다. GL-AXT1800이 <code>GL-MT2500</code>의 업스트림 장치이고, GL-MT2500은 leo-phone과 동일한 Tailscale 네트워크에 연결되어 있기 때문입니다.</p>
-<p><img alt="WAN 원격 액세스 네트워크 구성도" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/tailscale/tailscale_access_wan_topology.png" /></p>
-<p>이 기능의 설정 단계는 다음과 같습니다.</p>
+<p>예를 들어, 아래 네트워크 구성도와 같이 이 옵션을 활성화하면 Holly의 노트북 <code>gl-inet-07</code>에서 <code>GL-BE9300</code>의 IP 주소(<code>192.168.8.1</code>)로 해당 장치에 액세스할 수 있습니다. <code>GL-BE9300</code>이 <code>GL-MT3000</code>의 업스트림 장치이고, GL-MT3000은 <code>gl-inet-07</code>과 동일한 Tailscale 네트워크에 연결되어 있기 때문입니다.</p>
+<p><img alt="WAN 원격 액세스 네트워크 구성도" class="glboxshadow gl-70-desktop" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/tailscale/advertise-wan-subnets/tailscale_access_wan_topology.png" /></p>
+<p><strong>Advertise WAN Subnets</strong>의 설정 단계는 다음과 같습니다.</p>
 <ol>
 <li>
 <p>라우터의 웹 관리 패널에 로그인하고 <strong>APPLICATIONS</strong> -&gt; <strong>Tailscale</strong>로 이동하세요.</p>
-<p><strong>Allow Remote Access WAN</strong>을 활성화하고 <strong>Apply</strong>를 클릭하세요.</p>
-<p><img alt="WAN 원격 액세스 허용 활성화" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/tailscale/enable_allow_remote_access_wan.png" /></p>
+<p><strong>Advertise WAN Subnets</strong>를 활성화하고 <strong>Apply</strong>를 클릭하세요.</p>
+<p><img alt="WAN 서브넷 알림 활성화" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/tailscale/advertise-wan-subnets/enable_allow_remote_access_wan.png" /></p>
 </li>
 <li>
-<p>Tailscale 관리 콘솔로 이동하면 GL-MT2500에 서브넷이 있다는 알림이 표시됩니다.</p>
-<p>GL-MT2500 오른쪽의 점 3개 아이콘을 클릭하고 <strong>Edit route settings</strong>를 선택하세요.</p>
-<p><img alt="Tailscale 서브넷 알림" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/tailscale/tailscale_subnet_alert_wan.png" /></p>
+<p>Tailscale 관리 콘솔로 이동하면 GL-MT3000에 서브넷이 있다는 알림이 표시됩니다.</p>
+<p>GL-MT3000 오른쪽의 점 3개 아이콘을 클릭하고 <strong>Edit route settings</strong>를 선택하세요.</p>
+<p><img alt="Tailscale 서브넷 알림" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/tailscale/advertise-wan-subnets/tailscale_subnet_alert_wan.png" /></p>
+<p>팝업 창에서 라우터의 WAN 서브넷(이 예시에서는 <code>192.168.8.0/24</code>)을 선택하고 <strong>Save</strong>를 클릭하세요.</p>
+<p><img alt="WAN 서브넷 경로 승인" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/tailscale/advertise-wan-subnets/tailscale_enable_subnet_routes_1.png" width="500" /></p>
+<p>그러면 <strong>GL-MT3000</strong> 아래의 <strong>Subnets</strong> 라벨이 파란색으로 바뀝니다.</p>
+<p><img alt="승인된 WAN 서브넷 경로" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/tailscale/advertise-wan-subnets/tailscale_enable_subnet_routes_2.png" /></p>
 </li>
 <li>
-<p>서브넷 경로를 활성화하세요.</p>
-<p><img alt="Tailscale 서브넷 경로 활성화" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/tailscale/tailscale_enable_subnet_routes.png" /></p>
-</li>
-<li>
-<p>이제 다른 장치에서 GL-AXT1800의 IP 주소(<code>192.168.29.1</code>)로 해당 장치에 액세스할 수 있습니다. 실제로는 <code>192.168.29.0/24</code> 서브넷 내의 모든 장치에 액세스할 수 있습니다.</p>
-<p><img alt="Tailscale을 통한 GL-AXT1800 액세스" class="glboxshadow gl-50-desktop" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/tailscale/tailscale_access_axt1800.jpg" /></p>
+<p>이제 다른 장치에서 GL-BE9300의 IP 주소(<code>192.168.8.1</code>)로 해당 장치에 액세스할 수 있습니다. 실제로는 <code>192.168.8.0/24</code> 서브넷 내의 모든 장치에 액세스할 수 있습니다.</p>
+<p><img alt="Tailscale을 통한 GL-BE9300 액세스" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/tailscale/advertise-wan-subnets/tailscale_access_be9300.png" /></p>
 </li>
 </ol>
-<h2 id="allow-remote-access-lan">LAN 원격 액세스 허용<a class="headerlink" href="#allow-remote-access-lan" title="Permanent link">&para;</a></h2>
-<p><strong>참고</strong>: 펌웨어 v4.9 이상에서는 이 기능의 이름이 <strong>Advertise LAN Subnets</strong>로 변경되었습니다.</p>
+<h2 id="advertise-lan-subnets">LAN 서브넷 알림<a class="headerlink" href="#advertise-lan-subnets" title="Permanent link">&para;</a></h2>
+<p><strong>참고</strong>: 펌웨어 v4.8 이하에서는 이 기능의 이름이 <strong>Allow Remote Access LAN</strong>입니다.</p>
 <p>이 옵션을 활성화하면 Tailscale 가상 네트워크를 통해 장치의 LAN 측 리소스에 액세스할 수 있습니다. 경로는 Tailscale 관리 콘솔에서 승인한 후에만 적용됩니다.</p>
-<p>예를 들어, 아래 네트워크 구성도와 같이 이 옵션을 활성화하면 <code>leo-phone</code>에서 <code>Ubuntu</code>의 IP 주소(<code>192.168.8.110</code>)로 SSH 로그인할 수 있습니다. <code>Ubuntu</code>가 <code>GL-MT2500</code>의 다운스트림 장치이고, GL-MT2500은 leo-phone과 동일한 Tailscale 네트워크에 연결되어 있기 때문입니다.</p>
-<p><img alt="LAN 원격 액세스 네트워크 구성도" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/tailscale/tailscale_access_lan_topology.png" /></p>
-<p>이 기능의 설정 단계는 다음과 같습니다.</p>
+<p>예를 들어, 아래 네트워크 구성도와 같이 이 옵션을 활성화하면 Holly의 노트북 <code>gl-inet-07</code>에서 <code>GL-MT3000</code>의 IP 주소(<code>192.168.8.165</code>)로 해당 장치에 액세스할 수 있습니다. <code>GL-BE9300</code>과 <code>gl-inet-07</code>이 동일한 Tailscale 네트워크에 연결되어 있기 때문입니다.</p>
+<p><img alt="LAN 원격 액세스 네트워크 구성도" class="glboxshadow gl-70-desktop" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/tailscale/advertise-lan-subnets/tailscale_access_lan_topology.png" /></p>
+<p><strong>Advertise LAN Subnets</strong>의 설정 단계는 다음과 같습니다.</p>
 <ol>
 <li>
 <p>라우터의 웹 관리 패널에 로그인하고 <strong>APPLICATIONS</strong> -&gt; <strong>Tailscale</strong>로 이동하세요.</p>
-<p><strong>Allow Remote Access LAN</strong>을 활성화하고 <strong>Apply</strong>를 클릭하세요.</p>
-<p><img alt="LAN 원격 액세스 허용 활성화" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/tailscale/enable_allow_remote_access_lan.png" /></p>
+<p><strong>Advertise LAN Subnets</strong>를 활성화하고 <strong>Apply</strong>를 클릭하세요.</p>
+<p><img alt="LAN 서브넷 알림 활성화" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/tailscale/advertise-lan-subnets/enable_allow_remote_access_lan.png" /></p>
 </li>
 <li>
-<p>Tailscale 관리 콘솔로 이동하면 GL-MT2500에 서브넷이 있다는 알림이 표시됩니다.</p>
-<p>GL-MT2500 오른쪽의 점 3개 아이콘을 클릭하고 <strong>Edit route settings</strong>를 선택하세요.</p>
-<p><img alt="Tailscale 서브넷 알림" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/tailscale/tailscale_subnet_alert_lan.png" /></p>
+<p>Tailscale 관리 콘솔로 이동하면 GL-BE9300에 서브넷이 있다는 알림이 표시됩니다.</p>
+<p>GL-BE9300 오른쪽의 점 3개 아이콘을 클릭하고 <strong>Edit route settings</strong>를 선택하세요.</p>
+<p><img alt="Tailscale 서브넷 알림" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/tailscale/advertise-lan-subnets/tailscale_subnet_alert_lan_1.png" /></p>
+<p>팝업 창에서 라우터의 LAN 서브넷(이 예시에서는 <code>192.168.8.0/24</code>)을 선택하고 <strong>Save</strong>를 클릭하세요.</p>
+<p><img alt="LAN 서브넷 경로 승인" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/tailscale/advertise-lan-subnets/tailscale_subnet_alert_lan_2.png" width="500" /></p>
+<p>그러면 <strong>GL-BE9300</strong> 아래의 <strong>Subnets</strong> 라벨이 파란색으로 바뀝니다.</p>
+<p><img alt="승인된 LAN 서브넷 경로" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/tailscale/advertise-lan-subnets/tailscale_subnet_alert_lan_3.png" /></p>
 </li>
 <li>
-<p>서브넷 경로를 활성화하세요.</p>
-<p><img alt="Tailscale 서브넷 경로 활성화" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/tailscale/tailscale_enable_subnet_routes_lan.png" /></p>
-</li>
-<li>
-<p>이제 다른 장치에서 Ubuntu의 IP 주소(<code>192.168.8.110</code>)로 ping을 보내거나 SSH 로그인할 수 있습니다. 실제로는 <code>192.168.8.0/24</code> 서브넷 내의 모든 장치에 액세스할 수 있습니다.</p>
-<p><img alt="Tailscale을 통한 Ubuntu 액세스" class="glboxshadow gl-80-desktop" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/tailscale/tailscale_access_ubuntu.png" /></p>
+<p>서브넷 경로가 승인되면 동일한 Tailscale 네트워크의 다른 장치에서 <code>192.168.8.0/24</code> 서브넷 내의 장치에 액세스할 수 있습니다. 단, 대상 장치에서 요청한 서비스를 허용해야 합니다.</p>
+<p>예를 들어, 아래와 같이 <code>192.168.8.165</code>의 GL-MT3000에 SSH로 연결할 수 있습니다.</p>
+<p><img alt="Tailscale을 통한 GL-MT3000 액세스" class="glboxshadow gl-80-desktop" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/tailscale/advertise-lan-subnets/tailscale_access_mt3000.png" /></p>
 </li>
 </ol>
 <h2 id="custom-exit-nodes">사용자 지정 출구 노드<a class="headerlink" href="#custom-exit-nodes" title="Permanent link">&para;</a></h2>
 <p>기본적으로 Tailscale은 오버레이 네트워크로 작동합니다. 즉, Tailscale을 실행하는 장치 간의 트래픽만 라우팅하며, Google과 같은 웹사이트를 탐색할 때 발생하는 일반 인터넷 트래픽은 처리하지 않습니다.</p>
-<p>그러나 Tailscale을 통해 일반 인터넷 트래픽을 라우팅해야 할 수도 있습니다. 예를 들어, 집을 떠나 있거나 해외여행 중에 자국에서만 이용할 수 있는 온라인 서비스(예: 은행 서비스)에 액세스해야 한다면, 공인 IP 주소가 있는 집의 데스크톱을 출구 노드로 설정할 수 있습니다. 그런 다음 아래 이미지의 GL-AXT1800 및 GL-MT3000과 같이 동일한 Tailnet에 있는 다른 장치가 이 노드를 통해 트래픽을 전송하도록 구성할 수 있습니다. 이렇게 하면 모든 일반 인터넷 트래픽이 출구 노드를 통해 전달됩니다.</p>
-<p><img alt="출구 노드 구성도" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/tailscale/custom_exit_nodes/exitnode.jpg" /></p>
+<p>그러나 Tailscale을 통해 일반 인터넷 트래픽을 라우팅해야 할 수도 있습니다. 예를 들어, 집을 떠나 있거나 해외여행 중에 자국에서만 이용할 수 있는 온라인 서비스(예: 은행 서비스)에 액세스해야 한다면, 공인 IP 주소가 있는 집의 노트북(<code>gl-inet-07</code>)을 출구 노드로 설정할 수 있습니다. 그런 다음 아래 이미지의 <code>GL-BE9300</code> 및 <code>GL-MT3000</code>과 같이 동일한 Tailnet에 있는 다른 장치가 이 노드를 통해 트래픽을 전송하도록 구성할 수 있습니다. 이렇게 하면 모든 일반 인터넷 트래픽이 출구 노드를 통해 전달됩니다.</p>
+<p><img alt="출구 노드 구성도" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/tailscale/custom_exit_nodes/exitnode.png" /></p>
 <p>모든 트래픽을 출구 노드를 통해 라우팅하면 기본 경로(0.0.0.0/0, ::/0)를 사용하게 되며, 이는 일반적인 VPN 연결과 유사하게 작동합니다.</p>
 <p>요약하면, 출구 노드는 Tailnet 장치의 아웃바운드 인터넷 트래픽을 라우팅하며 사실상 VPN 서버 역할을 합니다. 출구 노드에 연결하면 Tailscale 이외의 모든 인터넷 트래픽이 해당 노드의 위치에서 발생하는 것으로 표시되므로, 지역 제한 콘텐츠에 액세스하고 온라인 개인정보 보호를 강화하는 데 도움이 됩니다. 이러한 트래픽 전달을 처리하는 장치를 "출구 노드"라고 합니다.</p>
 <p><strong>참고</strong>: 라우터의 DNS 서버가 로컬 네트워크 내에서만 액세스할 수 있는 사설 IP 주소를 사용하는 경우, 출구 노드를 실행할 때 인터넷 연결이 끊길 수 있습니다. 이 문제를 해결하려면 라우터에 로그인하고 <strong>NETWORK</strong> -&gt; <strong>DNS</strong>로 이동하여 8.8.8.8과 같은 공용 DNS 서버를 수동으로 설정하세요.</p>
 <hr />
-<p>다음 예시에서는 GL.iNet 라우터 <strong>GL-MT2500</strong>과 <strong>Leo-Desktop</strong>이 동일한 Tailnet에 있습니다.</p>
-<p>Leo-Desktop을 출구 노드로 설정하는 단계는 다음과 같습니다. 사용자 지정 출구 노드의 다른 설정 방법은 <a href="#ip-masquerading">IP 마스커레이딩</a>을 참조하세요.</p>
+<p>다음 예시에서는 GL.iNet 라우터 <strong>GL-MT3000</strong>과 집의 노트북 <strong>gl-inet-07</strong>이 동일한 Tailnet에 있습니다.</p>
+<p>gl-inet-07을 출구 노드로 설정하는 단계는 다음과 같습니다. 사용자 지정 출구 노드의 다른 설정 방법은 <a href="#ip-masquerading">IP 마스커레이딩</a>을 참조하세요.</p>
 <ol>
 <li>
-<p>Tailscale 관리 콘솔에서 GL-MT2500의 서브넷 경로를 활성화하세요.</p>
-<p>Tailscale 관리 콘솔로 이동하여 GL-MT2500 오른쪽의 점 3개 아이콘을 클릭하고 <strong>Edit route settings</strong>를 선택하세요.</p>
-<p><img alt="Tailscale 경로 설정 편집" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/tailscale/tailscale_subnet_alert_wan.png" /></p>
-<p>팝업 창에서 서브넷 경로를 활성화하세요.</p>
-<p><img alt="Tailscale 서브넷 경로 활성화" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/tailscale/tailscale_enable_subnet_routes.png" /></p>
+<p>라우터의 LAN 서브넷 경로를 활성화하고 승인하세요.</p>
+<p>GL-MT3000의 웹 관리 패널에서 <strong>APPLICATIONS</strong> -&gt; <strong>Tailscale</strong>로 이동하여 <strong>Advertise LAN Subnets</strong>를 활성화하고 <strong>Apply</strong>를 클릭하세요.</p>
+<p><img alt="LAN 서브넷 알림 활성화" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/tailscale/custom_exit_nodes/enable_allow_remote_access_lan.png" /></p>
+<p>Tailscale 관리 콘솔을 열고 GL-MT3000 옆의 점 3개 아이콘을 클릭한 다음 <strong>Edit route settings</strong>를 선택하세요.</p>
+<p><img alt="Tailscale 경로 설정 편집" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/tailscale/custom_exit_nodes/tailscale_subnet_alert_lan.png" /></p>
+<p>팝업 창에서 라우터의 LAN 서브넷 경로를 승인하고 <strong>Save</strong>를 클릭하세요.</p>
+<p><img alt="LAN 서브넷 경로 승인" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/tailscale/custom_exit_nodes/tailscale_enable_subnet_routes.png" width="500" /></p>
 </li>
 <li>
-<p>출구 노드로 사용할 장치(이 예시에서는 Leo-Desktop)에서 <strong>Run exit node</strong>를 선택하세요. 다음은 Windows OS에서의 예시입니다.</p>
-<p><img alt="Windows에서 Tailscale 출구 노드 실행" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/tailscale/custom_exit_nodes/tailscale_run_exit_node.png" /></p>
+<p>출구 노드로 사용할 장치(이 예시에서는 gl-inet-07)에서 <strong>Run exit node</strong>를 선택하세요. 다음은 Windows OS에서의 예시입니다.</p>
+<p><img alt="Windows에서 Tailscale 출구 노드 실행" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/tailscale/custom_exit_nodes/tailscale_run_exit_node.png" width="600" /></p>
 <p>그런 다음 <strong>Yes</strong>를 클릭하세요.</p>
-<p><img alt="Windows에서 Tailscale 출구 노드 실행 확인" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/tailscale/custom_exit_nodes/tailscale_run_exit_node_alert.png" /></p>
+<p><img alt="Windows에서 Tailscale 출구 노드 실행 확인" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/tailscale/custom_exit_nodes/tailscale_run_exit_node_alert.png" width="500" /></p>
 </li>
 <li>
-<p>Tailscale 관리 콘솔에서 Leo-Desktop을 출구 노드로 설정하세요.</p>
-<p><img alt="Tailscale 경로 설정 편집" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/tailscale/custom_exit_nodes/tailscale_exit_node_alert.png" /></p>
-<p><img alt="Tailscale 출구 노드로 사용 설정" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/tailscale/custom_exit_nodes/tailscale_use_as_exit_node.png" /></p>
+<p>Tailscale 관리 콘솔에서 gl-inet-07 오른쪽의 점 3개 아이콘을 클릭하고 <strong>Edit exit node</strong>를 선택하세요.</p>
+<p><img alt="Tailscale 출구 노드 편집" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/tailscale/custom_exit_nodes/tailscale_exit_node_alert.png" /></p>
+<p>팝업 창에서 <strong>Allow exit node routing for gl-inet-07</strong>을 선택하고 <strong>Save</strong>를 클릭하세요.</p>
+<p><img alt="Tailscale 출구 노드로 사용 설정" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/tailscale/custom_exit_nodes/tailscale_use_as_exit_node.png" width="500" /></p>
 </li>
 <li>
-<p>GL-MT2500의 웹 관리 패널에 로그인하고 <strong>APPLICATIONS</strong> -&gt; <strong>Tailscale</strong>로 이동하여 <strong>Custom Exit Nodes</strong>를 활성화하세요. 새로 고침 버튼을 클릭하고 드롭다운 메뉴에서 Leo-Desktop의 IP 주소를 선택한 다음 <strong>Apply</strong>를 클릭하세요.</p>
+<p>GL-MT3000의 웹 관리 패널에 로그인하고 <strong>APPLICATIONS</strong> -&gt; <strong>Tailscale</strong>로 이동하여 <strong>Custom Exit Node</strong>를 활성화하세요.</p>
+<p>새로 고침 버튼을 클릭하고 드롭다운 메뉴에서 gl-inet-07의 IP 주소를 선택한 다음 <strong>Apply</strong>를 클릭하세요.</p>
 <p><img alt="GL.iNet 라우터의 Tailscale 사용자 지정 출구 노드" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/tailscale/custom_exit_nodes/custom_exit_node.png" /></p>
 <p>그러면 라우터에 연결된 장치는 출구 노드를 통해 트래픽을 라우팅하여 인터넷에 액세스하며, 모든 인터넷 트래픽이 출구 노드의 위치에서 발생하는 것으로 표시됩니다.</p>
 </li>
 <li>
-<p><strong>문제 해결</strong>: Custom Exit Node를 활성화한 후 GL.iNet 라우터에 연결된 장치가 인터넷에 액세스할 수 없다면, Tailscale 관리 콘솔에서 라우터의 서브넷 경로가 활성화되어 있는지 확인하세요.</p>
+<p><strong>문제 해결</strong>: Custom Exit Node를 활성화한 후 GL.iNet 라우터에 연결된 장치가 인터넷에 액세스할 수 없다면, Tailscale 관리 콘솔에서 라우터의 LAN 서브넷 경로가 활성화되어 있는지 확인하세요.</p>
 <p>아래와 같이 라우터의 웹 관리 패널에 관련 안내가 표시될 수 있습니다.</p>
-<p><img alt="출구 노드 문제 해결 안내" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/tailscale/custom_exit_nodes/troubleshooting.jpg" /></p>
+<p><img alt="출구 노드 문제 해결 안내" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/tailscale/custom_exit_nodes/troubleshooting.png" /></p>
 <p>이 문제를 해결하려면 위의 <strong>1단계</strong>에 설명된 대로 Tailscale 관리 콘솔에서 라우터의 서브넷 경로를 활성화하세요.</p>
 </li>
 </ol>
 <h2 id="run-exit-node">출구 노드 실행<a class="headerlink" href="#run-exit-node" title="Permanent link">&para;</a></h2>
 <p><strong>참고</strong>: 이 기능은 펌웨어 v4.9에서 도입되었습니다.</p>
 <p>라우터에서 출구 노드를 실행하면 동일한 tailnet 내의 다른 장치가 이 라우터의 공인 IP를 통해 모든 아웃바운드 인터넷 트래픽을 라우팅할 수 있습니다.</p>
-<p>아래 네트워크 구성도에서 노트북은 보스턴에 있고, GL-BE9300 라우터는 홍콩에 설치되어 있습니다. 두 장치 모두 동일한 Tailscale tailnet에 추가되어 있습니다. GL-BE9300을 출구 노드로 설정하면 노트북의 모든 아웃바운드 트래픽이 이 홍콩 라우터를 통해 인터넷으로 나가며, 노트북의 외부 공인 IP는 보스턴 IP 주소 대신 홍콩 IP 주소로 확인됩니다.</p>
-<p><img alt="출구 노드 실행 네트워크 구성도" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/tailscale/run_exit_node/topology.png" /></p>
+<p>아래 네트워크 구성도에서 노트북은 보스턴에 있고, GL-MT3000 라우터는 홍콩에 설치되어 있습니다. 두 장치 모두 동일한 Tailscale tailnet에 추가되어 있습니다. GL-MT3000을 출구 노드로 설정하면 노트북의 모든 아웃바운드 트래픽이 이 홍콩 라우터를 통해 인터넷으로 나가며, 노트북의 외부 공인 IP는 보스턴 IP 주소 대신 홍콩 IP 주소로 확인됩니다.</p>
+<p><img alt="출구 노드 실행 네트워크 구성도" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/tailscale/run_exit_node/topology.png" width="600" /></p>
 <p><strong>팁</strong>: 노드 인증 키가 만료되어 연결이 끊기는 것을 방지하려면 출구 노드의 키 만료를 비활성화하는 것이 좋습니다.</p>
-<p>GL-BE9300을 출구 노드로 설정하는 단계는 다음과 같습니다.</p>
+<p>GL-MT3000을 출구 노드로 설정하는 단계는 다음과 같습니다.</p>
 <ol>
 <li>
-<p>GL-BE9300과 여행용 노트북을 동일한 Tailscale tailnet에 등록하세요.</p>
+<p>GL-MT3000과 여행용 노트북을 동일한 Tailscale tailnet에 등록하세요.</p>
 <p><img alt="동일한 tailnet에 등록된 장치" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/tailscale/run_exit_node/tailnet.png" /></p>
 </li>
 <li>
-<p>GL-BE9300의 웹 관리 패널에서 <strong>Run Exit Node</strong>를 활성화하고 <strong>Apply</strong>를 클릭하세요.</p>
+<p>GL-MT3000의 웹 관리 패널에서 <strong>Run Exit Node</strong>를 활성화하고 <strong>Apply</strong>를 클릭하세요.</p>
 <p><img alt="출구 노드 실행 활성화" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/tailscale/run_exit_node/run_exit_node1.png" /></p>
 </li>
 <li>
-<p>Tailscale 관리 콘솔로 이동하면 GL-BE9300 아래에 "Exit Node" 태그가 표시됩니다.</p>
+<p>Tailscale 관리 콘솔로 이동하면 GL-MT3000 아래에 "Exit Node" 태그가 표시됩니다.</p>
 <p><img alt="출구 노드 태그 표시" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/tailscale/run_exit_node/run_exit_node2.png" /></p>
 </li>
 <li>
-<p>GL-BE9300 오른쪽의 점 3개 아이콘을 클릭하고 <strong>Edit route settings</strong>를 선택하세요.</p>
+<p>GL-MT3000 오른쪽의 점 3개 아이콘을 클릭하고 <strong>Edit exit node</strong>를 선택하세요.</p>
 <p><img alt="출구 노드 경로 설정 편집" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/tailscale/run_exit_node/run_exit_node3.png" /></p>
 </li>
 <li>
-<p>팝업 창에서 <strong>Use as exit node</strong>를 선택하고 <strong>Save</strong>를 클릭하세요.</p>
-<p><img alt="출구 노드로 사용 설정 저장" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/tailscale/run_exit_node/run_exit_node4.png" /></p>
+<p>팝업 창에서 <strong>Allow exit node routing for gl-mt3000</strong>을 선택하고 <strong>Save</strong>를 클릭하세요.</p>
+<p><img alt="출구 노드로 사용 설정 저장" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/tailscale/run_exit_node/run_exit_node4.png" width="600" /></p>
+<p>변경 사항이 적용되면 GL-MT3000 아래의 Exit Node 라벨이 파란색으로 바뀝니다.</p>
+<p><img alt="승인된 GL-MT3000 출구 노드" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/tailscale/run_exit_node/run_exit_node5.png" /></p>
 </li>
 <li>
 <p>키 만료를 비활성화하세요.</p>
 <p>보안 기능에 따라 사용자는 각 장치에서 주기적으로 다시 인증해야 합니다. 출구 노드의 인증 키가 만료되어 연결이 끊기는 것을 방지하려면 출구 노드의 키 만료를 비활성화하는 것이 좋습니다. 키 만료에 대한 자세한 내용은 <a href="https://tailscale.com/docs/features/access-control/key-expiry" target="_blank">여기</a>를 참조하세요.</p>
-<p>GL-BE9300 오른쪽의 점 3개 아이콘을 클릭하고 <strong>Disable key expiry</strong>를 선택하세요.</p>
+<p>GL-MT3000 오른쪽의 점 3개 아이콘을 클릭하고 <strong>Disable key expiry</strong>를 선택하세요.</p>
 <p><img alt="키 만료 비활성화 선택" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/tailscale/run_exit_node/disable_key_expiry1.png" /></p>
-<p>적용 후 GL-BE9300 아래에 "Expiry disabled" 태그가 표시됩니다.</p>
+<p>적용 후 GL-MT3000 아래에 "Expiry disabled" 태그가 표시됩니다.</p>
 <p><img alt="키 만료 비활성화 태그 표시" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/tailscale/run_exit_node/disable_key_expiry2.png" /></p>
 </li>
 <li>
-<p>여행용 노트북의 출구 노드로 GL-BE9300을 선택하세요.</p>
+<p>여행용 노트북의 출구 노드로 GL-MT3000을 선택하세요.</p>
 <p>여행용 노트북에서 Tailscale을 실행하세요. 오른쪽 아래 시스템 트레이에 Tailscale 아이콘이 표시됩니다.</p>
-<p>아이콘을 마우스 오른쪽 버튼으로 클릭한 다음 <strong>Exit nodes</strong>를 클릭하고 <strong>gl-be9300</strong>을 선택하세요.</p>
-<p><img alt="노트북의 출구 노드 선택" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/tailscale/run_exit_node/run_exit_node5.png" /></p>
-<p>이제 이 여행용 노트북의 모든 아웃바운드 트래픽은 GL-BE9300을 통해 인터넷으로 나갑니다.</p>
+<p>아이콘을 마우스 오른쪽 버튼으로 클릭한 다음 <strong>Exit nodes</strong>를 클릭하고 <strong>gl-mt3000</strong>을 선택하세요.</p>
+<p><img alt="노트북의 출구 노드 선택" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/tailscale/run_exit_node/run_exit_node6.png" width="600" /></p>
+<p>이제 이 여행용 노트북의 모든 아웃바운드 트래픽은 GL-MT3000을 통해 인터넷으로 나갑니다.</p>
 </li>
 <li>
 <p>연결을 테스트하세요.</p>
 <ol>
 <li>
-<p>여행용 노트북에서 웹 브라우저를 열고 <a href="https://ipcheck.ing/" target="_blank">ipcheck.ing</a> 또는 다른 IP 조회 웹사이트에 접속하세요. 페이지에 Tailscale 출구 노드의 공인 IP 주소가 표시되면 노트북이 출구 노드(이 예시에서는 홍콩에 있는 GL-BE9300)를 통해 인터넷에 액세스하고 있음을 확인할 수 있습니다.</p>
+<p>여행용 노트북에서 웹 브라우저를 열고 <a href="https://ipcheck.ing/" target="_blank">ipcheck.ing</a> 또는 다른 IP 조회 웹사이트에 접속하세요. 페이지에 Tailscale 출구 노드의 공인 IP 주소가 표시되면 노트북이 출구 노드(이 예시에서는 홍콩에 있는 GL-MT3000)를 통해 인터넷에 액세스하고 있음을 확인할 수 있습니다.</p>
 <p><img alt="홍콩 공인 IP 주소 확인" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/tailscale/run_exit_node/ip_hk.png" /></p>
 </li>
 <li>
-<p><code>Win+R</code>을 누르고 <code>cmd</code>를 입력하여 명령 프롬프트를 실행한 다음, <code>tracert google.com</code>을 실행하여 아웃바운드 트래픽 경로를 추적하세요. 명령 출력에는 인터넷 트래픽의 모든 라우팅 홉이 나열됩니다. 올바르게 구성했다면 아래와 같이 첫 번째 외부 홉이 출구 노드를 거치므로, 모든 아웃바운드 인터넷 트래픽이 이 라우터를 통해 나가는 것을 확인할 수 있습니다.</p>
+<p><code>Win+R</code>을 누르고 <code>cmd</code>를 입력하여 명령 프롬프트를 실행한 다음, <code>tracert google.com</code>을 실행하여 아웃바운드 트래픽 경로를 추적하세요. 명령 출력에는 인터넷 트래픽의 모든 라우팅 홉이 나열됩니다. 올바르게 구성했다면 아래와 같이 첫 번째 홉에 <code>100.79.239.16</code>(MT3000의 Tailscale IP 주소)이 표시되어야 합니다. 이는 아웃바운드 인터넷 트래픽이 이 라우터를 통해 라우팅되고 있음을 나타냅니다.</p>
 <p><img alt="tracert 경로 추적 결과" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/tailscale/run_exit_node/tracert.png" /></p>
 </li>
 <li>
 <p>비교 테스트를 위해 출구 노드 연결을 해제하세요.</p>
 <p>오른쪽 아래 시스템 트레이의 Tailscale 아이콘을 마우스 오른쪽 버튼으로 클릭하고 <strong>Exit nodes</strong>를 클릭한 다음 <strong>None</strong>을 선택하여 출구 노드 사용을 중지하세요.</p>
-<p><img alt="출구 노드 연결 해제 후 비교 테스트" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/tailscale/run_exit_node/comparison_test.png" /></p>
+<p><img alt="출구 노드 연결 해제 후 비교 테스트" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/tailscale/run_exit_node/comparison_test.png" width="600" /></p>
 <p>새 브라우저 탭을 열고 <a href="https://ipcheck.ing/" target="_blank">ipcheck.ing</a> 또는 다른 IP 조회 서비스에 접속하세요. 이제 노트북 자체의 공인 IP 주소가 표시되므로, 장치가 대신 로컬 인터넷 연결(이 예시에서는 보스턴)을 사용하고 있음을 확인할 수 있습니다.</p>
 <p><img alt="보스턴 공인 IP 주소 확인" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/tailscale/run_exit_node/ip_boston.png" /></p>
 </li>
@@ -7851,37 +7858,44 @@
 <p>LAN 장치에 Tailscale을 설치할 수 없지만 라우터를 통해 Tailscale 네트워크에 액세스해야 하는 경우.</p>
 </li>
 </ul>
-<p>아래 예시에서는 GL.iNet 라우터 GL‑BE9300과 GL-MG1300이 동일한 Tailnet에 있습니다.</p>
-<p><img alt="동일한 Tailnet에 연결된 라우터" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/tailscale/tailnet.png" /></p>
+<p>아래 예시에서는 GL.iNet 라우터 GL‑BE9300과 GL-MT3000이 동일한 Tailnet에 있습니다.</p>
+<p><img alt="동일한 Tailnet에 연결된 라우터" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/tailscale/ip-masquerading/tailnet.png" /></p>
 <p>다음 단계에 따라 GL‑BE9300에서 <strong>사용자 지정 출구 노드</strong>를 구성하세요.</p>
 <ol>
 <li>
 <p>GL-BE9300의 웹 관리 패널에 로그인하고 <strong>APPLICATIONS</strong> -&gt; <strong>Tailscale</strong>로 이동하여 <strong>IP Masquerading</strong>을 활성화한 다음 <strong>Apply</strong>를 클릭하세요.</p>
-<p><img alt="IP 마스커레이딩 활성화" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/tailscale/ip_masquerading.png" /></p>
+<p><img alt="IP 마스커레이딩 활성화" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/tailscale/ip-masquerading/ip_masquerading.png" /></p>
 <p>IP 마스커레이딩을 활성화하면 Tailscale 관리 콘솔에서 서브넷 경로를 구성할 필요가 없습니다. 라우터에 연결된 LAN 클라이언트는 라우터의 Tailscale 가상 IP를 통해 Tailscale 네트워크에 직접 액세스할 수 있습니다.</p>
-<p>이 예시에서 GL-BE9300(100.115.61.35)과 GL-MG1300(100.113.50.89)에는 Tailscale 가상 IP 주소가 할당되어 있습니다. PC가 GL‑BE9300에 연결되어 있다면, GL‑BE9300의 Tailscale 인터페이스 IP를 출발지 주소로 사용하여 GL‑MG1300의 웹 관리 패널에 직접 액세스할 수 있습니다.</p>
-<p><img alt="IP 마스커레이딩 테스트" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/tailscale/test_ip_masquerading.png" /></p>
+<p>이 예시에서 GL-BE9300(100.90.133.4)과 GL-MT3000(100.79.239.16)에는 Tailscale 가상 IP 주소가 할당되어 있습니다. PC가 GL‑BE9300에 연결되어 있다면, GL‑BE9300의 Tailscale 인터페이스 IP를 출발지 주소로 사용하여 GL‑MT3000의 웹 관리 패널에 직접 액세스할 수 있습니다.</p>
+<p><img alt="IP 마스커레이딩 테스트" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/tailscale/ip-masquerading/test_ip_masquerading.png" /></p>
 </li>
 <li>
-<p>출구 노드로 사용할 장치(이 예시에서는 GL-MG1300)를 선택하고 <strong>Run exit node</strong>를 활성화하세요.</p>
-<p><img alt="출구 노드 실행 활성화" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/tailscale/run_exit_node_1.png" /></p>
+<p>출구 노드로 사용할 장치(이 예시에서는 GL-MT3000)를 선택하고 <strong>Run exit node</strong>를 활성화하세요.</p>
+<p><img alt="출구 노드 실행 활성화" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/tailscale/ip-masquerading/run_exit_node_1.png" /></p>
 <p>그런 다음 <strong>Apply</strong>를 클릭하세요.</p>
-<p><img alt="출구 노드 실행 설정 적용" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/tailscale/run_exit_node_2.png" /></p>
+<p><img alt="출구 노드 실행 설정 적용" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/tailscale/ip-masquerading/run_exit_node_2.png" /></p>
 </li>
 <li>
-<p>Tailscale 관리 콘솔에서 GL-MG1300을 출구 노드로 설정하세요.</p>
-<p><img alt="Tailscale 출구 노드 설정" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/tailscale/tailscale_exit_node_1.png" /></p>
-<p><img alt="Tailscale 출구 노드 사용 승인" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/tailscale/tailscale_exit_node_2.png" width="500" /></p>
+<p>Tailscale 관리 콘솔에서 GL-MT3000을 출구 노드로 설정하세요.</p>
+<p>GL-MT3000 오른쪽의 점 3개 아이콘을 클릭하고 <strong>Edit exit node</strong>를 선택하세요.</p>
+<p><img alt="Tailscale 출구 노드 설정" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/tailscale/ip-masquerading/tailscale_exit_node_1.png" /></p>
+<p>팝업 창에서 <strong>Allow exit node routing for gl-mt3000</strong>을 선택하고 <strong>Save</strong>를 클릭하세요.</p>
+<p><img alt="Tailscale 출구 노드 사용 승인" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/tailscale/ip-masquerading/tailscale_exit_node_2.png" width="600" /></p>
+<p>변경 사항이 적용되면 GL-MT3000 아래의 Exit Node 라벨이 파란색으로 바뀝니다.</p>
+<p><img alt="승인된 GL-MT3000 출구 노드" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/tailscale/ip-masquerading/tailscale_exit_node_3.png" /></p>
+</li>
+<li>
 <p>출구 노드 인증 키가 만료되어 연결이 끊기는 것을 방지하려면 <strong>Disable Key Expiry</strong>를 활성화할 수 있습니다.</p>
-<p><img alt="키 만료 비활성화 설정" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/tailscale/disable_key_expiry_1.png" /></p>
-<p><img alt="키 만료 비활성화 확인" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/tailscale/disable_key_expiry_2.png" /></p>
+<p><img alt="키 만료 비활성화 설정" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/tailscale/ip-masquerading/disable_key_expiry_1.png" /></p>
+<p>적용 후 GL-MT3000 아래에 "Expiry disabled" 태그가 표시됩니다.</p>
+<p><img alt="키 만료 비활성화 확인" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/tailscale/ip-masquerading/disable_key_expiry_2.png" /></p>
 </li>
 <li>
-<p>GL-BE9300의 웹 관리 패널로 돌아가 <strong>APPLICATIONS</strong> -&gt; <strong>Tailscale</strong>로 이동하고 <strong>Custom Exit Nodes</strong>를 활성화하세요. 새로 고침 버튼을 클릭하고 드롭다운 메뉴에서 GL-MG1300의 IP 주소를 선택한 다음 <strong>Apply</strong>를 클릭하세요.</p>
-<p><img alt="사용자 지정 출구 노드 선택" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/tailscale/custom_exit_nodes_1.png" /></p>
+<p>GL-BE9300의 웹 관리 패널로 돌아가 <strong>APPLICATIONS</strong> -&gt; <strong>Tailscale</strong>로 이동하고 <strong>Custom Exit Nodes</strong>를 활성화하세요. 새로 고침 버튼을 클릭하고 드롭다운 메뉴에서 GL-MT3000의 IP 주소를 선택한 다음 <strong>Apply</strong>를 클릭하세요.</p>
+<p><img alt="사용자 지정 출구 노드 선택" class="glboxshadow" src="https://static.gl-inet.com/docs/router/en/4/interface_guide/tailscale/ip-masquerading/custom_exit_nodes_1.png" /></p>
 </li>
 </ol>
-<p>설정 후 라우터 GL-BE9300에 연결된 장치는 출구 노드 GL-MG1300을 통해 트래픽을 라우팅하여 인터넷에 액세스하며, 모든 인터넷 트래픽이 출구 노드의 위치에서 발생하는 것으로 표시됩니다.</p>
+<p>설정 후 라우터 GL-BE9300에 연결된 장치는 출구 노드 GL-MT3000을 통해 트래픽을 라우팅하여 인터넷에 액세스하며, 모든 인터넷 트래픽이 출구 노드의 위치에서 발생하는 것으로 표시됩니다.</p>
 <hr />
 <p>궁금한 점이 더 있으신가요? <a href="https://forum.gl-inet.com" target="_blank">커뮤니티 포럼</a>을 방문하거나 <a href="https://www.gl-inet.com/contacts/" target="_blank">문의하기</a>를 이용하세요.</p>
 
@@ -7908,7 +7922,7 @@
     <span class="md-icon" title="마지막 업데이트">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1-2.1-2M12.5 7v5.2l4 2.4-1 1L11 13V7h1.5M11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2v1.8Z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026년 12월 17일 06:02:22 UTC">2026년 12월 17일</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026년 12월 28일 00:29:39 UTC">2026년 12월 28일</span>
   </span>
 
     
